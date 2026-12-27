@@ -13,27 +13,7 @@
 - [ ] Add light variants for file and product icons.
 - [ ] Generate both README galleries from the shipped icon assets.
 
-## Installation and reliability
-
-- [ ] Document a clean install from an empty VS Code profile and remove redundant setup steps.
-- [ ] Add `JetCode: Check Installation` to report active themes, renderer connectivity, optional integrations and compatibility warnings.
-- [ ] Investigate managing renderer installation, updates and removal from JetCode Workbench.
-- [ ] Provide a recovery command that restores native controls while preserving unrelated settings.
-- [ ] Measure cold startup and reduce the flash of native styling before JetCode appears.
-- [ ] Automate checks after VS Code updates for missing controls, broken selectors and duplicate actions.
-- [ ] Test each extension independently and verify native fallbacks with the loader, IDE and Dotcmd disabled in turn.
-- [ ] Capture visual regression tests at different window widths, display densities and zoom levels.
-- [ ] Profile sidebar resizing, scrolling and typing with and without the renderer.
-
 ## JetCode Workbench
-
-### Debugging and editor tools
-
-- [ ] Integrate execution controls into the title bar and show running, paused and stopped states.
-- [ ] Align variables, watches, call stacks and breakpoints so long values remain easy to scan.
-- [ ] Improve documentation hovers with readable JavaDoc, signatures and code examples. Check dismissal when the pointer leaves.
-- [ ] Simplify Explorer package paths and source roots while keeping nested folders easy to navigate.
-- [ ] Prototype Search Everywhere in the existing palette. Search files, symbols, commands and recent items without opening a new tab.
 
 ### Window and panels
 
@@ -45,12 +25,14 @@
 - [ ] Prototype an empty editor view with recent projects and common shortcuts.
 - [ ] Consolidate typography, spacing, radii and colours into shared design tokens for future themes.
 
-### Experiments
+### Debugging and editor tools
 
-- [ ] Allow per-project initials and colours. Try an optional subtle title bar tint.
-- [ ] Prototype a reading mode that temporarily hides secondary decorations and restores them on exit.
-- [ ] Test workspace profiles for Java, dotfiles and documentation with only the relevant extensions enabled.
-- [ ] Compare compact and comfortable spacing presets without changing window zoom.
+- [ ] Integrate execution controls into the title bar and show running, paused and stopped states.
+- [ ] Align variables, watches, call stacks and breakpoints so long values remain easy to scan.
+- [ ] Improve documentation hovers with readable JavaDoc, signatures and code examples. Check dismissal when the pointer leaves.
+- [ ] Simplify Explorer package paths and source roots while keeping nested folders easy to navigate.
+- [ ] Prototype Search Everywhere in the existing palette. Search files, symbols, commands and recent items without opening a new tab.
+
 
 ## JetCode IDE
 
@@ -70,15 +52,6 @@
 - [ ] Add a rerun action that repeats the previous execution after switching files.
 - [ ] Let users choose between multiple launch providers when several are available.
 
-### Java diagnostics and performance
-
-- [ ] Compare diagnostics for identical code in standalone files and imported Java projects across restarts.
-- [ ] Document portable Eclipse compiler preferences and their limits using verified examples.
-- [ ] Investigate gaps in inspections for unused parameters, redundant type arguments and Java 25 entry points.
-- [ ] Check unused declaration styling while preserving native error squiggles and Quick Fix actions.
-- [ ] Measure reference searches during typing and scrolling. Reuse existing language-provider results where possible.
-- [ ] Verify that opening dotfiles with JetCode enabled leaves Java inactive.
-
 ### Git
 
 - [ ] Add a searchable branch picker with recent, local and remote branches and a clear current branch.
@@ -87,11 +60,3 @@
 - [ ] Make local file revisions and comparisons easier to reach through Timeline.
 - [ ] Reproduce diff wrapping issues when switching between split and inline views. Verify both panes after widening the window again.
 - [ ] Distinguish current, incoming and resulting changes in the merge editor.
-
-## JetCode Themes
-
-- [ ] Audit Darcula semantic tokens against Java, Kotlin, TypeScript, Python, Go and Rust samples. Check for unintended highlighting.
-- [ ] Keep reference snippets and screenshots for each language to catch colour regressions.
-- [ ] Port IntelliJ Light.
-- [ ] Port IntelliJ New Dark.
-- [ ] Evaluate a higher-contrast Darcula variant for comments, selections and diagnostics.

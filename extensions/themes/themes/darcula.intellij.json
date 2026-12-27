@@ -12,14 +12,14 @@
         "widget.border": "#5b6063",
 
         // ── Primary actions and badges ──
-        "button.background": "#3266b1",
+        "button.background": "#365f99",
         "button.foreground": "#ffffff",
-        "button.hoverBackground": "#3b73c4",
+        "button.hoverBackground": "#426da9",
         "button.secondaryBackground": "#4c5052",
         "button.secondaryForeground": "#ffffff",
         "button.secondaryHoverBackground": "#5c6164",
-        "activityBarBadge.background": "#3266b1",
-        "badge.background": "#3266b1",
+        "activityBarBadge.background": "#365f99",
+        "badge.background": "#365f99",
 
         // ── Inputs and dropdowns ──
         "input.background": "#303336",
@@ -67,7 +67,7 @@
         // ── Trees, lists and menus ──
         "tree.inactiveIndentGuidesStroke": "#ffffff12",
         "tree.indentGuidesStroke": "#ffffff33",
-        "list.activeSelectionBackground": "#3266b1",
+        "list.activeSelectionBackground": "#31507f",
         "list.activeSelectionForeground": "#ffffff",
         "list.highlightForeground": "#589df6",
         "list.hoverBackground": "#ffffff1a",
@@ -75,7 +75,7 @@
         "list.inactiveSelectionForeground": "#dfe1e5",
         "menu.background": "#3c3f41",
         "menu.foreground": "#bbbbbb",
-        "menu.selectionBackground": "#3266b1",
+        "menu.selectionBackground": "#31507f",
         "menu.selectionForeground": "#ffffff",
         "menu.separatorBackground": "#515151",
 
@@ -94,7 +94,7 @@
         "quickInput.background": "#414548",
         "quickInput.foreground": "#ced0d6",
         "quickInputTitle.background": "#303336",
-        "quickInputList.focusBackground": "#3266b1",
+        "quickInputList.focusBackground": "#31507f",
         "quickInputList.focusForeground": "#ffffff",
         "pickerGroup.border": "#515151",
         "pickerGroup.foreground": "#999da3",
@@ -218,7 +218,7 @@
         "peekViewResult.fileForeground": "#ffffff",
         "peekViewResult.lineForeground": "#a9b7c6",
         "peekViewResult.matchHighlightBackground": "#32593d",
-        "peekViewResult.selectionBackground": "#3266b1",
+        "peekViewResult.selectionBackground": "#31507f",
         "peekViewResult.selectionForeground": "#ffffff",
 
         // ── Git blame and history ──

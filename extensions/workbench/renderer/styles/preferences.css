@@ -1,0 +1,73 @@
+/* Use inherited text styles so codicons, keyboard shortcuts and code keep their fonts. */
+:is(.settings-editor, .extension-editor) {
+    font-family: var(--dc-family);
+    font-size: var(--dc-label);
+    font-weight: var(--dc-weight);
+}
+
+/* Settings rows are measured by VS Code. Keep native line heights and vertical padding. */
+.settings-editor {
+    .settings-header .settings-count-widget {
+        font-size: var(--dc-small);
+        color: var(--dc-muted);
+    }
+    .settings-toc-entry,
+    .settings-tabs-widget .action-label:not(.codicon) {
+        font-weight: var(--dc-medium);
+    }
+    .settings-toc-container .monaco-list-row.selected .settings-toc-entry,
+    .settings-tree-container .setting-item-contents .setting-item-label,
+    .settings-group-title-label {
+        font-weight: var(--dc-section) !important;
+        color: var(--dc-foreground);
+    }
+    > .settings-body .settings-tree-container .setting-item-contents {
+        padding-inline: var(--dc-space-4);
+    }
+    .setting-item-description {
+        color: var(--vscode-descriptionForeground);
+    }
+    :is(.monaco-inputbox, .monaco-select-box, .monaco-button) {
+        border-radius: var(--dc-radius-sm);
+    }
+    :is(.monaco-inputbox input, .monaco-select-box, .monaco-button:not(.codicon)) {
+        font-family: var(--dc-family);
+        font-size: var(--dc-label);
+    }
+}
+
+/* The extension's own README runs in a separate webview. */
+.extension-editor {
+    > .header > .details {
+        padding-left: var(--dc-space-4);
+        > .title > .name {
+            font-weight: var(--dc-semibold);
+            color: var(--dc-foreground);
+        }
+        > .title > .version {
+            margin-left: var(--dc-space-2);
+            color: var(--dc-muted);
+            font-size: var(--dc-small);
+        }
+        > .subtitle {
+            padding-top: var(--dc-space);
+        }
+        > :is(.description, .actions-status-container) {
+            margin-top: var(--dc-space-3);
+        }
+    }
+    > .body > .navbar > .monaco-action-bar > .actions-container > .action-item > .action-label {
+        padding-inline: var(--dc-space-3);
+        text-transform: none;
+        font-size: var(--dc-label);
+        font-weight: var(--dc-medium);
+    }
+    .additional-details-container .additional-details-element > .additional-details-title {
+        font-size: var(--dc-label);
+        font-weight: var(--dc-section);
+        padding-bottom: var(--dc-space-2);
+    }
+    .additional-details-container .category {
+        border-radius: var(--dc-radius-sm);
+    }
+}

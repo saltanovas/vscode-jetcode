@@ -18,6 +18,7 @@ const styles = [
     'navigation',
     'palette',
     'popups',
+    'notifications',
     'tabs',
     'workbench',
     'editor',

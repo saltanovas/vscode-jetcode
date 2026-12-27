@@ -280,9 +280,9 @@
         "notificationCenter.border": "#515151",
         "notificationCenterHeader.background": "#45494a",
         "notificationToast.border": "#515151",
-        "notifications.background": "#3c3f41",
+        "notifications.background": "#414548",
         "notifications.border": "#515151",
-        "notifications.foreground": "#bbbbbb",
+        "notifications.foreground": "#ced0d6",
 
         // ── Settings and welcome page ──
         "settings.dropdownBackground": "#45494a",

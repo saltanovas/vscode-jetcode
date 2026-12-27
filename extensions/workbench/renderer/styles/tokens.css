@@ -25,6 +25,7 @@
     --dc-muted: #999da3;
     --dc-foreground: #e0e1e3;
     --dc-hover: #ffffff12;
+    --dc-focus: #929ba5;
     --dc-error: var(--vscode-editorError-foreground);
     --dc-shadow: 0 6px 18px #00000038, 0 1px 4px #00000024;
     --dc-divider: #ffffff19;

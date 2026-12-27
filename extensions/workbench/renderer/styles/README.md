@@ -16,6 +16,7 @@ The build embeds the Latin variable font from `@fontsource-variable/geist` 6.0.1
 | `tokens.css` | Shared type, spacing, radii, dividers and shadows |
 | `workbench.css`, `navigation.css`, `popups.css`, `motion.css` | Shared surfaces, controls and motion preferences |
 | `titlebar`, `statusbar`, `palette`, `gutter` | Each has a stylesheet and an optional renderer script |
+| `notifications.css` | Toast styling and the notification centre |
 | `editor.css`, `git.css`, `tabs.css` | Editor details, source control and tab indicators |
 | `completion.css`, `completion-icons.css`, `dotcmd.css` | Suggestion layout, icons and optional dotcmd rows |
 | `../../theme.json` | The theme label and workbench class, used by the extension, the builder and every script |
@@ -34,6 +35,7 @@ The builder inlines `url("icons/name.svg")` references. The SVGs are from JetBra
 - **Quick Access** — English placeholders identify picker modes. CSS scales Monaco’s 22px rows to 26px. The footer reads accessibility metadata. VS Code handles search and selection.
 - **Gutter** — Only forward a plain left-click to one visible Java Run link above the glyph. Leave breakpoints, diff editors and ambiguous targets to VS Code.
 - **Completions** — Dotcmd marks headings, commands and fixes with U+2062, U+2063 and U+2064. Edit `extras/suggest-widget.css` in the sibling `vscode-dotcmd` checkout, then run `npm run sync:dotcmd` from `extensions/workbench`.
+- **Notifications** — Keep native list sizing and positioning for both toasts and the notification centre. Auto heights can collapse the viewport before VS Code mounts its rows.
 - **Tabs** — The build recreates VS Code’s generated decoration classes. Check Git and problem indicators after updates.
 
 ## Checks after VS Code updates
@@ -45,4 +47,5 @@ Reapply the loader and check **Help → Toggle Developer Tools → Console** for
 3. Try Cmd+P, Cmd+Shift+P, `@` and `#`. Check long paths, scrolling, empty results and the last result.
 4. Open dotfiles and confirm Java stays inactive. In a Java project, switch to Markdown and check the Run menu and native debug controls.
 5. Check a Java main method, an override and a breakpoint. Disable Dotcmd and verify normal completions.
-6. Check tabs with unsaved edits, Git changes, errors and warnings. Review commit history and diff colours.
+6. Check toasts with one line, several lines, buttons and progress. Open the notification centre and scroll it.
+7. Check tabs with unsaved edits, Git changes, errors and warnings. Review commit history and diff colours.

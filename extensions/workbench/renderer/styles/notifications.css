@@ -1,0 +1,57 @@
+/* VS Code measures virtual rows for both toasts and the notification centre. */
+:scope > .notifications-toasts :is(.notifications-list-container, .notification-toast, .monaco-scrollable-element, .monaco-list, .monaco-list-row) {
+    border-radius: var(--dc-radius-lg) !important;
+}
+:scope > .notifications-toasts .notifications-list-container,
+:scope > .notifications-center {
+    box-shadow: var(--dc-shadow) !important;
+}
+
+/* Share the title bar's focus colour. VS Code still draws and places the outline. */
+:scope > :is(.notifications-toasts, .notifications-center) {
+    --vscode-focusBorder: var(--dc-focus);
+}
+
+/* The notification centre scrolls a virtual list. Keep its native row heights. */
+:scope > .notifications-center {
+    border-radius: var(--dc-radius-lg);
+    > .notifications-center-header {
+        padding-left: var(--dc-space-3);
+        > .notifications-center-header-title {
+            font: var(--dc-section) var(--dc-compact) var(--dc-family);
+            text-transform: none;
+        }
+    }
+}
+
+/* Match the native selectors' specificity so these win through @scope. */
+:scope .notifications-list-container .notification-list-item {
+    --severity-width: calc(var(--dc-icon) + 2 * var(--dc-space));
+    .notification-list-item-icon {
+        flex-basis: var(--dc-icon);
+        margin-inline: var(--dc-space);
+        font-size: var(--dc-icon) !important;
+    }
+    .notification-list-item-source {
+        font: var(--dc-weight) var(--dc-small) var(--dc-family);
+        color: var(--dc-muted);
+    }
+    /* Line the source up with the message, past the severity icon. */
+    .notification-list-item-details-row {
+        padding-left: var(--severity-width);
+    }
+    /* A 24px target, with room for the focus outline inside the clipped container. */
+    .notification-list-item-buttons-container {
+        > :is(.monaco-button, .monaco-button-dropdown) {
+            margin: 3px;
+            border-radius: var(--dc-radius-sm);
+        }
+        .monaco-text-button {
+            padding: 3px var(--dc-space-2);
+            font: var(--dc-medium) var(--dc-small)/16px var(--dc-family);
+        }
+        .monaco-dropdown-button {
+            padding: 3px 5px;
+        }
+    }
+}

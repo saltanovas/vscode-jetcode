@@ -41,7 +41,6 @@
         color: #d5d7da;
         cursor: pointer;
         font: var(--dc-weight) var(--dc-label) var(--dc-family);
-        letter-spacing: var(--dc-tracking);
     }
     .dc-title button:hover,
     .dc-title button:focus-visible {
@@ -65,7 +64,7 @@
         white-space: nowrap;
     }
     .dc-project .dc-label {
-        font-weight: var(--dc-semibold);
+        font-weight: 700;
         color: #eceef0;
     }
     .dc-title .dc-project {

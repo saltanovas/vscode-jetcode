@@ -17,10 +17,15 @@
     .statusbar-item-label {
         font-family: var(--dc-family);
         font-weight: var(--dc-weight);
-        font-size: var(--dc-label) !important;
-        letter-spacing: var(--dc-tracking);
+        font-size: var(--dc-compact) !important;
         padding-inline: var(--dc-space-2) !important;
         border-radius: var(--dc-radius-sm) !important;
+    }
+    /* Git renders both counts and arrows as a single text node. */
+    .statusbar-item-label:has(.codicon-sync) {
+        letter-spacing: 1px;
+        word-spacing: var(--dc-space);
+        .codicon { letter-spacing: normal; }
     }
     .statusbar-item-label .codicon {
         font-size: var(--dc-status-icon) !important;
@@ -33,8 +38,7 @@
     }
     .statusbar-item-label[data-dc-compact]::after,
     [data-dc-problems] [data-dc-count]::after {
-        font: var(--dc-weight) var(--dc-label) var(--dc-family);
-        letter-spacing: var(--dc-tracking);
+        font: var(--dc-weight) var(--dc-compact) var(--dc-family);
         font-variant-numeric: tabular-nums;
     }
     [id='status.editor.selection'] .statusbar-item-label {

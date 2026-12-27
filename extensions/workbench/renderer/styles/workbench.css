@@ -13,7 +13,6 @@
     font-family: var(--dc-family) !important;
     font-size: var(--dc-label) !important;
     font-weight: var(--dc-weight) !important;
-    letter-spacing: var(--dc-tracking);
 }
 /* Blend inline actions with the row and keep the full native click target. */
 .part:is(.sidebar,.auxiliarybar,.panel) .monaco-list-row .monaco-action-bar {
@@ -104,12 +103,23 @@
         padding-inline: var(--dc-space);
         box-sizing: border-box;
     }
-    .monaco-list-row :is(.monaco-icon-label, .label-name, .linematch) {
-        font-size: calc((var(--dc-small) + var(--dc-label)) / 2) !important;
-    }
-    :is(.pane-header .title, .title-label h2, .monaco-list-row .resource-group > .name) {
+    .title-label h2 {
         font-weight: var(--dc-semibold) !important;
-        letter-spacing: var(--dc-tracking);
+    }
+    :is(.pane-header .title, .monaco-list-row .resource-group > .name) {
+        font-size: var(--dc-compact) !important;
+        font-weight: var(--dc-section) !important;
+    }
+    .monaco-list-row {
+        .file-icon .label-name {
+            font-weight: 400 !important;
+        }
+        .folder-icon .label-name, &.selected .label-name {
+            font-weight: var(--dc-medium) !important;
+        }
+        .monaco-icon-label .label-description {
+            font: 400 var(--dc-small) var(--dc-family);
+        }
     }
     .pane-header {
         padding-inline: var(--dc-space);

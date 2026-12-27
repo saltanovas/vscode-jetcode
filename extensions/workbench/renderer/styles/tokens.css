@@ -13,9 +13,11 @@
     --dc-caption: 11px;
     --dc-small: 12px;
     --dc-label: 13px;
-    --dc-family: -apple-system, sans-serif;
-    --dc-weight: 500;
-    --dc-tracking: 0.2px;
+    --dc-compact: 12.5px;
+    --dc-family: "JetCode Geist", -apple-system, system-ui, sans-serif;
+    --dc-weight: 450;
+    --dc-medium: 500;
+    --dc-section: 550;
     --dc-semibold: 600;
     --dc-status-icon: 17px;
     --dc-icon: 16px;

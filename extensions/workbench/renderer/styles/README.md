@@ -6,6 +6,8 @@ Follow the [desktop setup](../../README.md) before editing the renderer.
 
 From `extensions/workbench`, run `npm run build` and `npm test`. Commit `renderer/custom.css` and `renderer/custom.js` with their sources. Run **Reload Custom CSS and JS** and restart VS Code to apply changes.
 
+The build embeds the Latin variable font from `@fontsource-variable/geist` 6.0.1. Keep the [font licence](../fonts/Geist-OFL.txt) with the font. Other scripts fall back to the system UI font.
+
 ## Source files
 
 | Source | Responsibility |

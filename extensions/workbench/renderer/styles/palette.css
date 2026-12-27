@@ -76,7 +76,7 @@
         outline: none !important;
     }
     .quick-input-box .monaco-inputbox input {
-        font: var(--dc-weight) 14px/20px var(--dc-family) !important;
+        font: var(--dc-weight) 15px/20px var(--dc-family) !important;
         letter-spacing: normal;
         padding: 0 !important;
         &:placeholder-shown { text-overflow: ellipsis; }
@@ -147,12 +147,8 @@
         unicode-bidi: isolate;
         margin-left: 0;
     }
-    .label-name {
-        font-weight: 400 !important;
-        letter-spacing: var(--dc-tracking) !important;
-    }
     .monaco-list-row.focused .label-name {
-        font-weight: var(--dc-weight) !important;
+        font-weight: var(--dc-medium) !important;
     }
     .monaco-list-row .label-description,
     .monaco-list-row .label-description .monaco-highlighted-label {
@@ -168,7 +164,6 @@
     .quick-input-list-separator {
         text-transform: none;
         font: var(--dc-weight) var(--dc-caption) var(--dc-family);
-        letter-spacing: var(--dc-tracking);
         color: #a7b3c1 !important;
     }
     .focused .quick-input-list-separator {

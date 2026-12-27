@@ -4,7 +4,7 @@ Follow the [desktop setup](../../README.md) before editing the renderer.
 
 ## Build and reload
 
-From `extensions/workbench`, run `npm run build` and `npm test`. Commit `renderer/custom.css` and `renderer/custom.js` with their sources. Run **Reload Custom CSS and JS** and restart VS Code to apply changes.
+From `extensions/workbench`, run `npm run build` and `npm test`. Commit `renderer/custom.css` and `renderer/custom.js` with their sources. For live development, disable `jetcode.workbench.manageRenderer` and point the loader imports at the checkout’s `renderer/custom.css` and `renderer/custom.js`. Run **Reload Custom CSS and JS** and restart VS Code after rebuilding. Re-enable automatic management and restart VS Code to return to the installed bundle.
 
 The build embeds the Latin variable font from `@fontsource-variable/geist` 6.0.1. Keep the [font licence](../fonts/Geist-OFL.txt) with the font. Other scripts fall back to the system UI font.
 

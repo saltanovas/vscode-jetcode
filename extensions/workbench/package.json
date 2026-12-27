@@ -14,6 +14,20 @@
   "activationEvents": [
     "onStartupFinished"
   ],
+  "extensionKind": ["ui"],
+  "contributes": {
+    "configuration": {
+      "title": "JetCode Workbench",
+      "properties": {
+        "jetcode.workbench.manageRenderer": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Keep the local JetCode renderer and Custom CSS and JS Loader imports up to date at startup."
+        }
+      }
+    }
+  },
   "main": "./src/extension.js",
   "capabilities": {
     "untrustedWorkspaces": {

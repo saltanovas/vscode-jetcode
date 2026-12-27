@@ -2,3 +2,6 @@ test/**
 renderer/**
 .gitignore
 *.vsix
+!renderer/custom.css
+!renderer/custom.js
+!renderer/fonts/Geist-OFL.txt

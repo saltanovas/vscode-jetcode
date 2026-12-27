@@ -1,3 +1,4 @@
+const { configureRenderer } = require('./renderer');
 const { createRegistry } = require('./launch');
 
 const { label: theme } = require('../theme.json');
@@ -14,6 +15,8 @@ const actions = {
 
 function activate(context, vscode = require('vscode')) {
     const { workspace, window, StatusBarAlignment } = vscode;
+    configureRenderer(context, vscode).catch(error =>
+        window.showWarningMessage('JetCode could not update the renderer. ' + error.message));
     const items = new Map();
     function show(id, command, label = '') {
         let item = items.get(id);

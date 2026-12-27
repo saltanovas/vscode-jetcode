@@ -8,24 +8,14 @@ JetCode Workbench uses custom CSS and JavaScript to go beyond VS Code’s theme 
 
 Requires VS Code 1.150 or later. The layout was tested on **VS Code 1.151.1 on macOS with English labels**. Updates can change the internal markup or labels that the renderer uses.
 
-Keep a local checkout of JetCode. The loader reads the CSS and JavaScript from that checkout.
+Workbench ships its CSS, JavaScript and embedded assets in the extension.
 
-1. Install JetCode Workbench, JetCode Themes and [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css). The loader modifies your VS Code installation, so only load files you trust.
-2. Select **Darcula IntelliJ** and keep the status bar visible.
-3. Add these settings to `settings.json`. Adjust the checkout path if needed.
+1. Install JetCode Workbench, JetCode Themes and [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css) locally.
+2. Select **Darcula IntelliJ**. Enable **Window: Command Center** and set **Debug: Tool Bar Location** to `commandCenter`.
+3. Restart VS Code. Workbench copies its bundled files to `~/.local/share/jetcode/renderer/` and registers them in your user settings.
+4. Review `vscode_custom_css.imports`, run **Reload Custom CSS and JS** and restart VS Code. The loader modifies VS Code itself, so only load files you trust.
 
-```json
-{
-    "window.commandCenter": true,
-    "debug.toolBarLocation": "commandCenter",
-    "vscode_custom_css.imports": [
-        "file://${userHome}/p/vscode-jetcode/extensions/workbench/renderer/custom.css",
-        "file://${userHome}/p/vscode-jetcode/extensions/workbench/renderer/custom.js"
-    ]
-}
-```
-
-Run **Reload Custom CSS and JS** and restart VS Code. Repeat after changing the renderer or imports. To restore the native interface, disable custom CSS and remove the imports.
+Repeat step 4 when Workbench reports a renderer update. To manage imports yourself, turn off `jetcode.workbench.manageRenderer`. To restore the native layout, turn off that setting, remove the two JetCode imports and reload the loader.
 
 ## Java controls
 

@@ -2,6 +2,8 @@
 
 JetCode brings a JetBrains-inspired interface, Java navigation and Git tools to VS Code. Install the **JetCode** extension pack (`jetcode.pack`) or choose individual extensions.
 
+![JetCode in VS Code with the Orchard project, Git branch, Java run target and Darcula IntelliJ editor](extensions/jetcode/images/workbench.png)
+
 | Extension | What it adds |
 | --- | --- |
 | [Themes](extensions/themes) | A collection of JetBrains-inspired colour themes. Currently includes Darcula IntelliJ only. |

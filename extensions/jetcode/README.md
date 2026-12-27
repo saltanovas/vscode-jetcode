@@ -2,6 +2,8 @@
 
 The pack installs four VS Code extensions. Each can be disabled independently.
 
+![JetCode in VS Code with the Orchard project, Git branch, Java run target and Darcula IntelliJ editor](images/workbench.png)
+
 | Extension | What it adds |
 | --- | --- |
 | JetCode Themes | A collection of JetBrains-inspired colour themes. Currently includes Darcula IntelliJ only. |

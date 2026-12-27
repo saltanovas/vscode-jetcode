@@ -2,6 +2,8 @@
 
 JetCode IDE gives VS Code’s language and Git tools a JetBrains-style look and feel. It shows usage counts and Git blame beside your code, puts a Run shortcut in the Java gutter and remembers your run target across tabs.
 
+![Java run target menu in JetCode Workbench, with inline usage counts and a Run shortcut beside main](images/run.png)
+
 ## Requirements
 
 Open a trusted workspace in VS Code 1.150 or later.

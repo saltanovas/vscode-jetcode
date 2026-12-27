@@ -2,6 +2,8 @@
 
 JetCode Themes is a collection of JetBrains-inspired colour themes. The only theme so far is **Darcula IntelliJ**, a port of IntelliJ IDEA’s Darcula with a few personal tweaks.
 
+![Java syntax highlighting in Darcula IntelliJ](images/darcula.png)
+
 ## Language support
 
 The theme works with VS Code’s built-in grammars. JetCode adds custom highlighting for Java annotations and uses semantic tokens from [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) to distinguish fields, static methods and enum members.

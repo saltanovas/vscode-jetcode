@@ -2,6 +2,8 @@
 
 JetCode Workbench uses custom CSS and JavaScript to go beyond VS Code’s theme settings. It puts project and Git branch controls in the title bar, simplifies the status bar and redesigns the Command Palette.
 
+![Command Palette showing matching sidebar commands and their keyboard shortcuts](images/palette.png)
+
 ## Desktop setup
 
 Requires VS Code 1.150 or later. The layout was tested on **VS Code 1.151.1 on macOS with English labels**. Updates can change the internal markup or labels that the renderer uses.

@@ -1,11 +1,11 @@
 # JetCode Icons
 
-VS Code has separate settings for file icons and interface controls. Changing one leaves the other unchanged.
+Choose either icon theme independently in VS Code’s Preferences.
 
-| Preference | Theme | Icons |
-| --- | --- | --- |
-| File Icon Theme | JetCode Files | Files and folders |
-| Product Icon Theme | JetCode Icons | Navigation, Git, testing and debugging |
+| Theme | Preview |
+| --- | --- |
+| **JetCode Files**<br>File Icon Theme | ![Folder, language, web and project file icons](images/files.png) |
+| **JetCode Icons**<br>Product Icon Theme | ![Workspace, navigation, Git, debugging and diagnostic icons](images/icons.png) |
 
 Explorer uses the shell icon for files it recognises as `shellscript`. For unopened scripts without an extension, you may need a filename pattern in `files.associations`.
 

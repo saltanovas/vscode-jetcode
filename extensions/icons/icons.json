@@ -1,0 +1,629 @@
+{
+  "fonts": [
+    {
+      "id": "jetcode-icons",
+      "src": [
+        {
+          "path": "./icons.woff",
+          "format": "woff"
+        }
+      ],
+      "weight": "normal",
+      "style": "normal"
+    }
+  ],
+  "iconDefinitions": {
+    "files": {
+      "fontCharacter": "\\e000"
+    },
+    "explorer-view-icon": {
+      "fontCharacter": "\\e000"
+    },
+    "folder": {
+      "fontCharacter": "\\e000"
+    },
+    "folder-opened": {
+      "fontCharacter": "\\e001"
+    },
+    "file": {
+      "fontCharacter": "\\e002"
+    },
+    "new-file": {
+      "fontCharacter": "\\e003"
+    },
+    "new-folder": {
+      "fontCharacter": "\\e004"
+    },
+    "search": {
+      "fontCharacter": "\\e005"
+    },
+    "search-view-icon": {
+      "fontCharacter": "\\e005"
+    },
+    "search-compact": {
+      "fontCharacter": "\\e005"
+    },
+    "source-control": {
+      "fontCharacter": "\\e006"
+    },
+    "source-control-view-icon": {
+      "fontCharacter": "\\e006"
+    },
+    "git-branch": {
+      "fontCharacter": "\\e006"
+    },
+    "git-branch-compact": {
+      "fontCharacter": "\\e006"
+    },
+    "extensions": {
+      "fontCharacter": "\\e007"
+    },
+    "extensions-view-icon": {
+      "fontCharacter": "\\e007"
+    },
+    "beaker": {
+      "fontCharacter": "\\e008"
+    },
+    "test-view-icon": {
+      "fontCharacter": "\\e008"
+    },
+    "account": {
+      "fontCharacter": "\\e009"
+    },
+    "accounts-view-bar-icon": {
+      "fontCharacter": "\\e009"
+    },
+    "settings-gear": {
+      "fontCharacter": "\\e00a"
+    },
+    "gear": {
+      "fontCharacter": "\\e00a"
+    },
+    "settings-view-bar-icon": {
+      "fontCharacter": "\\e00a"
+    },
+    "debug-configure": {
+      "fontCharacter": "\\e00a"
+    },
+    "notifications-configure": {
+      "fontCharacter": "\\e00a"
+    },
+    "settings": {
+      "fontCharacter": "\\e00b"
+    },
+    "layout": {
+      "fontCharacter": "\\e00c"
+    },
+    "configure-layout-icon": {
+      "fontCharacter": "\\e00c"
+    },
+    "split-horizontal": {
+      "fontCharacter": "\\e00d"
+    },
+    "split-vertical": {
+      "fontCharacter": "\\e00e"
+    },
+    "layout-sidebar-left": {
+      "fontCharacter": "\\e00f"
+    },
+    "panel-left": {
+      "fontCharacter": "\\e00f"
+    },
+    "layout-sidebar-left-off": {
+      "fontCharacter": "\\e010"
+    },
+    "layout-sidebar-right": {
+      "fontCharacter": "\\e011"
+    },
+    "panel-right": {
+      "fontCharacter": "\\e011"
+    },
+    "layout-sidebar-right-off": {
+      "fontCharacter": "\\e012"
+    },
+    "layout-panel": {
+      "fontCharacter": "\\e013"
+    },
+    "panel-bottom": {
+      "fontCharacter": "\\e013"
+    },
+    "layout-panel-off": {
+      "fontCharacter": "\\e014"
+    },
+    "terminal": {
+      "fontCharacter": "\\e015"
+    },
+    "terminal-view-icon": {
+      "fontCharacter": "\\e015"
+    },
+    "remote": {
+      "fontCharacter": "\\e016"
+    },
+    "bracket": {
+      "fontCharacter": "\\e017"
+    },
+    "arrow-left": {
+      "fontCharacter": "\\e018"
+    },
+    "chevron-left": {
+      "fontCharacter": "\\e019"
+    },
+    "chevron-left-compact": {
+      "fontCharacter": "\\e019"
+    },
+    "arrow-right": {
+      "fontCharacter": "\\e01a"
+    },
+    "chevron-right": {
+      "fontCharacter": "\\e01b"
+    },
+    "chevron-right-compact": {
+      "fontCharacter": "\\e01b"
+    },
+    "view-pane-container-collapsed": {
+      "fontCharacter": "\\e01b"
+    },
+    "folding-collapsed": {
+      "fontCharacter": "\\e01b"
+    },
+    "folding-manual-collapsed": {
+      "fontCharacter": "\\e01b"
+    },
+    "find-collapsed": {
+      "fontCharacter": "\\e01b"
+    },
+    "arrow-up": {
+      "fontCharacter": "\\e01c"
+    },
+    "chevron-up": {
+      "fontCharacter": "\\e01d"
+    },
+    "chevron-up-compact": {
+      "fontCharacter": "\\e01d"
+    },
+    "parameter-hints-previous": {
+      "fontCharacter": "\\e01d"
+    },
+    "arrow-down": {
+      "fontCharacter": "\\e01e"
+    },
+    "chevron-down": {
+      "fontCharacter": "\\e01f"
+    },
+    "chevron-down-compact": {
+      "fontCharacter": "\\e01f"
+    },
+    "view-pane-container-expanded": {
+      "fontCharacter": "\\e01f"
+    },
+    "tree-item-expanded": {
+      "fontCharacter": "\\e01f"
+    },
+    "folding-expanded": {
+      "fontCharacter": "\\e01f"
+    },
+    "folding-manual-expanded": {
+      "fontCharacter": "\\e01f"
+    },
+    "find-expanded": {
+      "fontCharacter": "\\e01f"
+    },
+    "drop-down-button": {
+      "fontCharacter": "\\e01f"
+    },
+    "parameter-hints-next": {
+      "fontCharacter": "\\e01f"
+    },
+    "add": {
+      "fontCharacter": "\\e020"
+    },
+    "plus": {
+      "fontCharacter": "\\e020"
+    },
+    "add-compact": {
+      "fontCharacter": "\\e020"
+    },
+    "remove": {
+      "fontCharacter": "\\e021"
+    },
+    "dash": {
+      "fontCharacter": "\\e021"
+    },
+    "close": {
+      "fontCharacter": "\\e022"
+    },
+    "widget-close": {
+      "fontCharacter": "\\e022"
+    },
+    "panel-close": {
+      "fontCharacter": "\\e022"
+    },
+    "notifications-clear": {
+      "fontCharacter": "\\e022"
+    },
+    "search-remove": {
+      "fontCharacter": "\\e022"
+    },
+    "close-small": {
+      "fontCharacter": "\\e023"
+    },
+    "ellipsis": {
+      "fontCharacter": "\\e024"
+    },
+    "more": {
+      "fontCharacter": "\\e024"
+    },
+    "toolbar-more": {
+      "fontCharacter": "\\e024"
+    },
+    "kebab-vertical": {
+      "fontCharacter": "\\e025"
+    },
+    "check": {
+      "fontCharacter": "\\e026"
+    },
+    "check-all": {
+      "fontCharacter": "\\e027"
+    },
+    "edit": {
+      "fontCharacter": "\\e028"
+    },
+    "pencil": {
+      "fontCharacter": "\\e028"
+    },
+    "copy": {
+      "fontCharacter": "\\e029"
+    },
+    "trash": {
+      "fontCharacter": "\\e02a"
+    },
+    "collapse-all": {
+      "fontCharacter": "\\e02b"
+    },
+    "search-collapse-results": {
+      "fontCharacter": "\\e02b"
+    },
+    "debug-collapse-all": {
+      "fontCharacter": "\\e02b"
+    },
+    "expand-all": {
+      "fontCharacter": "\\e02c"
+    },
+    "search-expand-results": {
+      "fontCharacter": "\\e02c"
+    },
+    "list-selection": {
+      "fontCharacter": "\\e02d"
+    },
+    "list-unordered": {
+      "fontCharacter": "\\e02e"
+    },
+    "filter": {
+      "fontCharacter": "\\e02f"
+    },
+    "testing-filter": {
+      "fontCharacter": "\\e02f"
+    },
+    "history": {
+      "fontCharacter": "\\e030"
+    },
+    "timeline-view-icon": {
+      "fontCharacter": "\\e030"
+    },
+    "discard": {
+      "fontCharacter": "\\e031"
+    },
+    "settings-discard": {
+      "fontCharacter": "\\e031"
+    },
+    "redo": {
+      "fontCharacter": "\\e032"
+    },
+    "refresh": {
+      "fontCharacter": "\\e033"
+    },
+    "refresh-compact": {
+      "fontCharacter": "\\e033"
+    },
+    "search-refresh": {
+      "fontCharacter": "\\e033"
+    },
+    "testing-refresh-tests": {
+      "fontCharacter": "\\e033"
+    },
+    "sync": {
+      "fontCharacter": "\\e034"
+    },
+    "sync-compact": {
+      "fontCharacter": "\\e034"
+    },
+    "go-to-file": {
+      "fontCharacter": "\\e035"
+    },
+    "link-external": {
+      "fontCharacter": "\\e036"
+    },
+    "git-branch-changes": {
+      "fontCharacter": "\\e037"
+    },
+    "git-branch-staged-changes": {
+      "fontCharacter": "\\e038"
+    },
+    "git-branch-conflicts": {
+      "fontCharacter": "\\e039"
+    },
+    "git-branch-create": {
+      "fontCharacter": "\\e03a"
+    },
+    "git-branch-delete": {
+      "fontCharacter": "\\e03b"
+    },
+    "git-commit": {
+      "fontCharacter": "\\e03c"
+    },
+    "git-merge": {
+      "fontCharacter": "\\e03d"
+    },
+    "git-compare": {
+      "fontCharacter": "\\e03e"
+    },
+    "compare-changes": {
+      "fontCharacter": "\\e03e"
+    },
+    "git-pull-request": {
+      "fontCharacter": "\\e03f"
+    },
+    "repo": {
+      "fontCharacter": "\\e040"
+    },
+    "git-fetch": {
+      "fontCharacter": "\\e041"
+    },
+    "cloud-download": {
+      "fontCharacter": "\\e041"
+    },
+    "cloud-upload": {
+      "fontCharacter": "\\e042"
+    },
+    "diff": {
+      "fontCharacter": "\\e043"
+    },
+    "diff-added": {
+      "fontCharacter": "\\e044"
+    },
+    "diff-removed": {
+      "fontCharacter": "\\e045"
+    },
+    "diff-modified": {
+      "fontCharacter": "\\e046"
+    },
+    "play": {
+      "fontCharacter": "\\e047"
+    },
+    "run": {
+      "fontCharacter": "\\e047"
+    },
+    "run-compact": {
+      "fontCharacter": "\\e047"
+    },
+    "debug-run": {
+      "fontCharacter": "\\e047"
+    },
+    "debug-start": {
+      "fontCharacter": "\\e047"
+    },
+    "testing-run-icon": {
+      "fontCharacter": "\\e047"
+    },
+    "notebook-execute": {
+      "fontCharacter": "\\e047"
+    },
+    "play-circle": {
+      "fontCharacter": "\\e048"
+    },
+    "run-all": {
+      "fontCharacter": "\\e049"
+    },
+    "testing-run-all-icon": {
+      "fontCharacter": "\\e049"
+    },
+    "debug-alt": {
+      "fontCharacter": "\\e04a"
+    },
+    "debug-alt-small": {
+      "fontCharacter": "\\e04a"
+    },
+    "testing-debug-icon": {
+      "fontCharacter": "\\e04a"
+    },
+    "debug": {
+      "fontCharacter": "\\e04b"
+    },
+    "run-view-icon": {
+      "fontCharacter": "\\e04b"
+    },
+    "debug-continue": {
+      "fontCharacter": "\\e04c"
+    },
+    "debug-continue-small": {
+      "fontCharacter": "\\e04c"
+    },
+    "debug-reverse-continue": {
+      "fontCharacter": "\\e04d"
+    },
+    "debug-stop": {
+      "fontCharacter": "\\e04e"
+    },
+    "debug-pause": {
+      "fontCharacter": "\\e04f"
+    },
+    "debug-restart": {
+      "fontCharacter": "\\e050"
+    },
+    "debug-rerun": {
+      "fontCharacter": "\\e050"
+    },
+    "testing-rerun-icon": {
+      "fontCharacter": "\\e050"
+    },
+    "debug-disconnect": {
+      "fontCharacter": "\\e051"
+    },
+    "debug-disconnect-compact": {
+      "fontCharacter": "\\e051"
+    },
+    "debug-step-over": {
+      "fontCharacter": "\\e052"
+    },
+    "debug-step-back": {
+      "fontCharacter": "\\e053"
+    },
+    "debug-step-into": {
+      "fontCharacter": "\\e054"
+    },
+    "debug-step-out": {
+      "fontCharacter": "\\e055"
+    },
+    "debug-console": {
+      "fontCharacter": "\\e056"
+    },
+    "debug-console-view-icon": {
+      "fontCharacter": "\\e056"
+    },
+    "debug-gripper": {
+      "fontCharacter": "\\e057"
+    },
+    "debug-stackframe-active": {
+      "fontCharacter": "\\e058"
+    },
+    "debug-stackframe": {
+      "fontCharacter": "\\e059"
+    },
+    "debug-stackframe-focused": {
+      "fontCharacter": "\\e059"
+    },
+    "debug-stackframe-dot": {
+      "fontCharacter": "\\e05a"
+    },
+    "debug-hint": {
+      "fontCharacter": "\\e05b"
+    },
+    "debug-breakpoint": {
+      "fontCharacter": "\\e05c"
+    },
+    "breakpoints-view-icon": {
+      "fontCharacter": "\\e05c"
+    },
+    "debug-breakpoint-disabled": {
+      "fontCharacter": "\\e05d"
+    },
+    "debug-breakpoint-unverified": {
+      "fontCharacter": "\\e05e"
+    },
+    "debug-breakpoint-pending": {
+      "fontCharacter": "\\e05f"
+    },
+    "debug-breakpoint-unsupported": {
+      "fontCharacter": "\\e060"
+    },
+    "debug-breakpoint-conditional": {
+      "fontCharacter": "\\e061"
+    },
+    "debug-breakpoint-conditional-disabled": {
+      "fontCharacter": "\\e062"
+    },
+    "debug-breakpoint-conditional-unverified": {
+      "fontCharacter": "\\e063"
+    },
+    "debug-breakpoint-log": {
+      "fontCharacter": "\\e064"
+    },
+    "debug-breakpoint-log-disabled": {
+      "fontCharacter": "\\e065"
+    },
+    "debug-breakpoint-log-unverified": {
+      "fontCharacter": "\\e066"
+    },
+    "debug-breakpoint-function": {
+      "fontCharacter": "\\e067"
+    },
+    "debug-breakpoint-function-disabled": {
+      "fontCharacter": "\\e068"
+    },
+    "debug-breakpoint-function-unverified": {
+      "fontCharacter": "\\e069"
+    },
+    "debug-breakpoint-data": {
+      "fontCharacter": "\\e06a"
+    },
+    "debug-breakpoint-data-disabled": {
+      "fontCharacter": "\\e06b"
+    },
+    "debug-breakpoint-data-unverified": {
+      "fontCharacter": "\\e06c"
+    },
+    "error": {
+      "fontCharacter": "\\e06d"
+    },
+    "error-compact": {
+      "fontCharacter": "\\e06d"
+    },
+    "dialog-error": {
+      "fontCharacter": "\\e06d"
+    },
+    "testing-failed-icon": {
+      "fontCharacter": "\\e06d"
+    },
+    "warning": {
+      "fontCharacter": "\\e06e"
+    },
+    "warning-compact": {
+      "fontCharacter": "\\e06e"
+    },
+    "dialog-warning": {
+      "fontCharacter": "\\e06e"
+    },
+    "info": {
+      "fontCharacter": "\\e06f"
+    },
+    "dialog-info": {
+      "fontCharacter": "\\e06f"
+    },
+    "pass": {
+      "fontCharacter": "\\e070"
+    },
+    "testing-passed-icon": {
+      "fontCharacter": "\\e070"
+    },
+    "circle-slash": {
+      "fontCharacter": "\\e071"
+    },
+    "testing-skipped-icon": {
+      "fontCharacter": "\\e071"
+    },
+    "circle-outline": {
+      "fontCharacter": "\\e072"
+    },
+    "testing-unset-icon": {
+      "fontCharacter": "\\e072"
+    },
+    "lightbulb": {
+      "fontCharacter": "\\e073"
+    },
+    "bell": {
+      "fontCharacter": "\\e074"
+    },
+    "bell-dot": {
+      "fontCharacter": "\\e075"
+    },
+    "comment": {
+      "fontCharacter": "\\e076"
+    },
+    "chat-view-icon": {
+      "fontCharacter": "\\e076"
+    },
+    "pin": {
+      "fontCharacter": "\\e077"
+    }
+  }
+}

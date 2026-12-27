@@ -37,7 +37,8 @@
     --dc-hover: #ffffff12;
     --dc-focus: #929ba5;
     --dc-error: var(--vscode-editorError-foreground);
-    --dc-shadow: 0 6px 18px #00000038, 0 1px 4px #00000024;
+    /* A dark hairline outside the light border keeps floating edges crisp. */
+    --dc-shadow: 0 0 0 1px #00000059, 0 10px 28px #0000004d, 0 2px 6px #00000033;
     --dc-divider: #ffffff19;
 }
 
@@ -686,7 +687,7 @@
     background: var(--vscode-quickInput-background) !important;
     border: 1px solid #585d62 !important;
     border-radius: 10px !important;
-    box-shadow: 0 14px 36px #00000054, 0 2px 6px #00000030, 0 0 0 150vmax #10121655 !important;
+    box-shadow: var(--dc-shadow), 0 0 0 150vmax #10121655 !important;
     overflow: hidden;
     @media (max-height: 540px) {
         top: 8vh !important;
@@ -751,11 +752,10 @@
         display: none;
     }
     .quick-input-list .monaco-list-row {
-        border-radius: calc(var(--dc-radius) / var(--palette-scale)) !important;
+        border-radius: calc(var(--dc-radius-sm) / var(--palette-scale)) !important;
         transition: none !important;
         &.focused {
-            background-color: #28559c !important;
-            box-shadow: inset 0 0 0 1px #abcfff42;
+            background-color: var(--vscode-quickInputList-focusBackground) !important;
             color: #fff !important;
             .label-name { color: #fff !important; }
             .label-description { color: #d3def0 !important; opacity: 1; }

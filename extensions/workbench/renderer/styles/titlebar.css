@@ -1,0 +1,262 @@
+/* The footer items are command targets for the title bar. */
+.part.statusbar .statusbar-item[id^='jetcode.workbench.title.'] {
+    display: none !important;
+}
+.part.titlebar {
+    /* Leave room for native macOS window controls only on macOS. */
+    --window-controls: 0px;
+    --history-width: 56px;
+    --toolbar-gap: 14px;
+    :scope.mac & { --window-controls: 84px; }
+
+    .dc-title {
+        display: flex;
+        align-items: center;
+        gap: var(--dc-space);
+        flex-shrink: 1;
+        min-width: 0;
+        position: relative;
+        z-index: 6;
+        -webkit-app-region: no-drag;
+    }
+    .dc-title [hidden],
+    .dc-title[hidden] {
+        display: none !important;
+    }
+    .dc-workspace {
+        flex: 1 1 auto;
+        margin-left: var(--window-controls);
+        max-width: calc(100% - var(--window-controls));
+    }
+    .dc-title button {
+        display: flex;
+        align-items: center;
+        gap: var(--dc-space-2);
+        height: 26px;
+        min-width: 0;
+        border: 0;
+        border-radius: var(--dc-radius-sm);
+        padding: 0 var(--dc-space-2);
+        background: transparent;
+        color: #d5d7da;
+        cursor: pointer;
+        font: var(--dc-weight) var(--dc-label) var(--dc-family);
+        letter-spacing: var(--dc-tracking);
+    }
+    .dc-title button:hover,
+    .dc-title button:focus-visible {
+        background: var(--dc-hover);
+        color: #fff;
+    }
+    .dc-title button:focus-visible {
+        outline: 1px solid #929ba5;
+    }
+    .dc-title .codicon {
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+    .dc-title .codicon-chevron-down {
+        font-size: var(--dc-caption);
+        color: #a3a6ab;
+    }
+    .dc-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .dc-project .dc-label {
+        font-weight: var(--dc-semibold);
+        color: #eceef0;
+    }
+    .dc-title .dc-project {
+        flex-shrink: 0;
+        max-width: 53%;
+    }
+    .dc-title .dc-project:has(+ [hidden]) {
+        max-width: 100%;
+    }
+    .dc-monogram {
+        display: grid;
+        place-items: center;
+        border-radius: var(--dc-radius-sm);
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        font-size: var(--dc-label);
+        color: #25252b;
+        font-weight: 750;
+    }
+    .dc-branch::before,
+    .dc-launch::after {
+        content: '';
+        align-self: center;
+        height: 14px;
+        border-left: 1px solid var(--dc-divider);
+    }
+    .dc-branch::before {
+        margin-right: var(--dc-space);
+    }
+    .dc-launch {
+        margin-left: auto;
+        margin-right: var(--toolbar-gap);
+    }
+    .dc-launch::after {
+        margin-left: var(--dc-space-half);
+    }
+    .dc-launch:not([hidden]) ~ .action-toolbar-container {
+        margin-left: 0 !important;
+    }
+    .dc-launch .codicon {
+        color: #80c683;
+    }
+    .dc-launch .dc-debug {
+        gap: 0;
+    }
+    .center-adjacent-toolbar-container,
+    .agent-status-badge-section,
+    .action-item:has(
+        > .codicon-panel-left,
+        > .codicon-panel-layout-icon-off,
+        > .codicon-panel-layout-icon,
+        > .codicon-auxiliarybar-right-layout-icon,
+        > .codicon-auxiliarybar-right-layout-icon-off
+    ) {
+        display: none !important;
+    }
+    .titlebar-left {
+        /* Keep history beside the workspace controls, even on short branches. */
+        flex: 0 1 max-content !important;
+        max-width: 42vw;
+        min-width: 0;
+        @media (max-width: 610px) {
+            flex-basis: var(--window-controls) !important;
+        }
+    }
+    .titlebar-right {
+        flex: 1 1 0 !important;
+    }
+    /* Keep native back and forward actions and the window drag region. */
+    .titlebar-center .action-item:is(.agent-status-container, .command-center-center) {
+        display: none !important;
+    }
+    .titlebar-center,
+    .window-title,
+    .command-center {
+        width: var(--history-width) !important;
+        min-width: 0 !important;
+        max-width: var(--history-width) !important;
+    }
+    .dc-run .dc-label {
+        max-width: min(185px, 17vw);
+    }
+    @media (max-width: 1100px) {
+        .dc-workspace .dc-branch {
+            display: none;
+        }
+        .dc-title .dc-project {
+            max-width: 100%;
+        }
+        .titlebar-right .action-item:has(.codicon-configure-layout-icon) {
+            display: none !important;
+        }
+    }
+    @media (max-width: 840px) {
+        .dc-run .dc-label {
+            display: none;
+        }
+        .dc-title .dc-run {
+            gap: 0;
+        }
+    }
+    @media (max-width: 500px) {
+        .titlebar-center {
+            display: none !important;
+        }
+    }
+    @media (max-width: 610px) {
+        .dc-title.dc-workspace {
+            display: none;
+        }
+    }
+}
+
+.part.titlebar .dc-launch {
+    .dc-options {
+        justify-content: center;
+        width: 26px;
+        padding: 0;
+        font: var(--dc-semibold) 19px/1 var(--dc-family);
+    }
+    &:has(.dc-launch-menu:popover-open) .dc-options {
+        background: #ffffff15;
+        color: #fff;
+    }
+    .dc-launch-menu {
+        position: fixed;
+        /* Native popover anchoring follows the trigger on resize and zoom. */
+        inset: auto;
+        position-area: bottom span-left;
+        justify-self: end;
+        margin: var(--dc-space) 0 0;
+        padding: var(--dc-space);
+        border: 1px solid var(--vscode-widget-border);
+        border-radius: var(--dc-radius-lg);
+        background: #3c3f41;
+        box-shadow: var(--dc-shadow);
+        -webkit-app-region: no-drag;
+    }
+    .dc-launch-menu button {
+        width: 100%;
+        height: 28px;
+        padding-inline: var(--dc-space-2) var(--dc-space-4);
+        border-radius: var(--dc-radius-sm);
+        color: var(--dc-foreground);
+        gap: 10px;
+    }
+    .dc-launch-menu .codicon {
+        color: inherit;
+    }
+    .dc-menu-parameters {
+        margin-top: var(--dc-space);
+        border-top: 1px solid var(--dc-divider);
+    }
+    .dc-launch-menu button:hover,
+    .dc-launch-menu:not(:has(button:hover)) button:focus {
+        color: #fff;
+        background: var(--vscode-list-activeSelectionBackground) !important;
+        outline: none !important;
+    }
+    button:focus:not(:focus-visible) {
+        outline: none !important;
+    }
+}
+
+/* Use VS Code's live debug actions and keep the search field hidden. */
+.part.titlebar:has(.command-center-center .codicon[class*="codicon-debug-"]) {
+    .dc-launch,
+    .command-center-center > :is(.codicon, .monaco-toolbar:has(.command-center-quick-pick)) {
+        display: none !important;
+    }
+    .titlebar-right {
+        width: auto !important;
+        flex: 0 0 auto !important;
+    }
+    .titlebar-center, .window-title, .command-center {
+        width: 100% !important;
+        max-width: none !important;
+    }
+    .titlebar-center {
+        display: flex !important;
+        flex: 1 1 auto !important;
+    }
+    .titlebar-center .action-item.command-center-center {
+        display: contents !important;
+    }
+    .command-center-center > .monaco-toolbar {
+        margin-left: auto;
+        flex: 0 0 auto !important;
+        width: max-content !important;
+        margin-right: var(--toolbar-gap);
+        -webkit-app-region: no-drag;
+    }
+}

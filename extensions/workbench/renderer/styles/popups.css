@@ -1,0 +1,12 @@
+/* Completion, documentation, signature help and Quick Fix */
+:is(.suggest-widget,.suggest-details,.parameter-hints-widget,.monaco-hover,.action-widget) {
+    border-radius: var(--dc-radius-lg) !important;
+    box-shadow: var(--dc-shadow) !important;
+}
+.monaco-hover .hover-row + .hover-row,
+.suggest-widget .suggest-status-bar {
+    border-top: 1px solid var(--dc-divider) !important;
+}
+.monaco-hover .hover-contents {
+    padding: var(--dc-space) var(--dc-space-2);
+}

@@ -1,0 +1,70 @@
+/*
+ * Optional styling for dotcmd in the suggest widget, IntelliJ style:
+ *  - grey bulb for commands, red bulb for fixes of errors and warnings,
+ *  - a separator line and a "Commands" heading above the group.
+ *
+ * VS Code has no API for this, so it is CSS injected into VS Code's UI, for example with the
+ * "Custom CSS and JS Loader" extension (be5invis.vscode-custom-css):
+ *   "vscode_custom_css.imports": ["file:///path/to/suggest-widget.css"]
+ * then run "Reload Custom CSS and JS".
+ *
+ * The extension marks its rows with invisible characters in the label, which show up in the
+ * row's aria-label: U+2062 heading, U+2063 command, U+2064 fix (see src/constants.js).
+ *
+ * Bulb icons: JetBrains intellij-community, platform/icons/src/expui/codeInsight/
+ * (intentionBulbGrey_dark.svg, quickfixBulb_dark.svg), Apache License 2.0.
+ */
+
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row {
+    &:is([aria-label*="\2063"], [aria-label*="\2064"]) {
+        > .contents > .main > .left .label-name { font-weight: normal !important; }
+        .suggest-icon::before {
+            content: "" !important;
+            display: inline-block !important;
+            width: 16px !important;
+            height: 16px !important;
+            vertical-align: middle;
+            background: var(--dotcmd-bulb) center / contain no-repeat !important;
+        }
+    }
+    &[aria-label*="\2063"] .suggest-icon::before { --dotcmd-bulb: url("data:image/svg+xml,%3Csvg%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%0A%3Crect%20x%3D'5.70142'%20y%3D'12'%20width%3D'4.6'%20height%3D'1'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20d%3D'M6%2014H10V14C10%2014.5523%209.55228%2015%209%2015H7C6.44772%2015%206%2014.5523%206%2014V14Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M9.96499%208.57574L10.2718%208.34643C11.2014%207.65181%2011.8%206.54594%2011.8%205.3C11.8%203.20132%2010.0986%201.5%207.99995%201.5C5.90127%201.5%204.19995%203.20132%204.19995%205.3C4.19995%206.54593%204.79852%207.65179%205.72804%208.34641L6.03489%208.57572L6.31974%209.99999H9.68013L9.96499%208.57574ZM10.4999%2011H5.49994L5.12943%209.14746C3.95817%208.27218%203.19995%206.87464%203.19995%205.3C3.19995%202.64903%205.34898%200.5%207.99995%200.5C10.6509%200.5%2012.8%202.64903%2012.8%205.3C12.8%206.87465%2012.0417%208.27221%2010.8704%209.14748L10.4999%2011Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3C%2Fsvg%3E"); }
+    &[aria-label*="\2064"] .suggest-icon::before { --dotcmd-bulb: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Crect%20x%3D'5.70142'%20y%3D'12'%20width%3D'4.6'%20height%3D'1'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20d%3D'M6%2014H10C10%2014.5523%209.55228%2015%209%2015H7C6.44772%2015%206%2014.5523%206%2014Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M10.8704%209.14748C12.0417%208.27221%2012.8%206.87465%2012.8%205.3C12.8%202.64903%2010.6509%200.5%207.99995%200.5C5.34898%200.5%203.19995%202.64903%203.19995%205.3C3.19995%206.87464%203.95817%208.27218%205.12943%209.14746L5.49994%2011H10.4999L10.8704%209.14748ZM8%202.00002C8.49706%202.00002%208.9%202.40297%208.9%202.90002V5.40002C8.9%205.89708%208.49706%206.30002%208%206.30002C7.50294%206.30002%207.1%205.89708%207.1%205.40002L7.1%202.90002C7.1%202.40297%207.50294%202.00002%208%202.00002ZM7.9999%209.2C8.60742%209.2%209.0999%208.70751%209.0999%208.1C9.0999%207.49249%208.60742%207%207.9999%207C7.39239%207%206.8999%207.49249%206.8999%208.1C6.8999%208.70751%207.39239%209.2%207.9999%209.2Z'%20fill%3D'%23DB5C5C'%2F%3E%0A%3C%2Fsvg%3E"); }
+
+    /* ── Commands as their own group: a separator line above the heading (or the first command), like IntelliJ.
+       dotcmd marks its rows with invisible characters in the label: U+2062 heading, U+2063 command, U+2064 fix. ── */
+    &:not([aria-label*="\2062"], [aria-label*="\2063"], [aria-label*="\2064"]) + .monaco-list-row:is([aria-label*="\2062"], [aria-label*="\2063"], [aria-label*="\2064"])::after,
+    &:is([aria-label*="\2062"], [aria-label*="\2063"], [aria-label*="\2064"]) + .monaco-list-row:not([aria-label*="\2062"], [aria-label*="\2063"], [aria-label*="\2064"])::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline: 4px;
+        border-top: 1px solid #4e5157;
+        pointer-events: none;
+    }
+
+    /* ── dotcmd: the "Commands" heading row (IntelliJ's group title: UI font, semi-bold, small, grey,
+       starting where the icons start). The extension steps over it with the arrow keys. ── */
+    &[aria-label*="\2062"] .suggest-icon,
+    &[aria-label*="\2062"] .right {
+        display: none !important;
+    }
+    &[aria-label*="\2062"] .label-name {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 12px !important;
+        color: #8b8e94 !important;
+    }
+    &[aria-label*="\2062"] .label-name .highlight {
+        color: inherit !important;
+        font-weight: inherit !important;
+    }
+    &[aria-label*="\2062"] > .contents > .main > .left {
+        padding-left: 2px;
+    }
+    &.focused[aria-label*="\2062"]::before {
+        display: none !important;
+    }
+    &[aria-label*="\2062"] {
+        cursor: default !important;
+    }
+}

@@ -1,0 +1,12 @@
+/* Preserve the hit areas and the native deletion triangle. */
+.monaco-editor :is(.dirty-diff-added,.dirty-diff-modified),
+.monaco-editor :is(.dirty-diff-added,.dirty-diff-modified)::before {
+    border-radius: var(--dc-radius-xs);
+}
+.monaco-editor .glyph-margin-widgets .codicon-debug-hint {
+    opacity: .32 !important;
+}
+.monaco-editor .glyph-margin-widgets :is(.codicon-testing-passed-icon,.codicon-testing-failed-icon),
+.monaco-editor .lightBulbWidget {
+    font-size: var(--dc-icon);
+}

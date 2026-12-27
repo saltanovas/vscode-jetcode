@@ -1,0 +1,82 @@
+/* Keep the branch action available to the title bar and on narrow windows. */
+@media (min-width: 1101px) {
+    .part.statusbar .statusbar-item[data-dc-mirrored] {
+        display: none !important;
+    }
+}
+.part.statusbar {
+    font-variant-numeric: tabular-nums;
+    .statusbar-item[data-dc-quiet] {
+        display: none !important;
+    }
+    /* Native groups add different margins. Use label padding for consistent hit areas. */
+    .statusbar-item,
+    .statusbar-item-label {
+        margin-inline: 0 !important;
+    }
+    .statusbar-item-label {
+        font-family: var(--dc-family);
+        font-weight: var(--dc-weight);
+        font-size: var(--dc-label) !important;
+        letter-spacing: var(--dc-tracking);
+        padding-inline: var(--dc-space-2) !important;
+        border-radius: var(--dc-radius-sm) !important;
+    }
+    .statusbar-item-label .codicon {
+        font-size: var(--dc-status-icon) !important;
+    }
+    .statusbar-item-label:is([data-dc-compact], [data-dc-problems], [data-dc-icon]) {
+        font-size: 0 !important;
+    }
+    .statusbar-item-label[data-dc-compact]::after {
+        content: attr(data-dc-compact);
+    }
+    .statusbar-item-label[data-dc-compact]::after,
+    [data-dc-problems] [data-dc-count]::after {
+        font: var(--dc-weight) var(--dc-label) var(--dc-family);
+        letter-spacing: var(--dc-tracking);
+        font-variant-numeric: tabular-nums;
+    }
+    [id='status.editor.selection'] .statusbar-item-label {
+        color: #dcdee1;
+    }
+    [id='status.editor.indentation'] .statusbar-item-label {
+        color: #b4b8be;
+    }
+    [id='status.languageStatus'] {
+        padding-left: var(--dc-space);
+    }
+    [id='status.languageStatus']::before {
+        content: '';
+        width: 1px;
+        height: 14px;
+        margin-block: auto;
+        background: var(--dc-divider);
+    }
+    /* Keep both language actions centered in their own hover targets. */
+    :is([id='status.languageStatus'], [id='status.editor.mode']) .statusbar-item-label {
+        padding-inline: calc(var(--dc-space-2) - var(--dc-space-half)) !important;
+    }
+    [data-dc-problems] .codicon[data-dc-count='0'] {
+        display: none !important;
+    }
+    [data-dc-problems] .codicon[data-dc-count] {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--dc-space);
+        margin-inline: var(--dc-space);
+    }
+    [data-dc-problems] .codicon-error {
+        color: #ed8178 !important;
+    }
+    [data-dc-problems] .codicon-warning {
+        color: #e4b760 !important;
+    }
+    [data-dc-problems] .codicon-info {
+        color: #91b6de !important;
+    }
+    [data-dc-problems] [data-dc-count]::after {
+        content: attr(data-dc-count);
+        color: var(--dc-foreground) !important;
+    }
+}

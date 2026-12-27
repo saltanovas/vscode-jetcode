@@ -1,0 +1,45 @@
+/* Tabs keep their action slot so hovering never shifts the file name. */
+.part.editor .tabs-container > .tab:not(.sticky) {
+    border-radius: var(--dc-radius) var(--dc-radius) 0 0 !important;
+    padding-inline-start: 10px !important;
+}
+.part.editor .tabs-container > .tab:not(.sticky,.dirty,:hover,:focus-within) > .tab-actions .action-label.codicon-close {
+    opacity: 0 !important;
+}
+.part.editor .tabs-container > .tab.dirty:not(.sticky,:hover,:focus-within) > .tab-actions .action-label::before {
+    content: "" !important;
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: #e6ad58;
+    border-radius: 50%;
+}
+.part.editor .tabs-container > .tab:is(:hover,:focus-within) > .tab-actions .action-label {
+    opacity: 1 !important;
+}
+
+/* Modern tabs force inherited decoration colors with !important. Layer only
+   these overrides so the filename can differ from its badge and icon. */
+@layer darcula-tab-labels {
+    .part.editor .tabs-container > .tab {
+        --dc-tab-name: var(--vscode-tab-inactiveForeground);
+        &.active { --dc-tab-name: var(--vscode-tab-activeForeground); }
+        .monaco-decoration-itemColor .label-name {
+            color: var(--dc-tab-name) !important;
+        }
+        :is(/* MODIFIED */) .label-name {
+            color: #76acd4 !important;
+        }
+        :is(/* ERRORS */) .label-name {
+            text-decoration: underline wavy var(--dc-error) 1px !important;
+            text-underline-offset: 2px;
+            text-decoration-skip-ink: none;
+        }
+    }
+}
+
+/* VS Code supplies the color and placement. Its built-in indicator is 1px. */
+.part.editor .tabs-container > .tab.active.tab-border-bottom > .tab-border-bottom-container {
+    height: 3px !important;
+    border-radius: var(--dc-radius-xs) !important;
+}

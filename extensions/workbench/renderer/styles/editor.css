@@ -1,0 +1,12 @@
+.monaco-scrollable-element > .scrollbar > .slider {
+    border-radius: var(--dc-radius-lg) !important;
+}
+
+/* Slim the visible thumb without shrinking the drag target. */
+.monaco-editor .editor-scrollable > .scrollbar.vertical > .slider {
+    box-sizing: border-box;
+    border-inline: 2px solid transparent;
+    border-inline-end-width: 1px;
+    background-clip: padding-box !important;
+    border-radius: var(--dc-radius) !important;
+}

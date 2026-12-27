@@ -1,0 +1,55 @@
+/* Keep the diff, merge and file-status color tokens native. */
+.part.statusbar .statusbar-item:has(.codicon-git-branch) .statusbar-item-label {
+    padding-inline: var(--dc-space-2) !important;
+    background-color: #ffffff09;
+    border-radius: var(--dc-radius) !important;
+}
+.part.statusbar .statusbar-item:has(.codicon-git-branch) .statusbar-item-label:hover {
+    background-color: var(--vscode-statusBarItem-hoverBackground);
+}
+.scm-view .monaco-list-row .resource-group > .count > .monaco-count-badge {
+    min-height: 16px;
+    padding-block: 2px;
+    font-size: var(--dc-caption);
+    line-height: 12px;
+    border-radius: var(--dc-radius-lg);
+}
+.scm-view .history-item .label-description,
+.scm-view .history-item .description,
+.merge-editor .code-view > .header > :is(.description, .detail) {
+    font-size: var(--dc-label);
+}
+.scm-view .history-item .label-description,
+.merge-editor .code-view > .header > .description {
+    color: var(--dc-muted);
+}
+.scm-view .scm-status-bar-action .action-label,
+.monaco-diff-editor .diff-moved-code-block .action-label,
+.merge-editor .code-view > .header .action-label {
+    border-radius: var(--dc-radius-sm);
+}
+.merge-editor .code-view > .header {
+    padding-inline: var(--dc-space-3);
+    box-shadow: inset 0 -1px var(--dc-divider);
+}
+.merge-editor .code-view > .header > .title {
+    font-weight: var(--dc-semibold);
+}
+
+/* Only commit rows in the picker use a monospace revision badge. */
+.quick-input-list .monaco-list-row:has(.codicon-git-commit) .label-description {
+    font: var(--dc-caption) var(--monaco-monospace-font, monospace);
+    background-color: var(--dc-hover);
+    border-radius: var(--dc-radius-sm);
+    padding-inline: var(--dc-space);
+    opacity: 1;
+}
+.scm-view .monaco-list-row .history-item > .label-container > .label {
+    border-radius: var(--dc-radius);
+    font-size: var(--dc-caption);
+}
+
+/* VS Code thickens the expanded lane in both the commit and its file rows. */
+.scm-history-view :is(.graph-container, .graph-placeholder) > svg > path {
+    stroke-width: 1px !important;
+}

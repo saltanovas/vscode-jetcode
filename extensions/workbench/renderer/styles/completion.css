@@ -1,0 +1,60 @@
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row {
+    isolation: isolate;
+    &:hover:not(.focused), &.focused {
+        background-color: transparent !important;
+    }
+    &.focused {
+        outline: none !important;
+    }
+    &.focused::before {
+        content: "";
+        position: absolute;
+        inset: 1px 5px;
+        border-radius: var(--dc-radius-sm);
+        background-color: var(--vscode-editorSuggestWidget-selectedBackground);
+        z-index: -1;
+    }
+    .monaco-highlighted-label .highlight {
+        font-weight: inherit !important;
+    }
+    > .contents {
+        padding-left: 10px !important;
+        padding-right: var(--dc-space-2) !important;
+        > .main {
+            > .left .label-name {
+                font-weight: var(--dc-semibold) !important;
+            }
+            > .left > :is(.signature-label, .qualifier-label) {
+                color: var(--dc-muted) !important;
+                opacity: 1 !important;
+            }
+            > .left > .qualifier-label {
+                font-size: 100% !important;
+            }
+        }
+    }
+    > .contents > .main > .right > .details-label {
+        color: var(--dc-muted) !important;
+        font-size: 100% !important;
+    }
+
+    /* Keep type names light and place their package directly after the name. */
+    &:has(.suggest-icon:is(.codicon-symbol-module, .codicon-symbol-snippet)) > .contents > .main > .left .label-name {
+        font-weight: normal !important;
+    }
+    &:has(.suggest-icon:is(.codicon-symbol-class, .codicon-symbol-interface,
+        .codicon-symbol-enum, .codicon-symbol-struct)) > .contents > .main {
+        justify-content: flex-start !important;
+        > .left {
+            flex: none !important;
+            .label-name { font-weight: normal !important; }
+        }
+        > .right {
+            flex-grow: 1 !important;
+            flex-shrink: 1 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            > .details-label { margin-left: 0.5em !important; }
+        }
+    }
+}

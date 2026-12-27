@@ -1,0 +1,10 @@
+/* Only animate transient overlays. Keep resizing and pointer feedback immediate. */
+@media (prefers-reduced-motion: no-preference) {
+    :scope.monaco-enable-motion :is(.quick-input-widget, .parameter-hints-widget) {
+        animation: darcula-appear 100ms ease-out;
+    }
+}
+@keyframes darcula-appear {
+    from { opacity: .65; }
+    to { opacity: 1; }
+}

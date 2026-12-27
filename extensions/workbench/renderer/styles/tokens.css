@@ -1,0 +1,29 @@
+:scope {
+    --dc-space-half: 2px;
+    --dc-space: 4px;
+    --dc-space-2: 8px;
+    --dc-space-3: 12px;
+    --dc-space-4: 16px;
+
+    --dc-radius-xs: 2px;
+    --dc-radius-sm: 4px;
+    --dc-radius: 6px;
+    --dc-radius-lg: 8px;
+
+    --dc-caption: 11px;
+    --dc-small: 12px;
+    --dc-label: 13px;
+    --dc-family: -apple-system, sans-serif;
+    --dc-weight: 500;
+    --dc-tracking: 0.2px;
+    --dc-semibold: 600;
+    --dc-status-icon: 17px;
+    --dc-icon: 16px;
+
+    --dc-muted: #999da3;
+    --dc-foreground: #e0e1e3;
+    --dc-hover: #ffffff12;
+    --dc-error: var(--vscode-editorError-foreground);
+    --dc-shadow: 0 6px 18px #00000038, 0 1px 4px #00000024;
+    --dc-divider: #ffffff19;
+}

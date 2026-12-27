@@ -1,0 +1,5 @@
+{
+    "files.associations": {
+        "**/extensions/themes/themes/*.json": "jsonc"
+    }
+}

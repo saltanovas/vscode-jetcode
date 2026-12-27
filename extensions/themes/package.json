@@ -1,0 +1,40 @@
+{
+  "name": "themes",
+  "displayName": "JetCode Themes",
+  "description": "VS Code colour schemes inspired by JetBrains IDEs, starting with a personal take on IntelliJ IDEA’s Darcula.",
+  "version": "0.0.1",
+  "publisher": "jetcode",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Darcula IntelliJ",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darcula.intellij.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "java.injection",
+        "path": "./syntaxes/java.injection.json",
+        "injectTo": [
+          "source.java"
+        ]
+      }
+    ]
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saltanovas/vscode-jetcode.git",
+    "directory": "extensions/themes"
+  },
+  "scripts": {
+    "package": "node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
+  }
+}

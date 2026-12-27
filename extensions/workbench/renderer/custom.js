@@ -188,7 +188,11 @@ try {
         if (workbench && !workbench.classList.contains(THEME_CLASS)) {
             cancelAnimationFrame(frame);
             render();
-        } else if (records.some(affectsTitle)) schedule();
+        } else if (records.some(affectsTitle)) {
+            // Mount before the first paint. Batch subsequent updates as usual.
+            if (!title || !footer) render();
+            else schedule();
+        }
     });
 
     function projectColor(name) {
@@ -406,7 +410,7 @@ try {
         observer.disconnect();
         clear();
     };
-    schedule();
+    render();
 })();
 } catch (error) {
     console.error('[jetcode.workbench] titlebar failed to start', error);

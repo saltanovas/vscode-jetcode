@@ -38,7 +38,6 @@ function open(t, { items = title('project', 'demo') + branch + launch, extra = '
 
 test('title bar mirrors status items and forwards clicks to them', async (t) => {
     const { $, settle, window } = open(t);
-    await settle();
     assert.equal($('.dc-project .dc-label').textContent, 'demo');
     assert.equal($('.dc-branch .dc-label').textContent, 'main');
     assert.equal($('.dc-run .dc-label').textContent, 'Run Demo');

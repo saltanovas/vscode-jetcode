@@ -126,7 +126,8 @@
         /* Keep history beside the workspace controls, even on short branches. */
         flex: 0 1 max-content !important;
         max-width: 42vw;
-        min-width: 0;
+        /* Reserve the window buttons' space while the project label loads. */
+        min-width: var(--window-controls);
         @media (max-width: 610px) {
             flex-basis: var(--window-controls) !important;
         }
@@ -135,7 +136,9 @@
         flex: 1 1 0 !important;
     }
     /* Keep native back and forward actions and the window drag region. */
-    .titlebar-center .action-item:is(.agent-status-container, .command-center-center) {
+    .titlebar-center .action-item:is(.agent-status-container, .command-center-center),
+    /* Keep trailing command-center actions from peeking past the history arrows. */
+    .titlebar-center .command-center .action-item:has(> .codicon-arrow-right) ~ .action-item:not(.command-center-center) {
         display: none !important;
     }
     .titlebar-center,

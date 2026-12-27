@@ -21,7 +21,9 @@ For Java references and implementations, use Standard mode or wait for Hybrid mo
 ## Usage counts and Git
 
 - Hover the end of a declaration or Cmd/Ctrl-click its count to see references.
-- Use **Refresh Usage Counts** after a large refactor. Automatic lookups pause while a Java file has unsaved changes.
+- Cached counts stay visible while scrolling. New searches wait until scrolling stops and pause while a Java file has unsaved changes.
+- Saving a source file refreshes visible counts across the workspace. Switching branches clears cached counts when VS Code’s Git extension is active.
+- Use **Refresh Usage Counts** if the language server was still indexing.
 - Use the editor’s Git menu to navigate changes, open Timeline or compare revisions.
 - To use JetCode inline blame, turn off `git.blame.editorDecoration.enabled`.
 

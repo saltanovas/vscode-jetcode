@@ -194,6 +194,96 @@ test('Java background reference scans wait for save; cached hints remain visible
     await tick();
     assert.equal(searches, 2);
 });
+test('scrolling reuses existing counts and searches only the settled viewport', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { doc, ed, v } = setup();
+    const searches = [];
+    v.commands = {
+        executeCommand(id, uri, pos) {
+            if (id === 'vscode.executeDocumentSymbolProvider')
+                return [0, 1, 2].map((line) => ({
+                    name: 'm' + line, kind: 5, selectionRange: { start: { line, character: 0 } },
+                }));
+            searches.push(pos.line);
+            return [];
+        },
+    };
+    const counts = new (load('src/usages/hints.ts', v).UsageCounts)();
+    t.after(() => counts.dispose());
+    const render = () => counts.labels(doc, ed.visibleRanges);
+    ed.visibleRanges = [{ contains: (p) => p.line === 0 }];
+    await render();
+    await tick();
+    counts.scroll(doc);
+    ed.visibleRanges = [{ contains: (p) => p.line <= 1 }];
+    assert.equal((await render())[0].text, 'no usages');
+    t.mock.timers.tick(280);
+    counts.scroll(doc);
+    ed.visibleRanges = [{ contains: (p) => p.line === 2 }];
+    t.mock.timers.tick(280);
+    await render();
+    assert.deepEqual(searches, [0]);
+    t.mock.timers.tick(200);
+    await render();
+    await tick();
+    assert.deepEqual(searches, [0, 2]);
+    assert.equal((await render())[0].line, 2);
+});
+
+test('a pending lookup cannot start the next queued search during a scroll', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { doc, ed, v } = setup();
+    const pending = [];
+    v.commands = {
+        executeCommand(id) {
+            if (id === 'vscode.executeDocumentSymbolProvider')
+                return [0, 1].map((line) => ({
+                    name: 'm' + line, kind: 5, selectionRange: { start: { line, character: 0 } },
+                }));
+            return new Promise((resolve) => pending.push(resolve));
+        },
+    };
+    const counts = new (load('src/usages/hints.ts', v).UsageCounts)();
+    t.after(() => counts.dispose());
+    await counts.labels(doc, ed.visibleRanges);
+    counts.scroll(doc);
+    pending[0]([]);
+    await tick();
+    assert.equal(pending.length, 1);
+    t.mock.timers.tick(450);
+    await counts.labels(doc, ed.visibleRanges);
+    assert.equal(pending.length, 2);
+    pending[1]([]);
+    await tick();
+});
+
+test('saving a caller refreshes cached zero counts in other documents', async (t) => {
+    const { doc, ed, v } = setup();
+    let searches = 0;
+    v.commands = {
+        executeCommand(id) {
+            if (id === 'vscode.executeDocumentSymbolProvider')
+                return [{ name: 'method', kind: 5, selectionRange: { start: { line: 0, character: 5 } } }];
+            searches++;
+            return searches === 1 ? [] : [{ uri: "caller" }];
+        },
+    };
+    const counts = new (load('src/usages/hints.ts', v).UsageCounts)();
+    t.after(() => counts.dispose());
+    const render = async () => {
+        await counts.labels(doc, ed.visibleRanges);
+        await tick();
+    };
+    await render();
+    counts.invalidate({ ...doc, uri: { toString: () => 'file:///Caller.java' } });
+    assert.ok(counts.wait(doc) > 0);
+    await render();
+    assert.equal(searches, 2);
+    assert.equal((await counts.labels(doc, ed.visibleRanges))[0].text, '1 usage');
+    counts.clear(true);
+    assert.deepEqual(await counts.labels(doc, ed.visibleRanges), []);
+});
+
 test('late usage and implementation responses cannot reopen a file or move the caret after edits', async () => {
     const { v, doc, ed } = setup();
     v.Uri = { parse: () => doc.uri };
@@ -352,4 +442,36 @@ test('Java launch controls follow project markers without starting a language se
     v.workspace.findFiles = assert.fail;
     rootsChanged();
     assert.equal(enabled, false);
+});
+
+test('checkout tracking ignores status updates and releases closed repositories', () => {
+    const { EventEmitter } = require('node:events');
+    const events = new EventEmitter();
+    const event = name => fn => {
+        events.on(name, fn);
+        return { dispose: () => events.off(name, fn) };
+    };
+    const Disposable = { from: (...items) => ({ dispose: () => items.forEach(item => item.dispose()) }) };
+    const { watchCheckouts } = load('src/git/api.ts', { Disposable });
+    const repo = { state: { HEAD: { name: 'main' }, onDidChange: event('change') } };
+    let changes = 0;
+    const sub = watchCheckouts({
+        repositories: [repo],
+        onDidOpenRepository: event('open'),
+        onDidCloseRepository: event('close'),
+    }, () => changes++);
+    events.emit('change');
+    assert.equal(changes, 0);
+    repo.state.HEAD.name = 'feature';
+    events.emit('change');
+    events.emit('change');
+    assert.equal(changes, 1);
+    events.emit('close', repo);
+    assert.equal(events.listenerCount('change'), 0);
+    events.emit('open', repo);
+    repo.state.HEAD = { commit: 'abc' };
+    events.emit('change');
+    assert.equal(changes, 2);
+    sub.dispose();
+    assert.equal(events.listenerCount('change'), 0);
 });

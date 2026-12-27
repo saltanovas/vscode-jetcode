@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { UsageCounts, UsageDecorations } from './usages/hints';
+import { gitApi, watchCheckouts } from './git/api';
 import { LineBlame } from './git/blame';
 import { registerFileChanges } from './git/changes';
 import { activateGutter } from './java/gutter';
@@ -12,6 +13,9 @@ export function activate(ctx: vscode.ExtensionContext): void {
     const blame = new LineBlame(log);
     const decorations = new UsageDecorations(counts, blame);
     registerFileChanges(ctx);
+    void gitApi().then(api => {
+        if (api) ctx.subscriptions.push(watchCheckouts(api, () => counts.clear(true)));
+    }).catch(error => log.debug('Git checkout tracking unavailable', error));
     const updateLaunch = activateJavaLaunch(ctx);
     // Git and hints are independent. Wait for a visible Java document before
     // registering gutter listeners, decorations or CodeLens providers.

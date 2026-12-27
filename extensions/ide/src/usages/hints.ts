@@ -13,7 +13,6 @@ interface Sym {
 interface Count {
     n: number;
     impl?: number;
-    stale: boolean;
     expires: number;
 }
 
@@ -71,6 +70,10 @@ function label(c: Pick<Count, 'n' | 'impl'>, kind: vscode.SymbolKind): string {
         .replace(/\{count\}/g, String(c.n));
 }
 
+const SCROLL_SETTLE_MS = 450;
+const WORKSPACE_SETTLE_MS = 1200;
+const COUNT_TTL_MS = 120_000;
+
 /** Cache scalar counts. Provider commands have no cancellation token, so obsolete
  * jobs are dropped before dispatch and results are checked again on return. */
 export class UsageCounts implements vscode.Disposable {
@@ -92,11 +95,24 @@ export class UsageCounts implements vscode.Disposable {
     >();
     private readonly idle = new WeakMap<vscode.TextDocument, number>();
 
+    private readonly scrolling = new Map<vscode.TextDocument, ReturnType<typeof setTimeout>>();
+    private workspaceIdleAt = 0;
+
+    scroll(doc: vscode.TextDocument): void {
+        clearTimeout(this.scrolling.get(doc));
+        this.scrolling.set(doc, setTimeout(() => {
+            this.scrolling.delete(doc);
+            this.changed.fire();
+        }, SCROLL_SETTLE_MS));
+    }
+
     invalidate(doc: vscode.TextDocument): void {
-        this.cancel(doc);
-        this.idle.set(doc, Date.now() + 1200);
-        const prefix = doc.uri.toString() + '|';
-        for (const [k, v] of this.counts) if (k.startsWith(prefix)) v.stale = true;
+        const excluded = vscode.workspace.getConfiguration('jetcode.ide.usages').get<string[]>('excludeLanguages', []);
+        if (excluded.includes(doc.languageId)) return;
+        // A caller can change without changing the declaration's document version.
+        this.resetJobs();
+        this.workspaceIdleAt = Date.now() + WORKSPACE_SETTLE_MS;
+        for (const count of this.counts.values()) count.expires = 0;
         this.changed.fire();
     }
 
@@ -112,20 +128,27 @@ export class UsageCounts implements vscode.Disposable {
         });
     }
 
-    clear(): void {
+    private resetJobs(): void {
         for (const entry of this.retries.values()) clearTimeout(entry.timer);
         this.retries.clear();
         this.epoch++;
-        this.counts.clear();
         this.failures.clear();
         for (const j of this.jobs) this.queued.delete(j.key);
         this.jobs = [];
+    }
+
+    clear(afterCheckout = false): void {
+        this.resetJobs();
+        this.workspaceIdleAt = afterCheckout ? Date.now() + WORKSPACE_SETTLE_MS : 0;
+        this.counts.clear();
         for (const ed of vscode.window.visibleTextEditors) forgetOutline(ed.document);
         if (!this.disposed) this.changed.fire();
     }
 
     dispose(): void {
         this.disposed = true;
+        for (const timer of this.scrolling.values()) clearTimeout(timer);
+        this.scrolling.clear();
         clearTimeout(this.refreshTimer);
         this.clear();
         this.changed.dispose();
@@ -133,6 +156,8 @@ export class UsageCounts implements vscode.Disposable {
 
     forget(doc: vscode.TextDocument): void {
         this.cancel(doc);
+        clearTimeout(this.scrolling.get(doc));
+        this.scrolling.delete(doc);
         forgetOutline(doc);
         this.outlines.delete(doc);
         const prefix = doc.uri.toString() + '|';
@@ -141,7 +166,7 @@ export class UsageCounts implements vscode.Disposable {
     }
 
     wait(doc: vscode.TextDocument): number {
-        return Math.max(0, (this.idle.get(doc) ?? 0) - Date.now());
+        return Math.max(0, this.workspaceIdleAt - Date.now(), (this.idle.get(doc) ?? 0) - Date.now());
     }
 
     async labels(doc: vscode.TextDocument, ranges: readonly vscode.Range[]): Promise<Label[]> {
@@ -186,15 +211,15 @@ export class UsageCounts implements vscode.Disposable {
         const kinds = new Set(cfg.get<string[]>('symbolKinds', []));
         const byLine = new Map<number, CountedSym[]>();
         const now = Date.now();
+        const canSearch = !this.scrolling.has(doc) && !(doc.languageId === 'java' && doc.isDirty);
         const fresh: Job[] = [];
         for (const sym of hit.syms) {
             const { key, pos, kind, name, nameRange } = sym;
             if (!kinds.has(vscode.SymbolKind[kind]) || !ranges.some((r) => r.contains(pos))) continue;
             const cached = this.counts.get(key);
             if (
-                // Keep cached hints while editing. A Java search can walk the entire project.
-                !(doc.languageId === 'java' && doc.isDirty) &&
-                (!cached || cached.stale || cached.expires <= now) &&
+                canSearch &&
+                (!cached || cached.expires <= now) &&
                 !this.queued.has(key) &&
                 (this.failures.get(key) ?? 0) <= now
             ) {
@@ -238,7 +263,7 @@ export class UsageCounts implements vscode.Disposable {
             .get<number>('maxConcurrentRequests', 1);
         while (!this.disposed && this.active < limit && this.jobs.length) {
             const j = this.jobs.shift()!;
-            if (!this.live(j)) {
+            if (this.scrolling.has(j.doc) || !this.live(j)) {
                 this.queued.delete(j.key);
                 continue;
             }
@@ -284,7 +309,7 @@ export class UsageCounts implements vscode.Disposable {
         if (!this.live(j)) return;
         this.failures.delete(key);
         this.counts.delete(key);
-        this.counts.set(key, { n, impl, stale: false, expires: Date.now() + (n ? 120000 : 30000) });
+        this.counts.set(key, { n, impl, expires: Date.now() + COUNT_TTL_MS });
         if (this.counts.size > 4096) this.counts.delete(this.counts.keys().next().value!);
         this.refresh();
     }
@@ -410,7 +435,10 @@ export class UsageDecorations implements vscode.Disposable {
                 this.renderAll(0);
             }),
             vscode.workspace.onDidCloseTextDocument((doc) => this.drawn.delete(doc.uri.toString())),
-            vscode.window.onDidChangeTextEditorVisibleRanges((e) => this.schedule(e.textEditor, 80)),
+            vscode.window.onDidChangeTextEditorVisibleRanges(({ textEditor }) => {
+                this.counts.scroll(textEditor.document);
+                this.schedule(textEditor, 80);
+            }),
             vscode.workspace.onDidChangeTextDocument((e) => {
                 if (!e.contentChanges.length) return;
                 this.counts.cancel(e.document);

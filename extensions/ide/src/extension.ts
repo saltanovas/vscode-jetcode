@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { UsageCounts, UsageDecorations } from './usages/hints';
 import { gitApi, watchCheckouts } from './git/api';
+import { showCommitFiles } from './git/commitFiles';
 import { LineBlame } from './git/blame';
 import { registerFileChanges } from './git/changes';
 import { activateGutter } from './java/gutter';
@@ -43,6 +44,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
 
         vscode.commands.registerCommand('jetcode.ide.usages.showReferences', showReferences),
         vscode.commands.registerCommand('jetcode.ide.usages.showImplementations', showImplementations),
+        vscode.commands.registerCommand('jetcode.ide.blame.showFiles', showCommitFiles),
         vscode.commands.registerCommand('jetcode.ide.blame.copyHash', async (sha: string) => {
             await vscode.env.clipboard.writeText(sha);
             vscode.window.setStatusBarMessage(`Copied ${sha.slice(0, 7)}`, 2000);

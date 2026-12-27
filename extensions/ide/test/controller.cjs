@@ -475,3 +475,12 @@ test('checkout tracking ignores status updates and releases closed repositories'
     sub.dispose();
     assert.equal(events.listenerCount('change'), 0);
 });
+
+test('changed files keep the exact path and status apart from the searchable label', () => {
+    const { changedFileItems } = load('src/git/commitFiles.ts', { ThemeIcon: class {} });
+    const files = changedFileItems('M\0a/b/c/Foo.java\0D\0other/Foo.java\0A\0New file\0');
+    assert.deepEqual(files.map(f => [f.label, f.description, f.status]), [
+        ['Foo.java', 'a/b/c', 'M'], ['Foo.java', 'other', 'D'], ['New file', '', 'A'],
+    ]);
+    assert.equal(files[0].path, 'a/b/c/Foo.java');
+});

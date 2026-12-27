@@ -9,7 +9,8 @@ export interface GitApi {
     getRepository(uri: vscode.Uri): Repository | null;
     toGitUri(uri: vscode.Uri, ref: string): vscode.Uri;
 }
-interface Repository {
+export interface Repository {
+    rootUri: vscode.Uri;
     state: {
         HEAD?: { name?: string; commit?: string };
         onDidChange: vscode.Event<void>;

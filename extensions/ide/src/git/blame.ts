@@ -318,7 +318,7 @@ export class LineBlame implements vscode.Disposable {
         return p;
     }
 
-    /** Full commit message, cached per commit. */
+    /** Message and change summary, loaded together only on hover. */
     private message(sha: string, cwd: string): Promise<string> {
         let p = this.messages.get(sha);
         if (!p) {
@@ -327,7 +327,7 @@ export class LineBlame implements vscode.Disposable {
                     new Promise<string>((resolve) => {
                         cp.execFile(
                             git,
-                            ['show', '-s', '--format=%B', sha],
+                            ['show', '--first-parent', '--shortstat', '--format=%B%x00', sha, '--'],
                             { cwd, timeout: 5000 },
                             (err, out) => resolve(err ? '' : out.trim()),
                         );
@@ -357,6 +357,7 @@ export class LineBlame implements vscode.Disposable {
         md.isTrusted = {
             enabledCommands: [
                 'jetcode.ide.blame.copyHash',
+                'jetcode.ide.blame.showFiles',
                 'jetcode.ide.blame.openCommitChanges',
                 'jetcode.ide.blame.openWorkingChanges',
             ],
@@ -379,10 +380,19 @@ export class LineBlame implements vscode.Disposable {
             }
             md.appendText(`, ${ago(b.time)} (${when})`);
             md.appendMarkdown('\n\n');
-            const message = (await this.message(b.sha, path.dirname(e.file))) || b.summary;
+            const [body, stats] = (await this.message(b.sha, path.dirname(e.file))).split('\0');
+            const message = body.trim() || b.summary;
             // Re-join hard-wrapped lines into paragraphs; keep trailers like "Co-Authored-By: …" one per line.
             message.split(/\n\s*\n/).forEach((para, i) => {
-                if (i) md.appendMarkdown('\n\n');
+                if (!i) {
+                    const [subject, ...rest] = para.split('\n');
+                    md.appendMarkdown('**');
+                    md.appendText(subject);
+                    md.appendMarkdown('**');
+                    if (!rest.length) return;
+                    para = rest.join('\n');
+                }
+                md.appendMarkdown('\n\n');
                 const lines = para
                     .split('\n')
                     .map((l) => l.trim())
@@ -403,6 +413,9 @@ export class LineBlame implements vscode.Disposable {
             md.appendMarkdown(
                 `&nbsp;&nbsp;|&nbsp;&nbsp;[$(diff) Open Changes](command:jetcode.ide.blame.openCommitChanges?${arg(doc.uri.toString(), b.sha)} "Show what this commit changed in this file")`,
             );
+            md.appendMarkdown('\n\n[$(files) Changed files](command:jetcode.ide.blame.showFiles?' +
+                arg(doc.uri.toString(), b.sha) + ')');
+            if (stats?.trim()) md.appendText(' · ' + stats.trim());
             const cwd = path.dirname(e.file);
             const [web, pushed] = await Promise.all([this.remote(cwd), this.isPushed(b.sha, cwd)]);
             if (web) {

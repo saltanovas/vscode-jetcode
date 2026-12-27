@@ -355,7 +355,7 @@ interface Style {
     textDecoration: string;
     blameMargin: string;
     blameAloneMargin: string;
-    blameTextDecoration: string;
+    blameTextDecoration?: string;
 }
 
 /** Sizes, font and gaps, applied per decoration so settings changes never re-create the decoration types. */
@@ -373,9 +373,9 @@ function readStyle(): Style {
         editor.get<string>('codeLensFontFamily', '') ||
         'var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif)';
     const gap = hints.get<number>('gap', 6);
-    const bSize = blame.get<number>('fontSize', 0) || size;
-    const bFamily = blame.get<string>('fontFamily', '') || family;
-    const bGap = blame.get<number>('gap', 16);
+    const bSize = blame.get<number>('fontSize', 0);
+    const bFamily = blame.get<string>('fontFamily', '');
+    const bGap = blame.get<number>('gap', 40);
     // font-size/family are not decoration options; VS Code copies textDecoration into the CSS rule.
     return {
         margin: `0 0 0 ${gap}px`,
@@ -383,7 +383,10 @@ function readStyle(): Style {
         textDecoration: `none; font-size: ${size}px; font-family: ${family};${hints.get<boolean>('cmdClick', true) && hints.get<boolean>('pointer', true) ? ' cursor: pointer;' : ''}`,
         blameMargin: `0 0 0 ${bGap}px`,
         blameAloneMargin: `0 0 0 ${Math.max(gap, bGap)}px`,
-        blameTextDecoration: `none; font-size: ${bSize}px; font-family: ${bFamily};`,
+        // Match native Git blame unless the user explicitly overrides typography.
+        blameTextDecoration: bSize || bFamily
+            ? `none; font-size: ${bSize ? bSize + 'px' : 'inherit'}; font-family: ${bFamily || 'inherit'};`
+            : undefined,
     };
 }
 

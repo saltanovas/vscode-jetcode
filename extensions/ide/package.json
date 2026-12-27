@@ -158,22 +158,22 @@
         "jetcode.ide.blame.enabled": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Show the git blame of the cursor line after the usage count (same text as VS Code's built-in blame, using `git.blame.editorDecoration.template`). Only shown while `git.blame.editorDecoration.enabled` is off, so there is never a second blame."
+          "markdownDescription": "Show the git blame of the cursor line after the usage count. Only shown while `git.blame.editorDecoration.enabled` is off, so there is never a second blame."
         },
         "jetcode.ide.blame.fontSize": {
           "type": "number",
           "default": 0,
           "minimum": 0,
-          "description": "Font size of the blame in px. 0 uses the same size as the usage counts."
+          "description": "Font size of the blame in px. 0 inherits the editor font size."
         },
         "jetcode.ide.blame.fontFamily": {
           "type": "string",
           "default": "",
-          "description": "Font family of the blame. Empty uses the same font as the usage counts."
+          "description": "Font family of the blame. Empty inherits the editor font."
         },
         "jetcode.ide.blame.gap": {
           "type": "number",
-          "default": 16,
+          "default": 40,
           "minimum": 0,
           "maximum": 200,
           "description": "Space between the usage count and the blame, in pixels (also from the code on lines without a count)."

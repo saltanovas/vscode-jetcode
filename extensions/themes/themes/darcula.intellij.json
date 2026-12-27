@@ -222,7 +222,7 @@
         "peekViewResult.selectionForeground": "#ffffff",
 
         // ── Git blame and history ──
-        "git.blame.editorDecorationForeground": "#8e9196",
+        "git.blame.editorDecorationForeground": "#999da3",
         "scmGraph.historyItemBaseRefColor": "#85ad79",
         "scmGraph.historyItemHoverDefaultLabelBackground": "#4e5254",
         "scmGraph.historyItemHoverDefaultLabelForeground": "#dfe1e5",

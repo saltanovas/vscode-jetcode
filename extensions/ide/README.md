@@ -25,7 +25,7 @@ For Java references and implementations, use Standard mode or wait for Hybrid mo
 - Saving a source file refreshes visible counts across the workspace. Switching branches clears cached counts when VS Code’s Git extension is active.
 - Use **Refresh Usage Counts** if the language server was still indexing.
 - Use the editor’s Git menu to navigate changes, open Timeline or compare revisions.
-- To use JetCode inline blame, turn off `git.blame.editorDecoration.enabled`.
+- To use JetCode inline blame, turn off `git.blame.editorDecoration.enabled`. Hover the line ending for the commit summary and select **Changed files** to browse the whole commit.
 
 Settings under `jetcode.ide.usages` control which symbols to count and how to display them. For large projects, keep `maxConcurrentRequests` at 1. Adding `{implementations}` to the format requires an extra lookup per supported symbol.
 

@@ -1,0 +1,28 @@
+{
+  "name": "pack",
+  "displayName": "JetCode — Extension Pack for VS Code",
+  "publisher": "jetcode",
+  "version": "0.0.1",
+  "description": "JetBrains-inspired themes, product icons, workbench controls and IDE features for VS Code.",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "extensionPack": [
+    "jetcode.themes",
+    "jetcode.icons",
+    "jetcode.workbench",
+    "jetcode.ide"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saltanovas/vscode-jetcode.git",
+    "directory": "extensions/jetcode"
+  },
+  "scripts": {
+    "package": "node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
+  }
+}

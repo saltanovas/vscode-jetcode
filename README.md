@@ -39,3 +39,5 @@ For layout changes beyond VS Code’s theme settings, install [Custom CSS and JS
 ## Development
 
 Run `npm run build` and `npm test` from the repository root. Add `-w extensions/ide` to target one workspace. See the [icon build instructions](extensions/icons/README.md) and [renderer guide](extensions/workbench/renderer/styles/README.md) for generated assets.
+
+See the [roadmap](ROADMAP.md) for planned improvements.

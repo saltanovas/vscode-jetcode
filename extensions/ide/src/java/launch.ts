@@ -1,3 +1,4 @@
+import { resolveTestId } from './testTarget';
 import * as vscode from 'vscode';
 
 const { debug: debuggerApi, window, workspace, Uri, commands, extensions } = vscode;
@@ -25,6 +26,7 @@ interface LaunchState {
     choose?: string;
     configure?: string;
     parameters?: string;
+    recent?: { label: string; command: string; kind: 'application' | 'test' }[];
 }
 /** The optional API of jetcode.workbench. */
 interface Workbench {
@@ -88,20 +90,53 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         !!extensions.getExtension('redhat.java') &&
         !!extensions.getExtension('vscjava.vscode-java-debug');
     let provider: ReturnType<NonNullable<Workbench['registerLaunchProvider']>> | undefined;
-    let lastLabel: string | undefined;
+    type Recent = { label: string; app?: Target; testId?: string; pending?: boolean };
+    const recent: Recent[] = [];
+    let selectedTest: Recent | undefined;
+    let latestTest: Recent | undefined;
+    const recentLimit = 5;
+    const recentCommand = (index: number) => 'jetcode.ide.launch.recent' + index;
+    function addRecent(item: Recent) {
+        const index = recent.findIndex(entry => item.app
+            ? entry.app && JSON.stringify(entry.app) === JSON.stringify(item.app)
+            : item.testId && entry.testId === item.testId);
+        if (index >= 0) recent.splice(index, 1);
+        recent.unshift(item);
+        recent.length = Math.min(recent.length, recentLimit);
+    }
+    function selectRecent(entry: Recent) {
+        selectedTest = entry.app ? undefined : entry;
+        if (entry.app) remember(entry.app);
+        else refresh();
+    }
+    function runTest(debug: boolean) {
+        if (selectedTest?.testId)
+            return commands.executeCommand('vscode.runTestsById', debug ? 4 : 2, selectedTest.testId);
+        if (selectedTest && selectedTest === latestTest)
+            return commands.executeCommand(debug ? 'testing.debugLastRun' : 'testing.reRunLastRun');
+    }
+    let published: LaunchState | undefined;
     let canLaunch: boolean | undefined;
     const refresh = () => {
         if (disposed) return;
-        const enabled = available() && !!(hasBuild || target || hasJavaSource() || configurations().length);
+        const enabled = available() && !!(selectedTest || hasBuild || target || hasJavaSource() || configurations().length);
         if (enabled !== canLaunch) {
             canLaunch = enabled;
             void commands.executeCommand('setContext', launchContext, enabled);
         }
         const name = enabled && label(target);
-        const nextLabel = enabled ? (name ? 'Run ' + name : 'Run…') : undefined;
-        if (lastLabel === nextLabel) return;
-        lastLabel = nextLabel;
-        provider?.update(nextLabel ? { ...commandIds, label: nextLabel } : undefined);
+        const next: LaunchState | undefined = !enabled ? undefined : selectedTest ? {
+            label: 'Run ' + selectedTest.label,
+            run: 'jetcode.ide.launch.runTest',
+            debug: 'jetcode.ide.launch.debugTest',
+            choose: commandIds.choose,
+        } : { ...commandIds, label: name ? 'Run ' + name : 'Run…' };
+        if (next) next.recent = recent.map((entry, index) => ({
+            label: entry.label, command: recentCommand(index), kind: entry.app ? 'application' : 'test',
+        }));
+        if (!published && !next) return;
+        published = next;
+        provider?.update(next);
     };
 
     // Optional integration. Commands and persisted targets work without the renderer.
@@ -111,7 +146,7 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         const api = await workbench.activate();
         if (disposed || !api?.registerLaunchProvider) return;
         provider = api.registerLaunchProvider('jetcode.ide');
-        if (lastLabel) provider.update({ ...commandIds, label: lastLabel });
+        provider.update(published);
     }
 
     const remember = (next?: Target) => {
@@ -134,7 +169,7 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                     'vscode.java.resolveMainClass',
                 )) || [];
         } catch {
-            if (!choices.length) {
+            if (!choices.length && !latestTest) {
                 void window.showWarningMessage('Wait for Java project import and try again.');
                 return;
             }
@@ -148,7 +183,7 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                 id: { file: uri.toString(), mainClass: c.mainClass, projectName: c.projectName },
             });
         }
-        if (!choices.length) {
+        if (!choices.length && !latestTest) {
             void window.showInformationMessage(
                 'No runnable Java classes found. Wait for Java import or add a launch configuration.',
             );
@@ -159,13 +194,22 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                 ? row.id.config === target?.config && row.id.root === target?.root
                 : row.id.file === target?.file &&
                   (!target?.mainClass || row.id.mainClass === target.mainClass);
-            if (active) row.label = '$(check) ' + row.label;
+            if (active && !selectedTest) row.label = '$(check) ' + row.label;
         }
-        const picked = await window.showQuickPick(choices, {
+        const tests = recent.filter(entry => !entry.app).map(entry => ({
+            label: (entry === selectedTest ? '$(check) ' : '$(beaker) ') + entry.label,
+            description: 'Recent test', entry,
+        }));
+        const picked = await window.showQuickPick<Choice | typeof tests[number]>([...tests, ...choices], {
             placeHolder: 'Select a Java run target',
             matchOnDescription: true,
         });
         if (!picked || disposed) return;
+        if ('entry' in picked) {
+            selectRecent(picked.entry);
+            return;
+        }
+        selectedTest = undefined;
         remember(picked.id);
         return picked.id;
     }
@@ -248,6 +292,15 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         }));
     }
 
+    context.subscriptions.push(
+        commands.registerCommand('jetcode.ide.launch.runTest', () => runTest(false)),
+        commands.registerCommand('jetcode.ide.launch.debugTest', () => runTest(true)),
+        ...Array.from({ length: recentLimit }, (_, index) =>
+            commands.registerCommand(recentCommand(index), () => {
+                if (recent[index] && available()) selectRecent(recent[index]);
+            })),
+    );
+
     let scan = 0;
     async function checkBuild() {
         const generation = ++scan;
@@ -275,7 +328,50 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                 void commands.executeCommand('setContext', launchContext, false);
             },
         },
+        // Java Test Runner owns the selection and fresh launch arguments. Never replay
+        // a test JVM configuration, which can contain temporary ports and files.
+        debuggerApi.onDidStartDebugSession(session => {
+            if (session.type !== 'java') return;
+            const prefix = 'Launch Java Tests - ';
+            const name = session.configuration.name;
+            if (name?.startsWith(prefix)) {
+                if (!recent.length && target && label(target)) addRecent({ app: target, label: label(target)! });
+                const entry: Recent = { label: name.slice(prefix.length), pending: true };
+                if (latestTest && !latestTest.testId && !latestTest.pending) {
+                    const previous = recent.indexOf(latestTest);
+                    if (previous >= 0) recent.splice(previous, 1);
+                }
+                selectedTest = latestTest = entry;
+                addRecent(entry);
+                const { args, projectName } = session.configuration;
+                void resolveTestId(args, projectName).catch(() => undefined).then(id => {
+                    if (disposed || !recent.includes(entry)) return;
+                    entry.pending = false;
+                    entry.testId = id;
+                    // Keep pending runs until their own lookup finishes, even if another run starts.
+                    if (id) {
+                        const duplicate = recent.findIndex(other => other !== entry && other.testId === id);
+                        if (duplicate >= 0) recent.splice(Math.max(duplicate, recent.indexOf(entry)), 1);
+                    } else if (entry !== latestTest) {
+                        recent.splice(recent.indexOf(entry), 1);
+                    }
+                    refresh();
+                });
+            } else if (session.configuration.request === 'launch') {
+                selectedTest = undefined;
+                const config = configurations().find(c => c.config.name === name &&
+                    (!session.workspaceFolder || c.folder.uri.toString() === session.workspaceFolder.uri.toString()));
+                const main = session.configuration.mainClass;
+                const current = target?.mainClass || label(target);
+                const app = config?.id ?? (target?.file && current &&
+                    (current === main || current === main?.split('.').pop() || current === name) ? target : undefined);
+                if (app) addRecent({ app, label: label(app) || name });
+            }
+            refresh();
+        }),
         workspace.onDidChangeWorkspaceFolders(() => {
+            recent.length = 0;
+            selectedTest = latestTest = undefined;
             if (target?.file && !belongs(Uri.parse(target.file))) remember(undefined);
             if (target?.config && !validConfig()) remember(undefined);
             void checkBuild();

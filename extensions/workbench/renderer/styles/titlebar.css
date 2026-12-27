@@ -108,7 +108,9 @@
     .dc-launch .codicon {
         color: #80c683;
     }
-    .dc-launch .dc-debug {
+    .dc-session .codicon-circle-filled { font-size: 11px; }
+    .dc-launch .dc-stop .codicon { color: var(--vscode-debugIcon-stopForeground, #e06c65); }
+    .dc-launch :is(.dc-run, .dc-debug, .dc-stop, .dc-restart) {
         gap: 0;
     }
     .center-adjacent-toolbar-container,
@@ -148,7 +150,7 @@
         min-width: 0 !important;
         max-width: var(--history-width) !important;
     }
-    .dc-run .dc-label {
+    :is(.dc-options, .dc-session) .dc-label {
         max-width: min(185px, 17vw);
     }
     @media (max-width: 1100px) {
@@ -163,10 +165,10 @@
         }
     }
     @media (max-width: 840px) {
-        .dc-run .dc-label {
+        :is(.dc-options, .dc-session) .dc-label {
             display: none;
         }
-        .dc-title .dc-run {
+        .dc-title .dc-options {
             gap: 0;
         }
     }
@@ -183,11 +185,8 @@
 }
 
 .part.titlebar .dc-launch {
-    .dc-options {
-        justify-content: center;
-        width: 26px;
-        padding: 0;
-        font: var(--dc-semibold) 19px/1 var(--dc-family);
+    .dc-options .codicon-chevron-down {
+        color: #a3a6ab;
     }
     &:has(.dc-launch-menu:popover-open) .dc-options {
         background: #ffffff15;
@@ -218,7 +217,19 @@
     .dc-launch-menu .codicon {
         color: inherit;
     }
-    .dc-menu-parameters {
+    .dc-launch-menu {
+        .codicon-beaker { color: #bda1e3; }
+        .codicon-play-circle { color: #87b9e8; }
+        button:hover .codicon,
+        &:not(:has(button:hover)) button:focus .codicon { color: inherit; }
+    }
+    .dc-launch-menu [class^="dc-menu-recent"] {
+        max-width: min(360px, 60vw);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .dc-menu-recent0:not([hidden]) ~ .dc-menu-choose {
         margin-top: var(--dc-space);
         border-top: 1px solid var(--dc-divider);
     }
@@ -235,7 +246,9 @@
 
 /* Use VS Code's live debug actions and keep the search field hidden. */
 .part.titlebar:has(.command-center-center .codicon[class*="codicon-debug-"]) {
-    .dc-launch,
+    .dc-launch:has(.dc-session[hidden]),
+    &:has(.command-center-center .codicon-debug-stop) .dc-launch > .dc-stop,
+    &:has(.command-center-center .codicon-debug-restart) .dc-launch > .dc-restart,
     .command-center-center > :is(.codicon, .monaco-toolbar:has(.command-center-quick-pick)) {
         display: none !important;
     }

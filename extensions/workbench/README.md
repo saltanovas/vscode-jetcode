@@ -19,7 +19,7 @@ Repeat step 4 when Workbench reports a renderer update. To manage imports yourse
 
 ## Java controls
 
-Install JetCode IDE, [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) and [Debugger for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-debug). Choose **Select Java Run Target** in the Command Palette. During debugging, VS Code’s native controls replace the launcher.
+Install JetCode IDE, [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) and [Debugger for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-debug). Choose **Select Java Run Target** in the Command Palette. During a run, click the active session name to switch sessions. Stop and Restart apply to the focused session. Click the target name to choose another configuration, then click **Run** or **Debug** beside it.
 
 ## Launch provider API
 
@@ -40,6 +40,6 @@ if (api?.registerLaunchProvider) {
 }
 ```
 
-Send the full state when the target changes. Include `label`, `run` and `debug`. Optional `choose`, `configure` and `parameters` commands appear under **⋮**. The first available provider wins. Call `provider.update(undefined)` to hide its actions or dispose it to unregister.
+Send the full state when the target changes. Include `label`, `run` and `debug`. Optional `choose`, `configure` and `parameters` commands appear under the **⌄** dropdown. The first available provider wins. Call `provider.update(undefined)` to hide its actions or dispose it to unregister.
 
 See the [renderer guide](renderer/styles/README.md) for build instructions and checks after VS Code updates.

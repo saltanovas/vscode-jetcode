@@ -40,7 +40,8 @@ test('title bar mirrors status items and forwards clicks to them', async (t) => 
     const { $, settle, window } = open(t);
     assert.equal($('.dc-project .dc-label').textContent, 'demo');
     assert.equal($('.dc-branch .dc-label').textContent, 'main');
-    assert.equal($('.dc-run .dc-label').textContent, 'Run Demo');
+    assert.equal($('.dc-options .dc-label').textContent, 'Demo');
+    assert.ok($(".dc-options .dc-label + .codicon-chevron-down"));
     assert.equal($('.dc-debug').title, 'Debug Demo');
     assert.equal($('.dc-launch').hidden, false);
     assert.equal($('.dc-menu-choose').hidden, false);
@@ -87,7 +88,8 @@ test('title controls appear when Workbench activates after startup', async (t) =
     assert.equal($('.dc-project .dc-label').textContent, 'demo');
     assert.equal($('.dc-branch .dc-label').textContent, 'main');
     assert.equal($('.dc-launch').hidden, false);
-    assert.equal($('.dc-run .dc-label').textContent, 'Run Demo');
+    assert.equal($('.dc-options .dc-label').textContent, 'Demo');
+    assert.ok($(".dc-options .dc-label + .codicon-chevron-down"));
 });
 
 test('switching themes removes and restores the controls without duplicates', async (t) => {
@@ -217,4 +219,62 @@ test('empty file search lists prefixes and restores actions while typing', t => 
     input.value = '';
     input.dispatchEvent(new window.Event('input', { bubbles: true }));
     assert.equal(keys().length, 4);
+});
+
+test('session controls mirror native commands and restore the launcher after exit', async t => {
+    const { $, settle } = open(t);
+    const footer = $('.part.statusbar');
+    footer.insertAdjacentHTML('beforeend', title('session', 'Server') + title('stop', 'Stop') + title('restart', 'Restart'));
+    await settle();
+    assert.equal($('.dc-session .dc-label').textContent, 'Server');
+    assert.equal($('.dc-run').hidden, false);
+    assert.equal($('.dc-debug').hidden, false);
+    for (const id of ['session', 'restart', 'stop']) {
+        const source = $('[id="jetcode.workbench.title.' + id + '"]');
+        let clicked = false;
+        source.querySelector('a').onclick = () => clicked = true;
+        $('.dc-' + id).click();
+        assert.ok(clicked);
+        source.remove();
+    }
+    await settle();
+    assert.equal($('.dc-session').hidden, true);
+    assert.equal($('.dc-run').hidden, false);
+});
+
+test('completed Java tests expose rerun and debug after the session disappears', async t => {
+    const { $, settle } = open(t, { items: title('project', 'demo') + launch + title('session', 'Test') });
+    $('[id="jetcode.workbench.title.run"] a').textContent = 'Run FixtureLayoutTest';
+    $('[id="jetcode.workbench.title.session"]').remove();
+    await settle();
+    assert.equal($('.dc-run').hidden, false);
+    assert.ok($('.dc-run .codicon-play'));
+    assert.equal($('.dc-run').title, 'Run FixtureLayoutTest');
+    assert.equal($('.dc-debug').title, 'Debug FixtureLayoutTest');
+    assert.equal($('.dc-menu-choose').hidden, false);
+});
+
+test('target dropdown and separate Run and Debug buttons act independently', t => {
+    const { $ } = open(t, {items: title('project','demo') + launch + title('recent0','<span class="codicon codicon-beaker"></span>Suite') + title('recent1','Main')});
+    assert.ok($('.dc-launch > .dc-run + .dc-debug'));
+    assert.equal($('.dc-menu-debug'), null);
+    assert.equal($('.dc-menu-run'), null);
+    const calls = [];
+    for (const id of ['run', 'debug']) {
+        $('[id="jetcode.workbench.title.' + id + '"] a').onclick = () => calls.push(id);
+    }
+    $('.dc-options').click();
+    assert.deepEqual(calls, []);
+    $('.dc-run').click();
+    $('.dc-debug').click();
+    assert.deepEqual(calls, ['run', 'debug']);
+    assert.equal($('.dc-menu-recent0').textContent, 'Suite');
+    assert.ok($('.dc-menu-recent0 .codicon-beaker'));
+    assert.ok($('.dc-menu-recent1 .codicon-play-circle'));
+    assert.equal($('.dc-menu-recent2').hidden, true);
+    let selected = false;
+    $('[id="jetcode.workbench.title.recent0"] a').onclick = () => selected = true;
+    $('.dc-launch-menu').hidePopover = () => {};
+    $('.dc-menu-recent0').click();
+    assert.ok(selected);
 });

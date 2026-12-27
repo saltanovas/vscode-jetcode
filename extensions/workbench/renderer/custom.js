@@ -176,6 +176,7 @@ try {
     const branchIcons = '[class*="codicon-git-branch"], .codicon-git-commit, .codicon-lock, .codicon-tag, .codicon-loading';
     const sourceSelector = `[id="${branchId}"], [id^="${actionPrefix}"]`;
     const runOptions = [
+        ...Array.from({ length: 5 }, (_, i) => ['recent' + i, 'play-circle', 'Recent target']),
         ['choose', 'list-selection', 'Select Run Target…'],
         ['configure', 'gear', 'Edit Configurations…'],
         ['parameters', 'edit', 'Run with Parameters…'],
@@ -249,7 +250,7 @@ try {
         const label = document.createElement('span');
         label.className = 'dc-label';
         control.append(symbol, label);
-        if (name === 'project' || name === 'branch') {
+        if (['project', 'branch'].includes(name)) {
             const more = document.createElement('span');
             more.className = 'codicon codicon-chevron-down';
             control.append(more);
@@ -263,7 +264,11 @@ try {
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'dc-options';
-        trigger.textContent = '⋮';
+        const chevron = document.createElement('span');
+        chevron.className = 'codicon codicon-chevron-down';
+        const label = document.createElement('span');
+        label.className = 'dc-label';
+        trigger.append(label, chevron);
         trigger.title = 'Run options';
         trigger.setAttribute('aria-label', 'Run options');
         trigger.setAttribute('aria-haspopup', 'menu');
@@ -318,9 +323,12 @@ try {
                 button(group, 'project', '', 'Open Recent');
                 button(group, 'branch', 'git-branch', 'Switch branch');
             } else {
+                addOptions(group);
                 button(group, 'run', 'play', 'Run target');
                 button(group, 'debug', 'debug-alt', 'Debug target');
-                addOptions(group);
+                button(group, 'session', 'circle-filled', 'Switch session');
+                button(group, 'restart', 'debug-restart', 'Rerun active session');
+                button(group, 'stop', 'debug-stop', 'Stop active session');
             }
             parent.prepend(group);
         }
@@ -398,23 +406,45 @@ try {
 
     function updateLauncher(launch) {
         const run = source('run');
-        launch.hidden = !(run && source('debug'));
+        const session = source('session')?.textContent.trim();
+        const running = Boolean(session);
+        const available = Boolean(run && source('debug'));
+        launch.hidden = !running && !available;
+        launch.querySelector('.dc-run').hidden = !available;
+        launch.querySelector('.dc-debug').hidden = !available;
+        for (const id of ['session', 'restart', 'stop']) {
+            launch.querySelector('.dc-' + id).hidden = !running || !source(id);
+        }
+        if (running) {
+            const button = launch.querySelector('.dc-session');
+            setText(button.querySelector('.dc-label'), session);
+            button.title = 'Switch session · ' + session;
+            button.setAttribute('aria-label', button.title);
+        }
         const options = launch.querySelector('.dc-options');
         for (const [id] of runOptions) {
-            launch.querySelector('.dc-menu-' + id).hidden = launch.hidden || !source(id);
+            const entry = launch.querySelector('.dc-menu-' + id);
+            const action = source(id);
+            entry.hidden = !available || !action;
+            if (action && id.startsWith('recent')) {
+                const label = action.textContent.trim();
+                const icon = action.querySelector('.codicon-beaker') ? 'beaker' : 'play-circle';
+                entry.firstElementChild.className = 'codicon codicon-' + icon;
+                setText(entry.lastChild, label);
+                entry.title = 'Select ' + label;
+            }
         }
         options.hidden = !launch.querySelector('.dc-launch-menu button:not([hidden])');
         if (options.hidden) {
             launch.querySelector('.dc-launch-menu:popover-open')?.hidePopover();
         }
-        if (!launch.hidden) {
-            const name = run.textContent.trim();
-            setText(launch.querySelector('.dc-run .dc-label'), name);
-            for (const btn of launch.querySelectorAll('.dc-run,.dc-debug')) {
-                const caption = btn.classList.contains('dc-run') ? name : name.replace(/^Run/, 'Debug');
-                if (btn.title === caption) continue;
-                btn.title = caption;
-                btn.setAttribute('aria-label', caption);
+        if (available) {
+            const target = run.textContent.trim().replace(/^(?:Run|Rerun)(?:\s+|…$)/, '') || 'Select Target';
+            setText(options.querySelector('.dc-label'), target);
+            for (const [control, action] of [[options, 'Select target'], [launch.querySelector('.dc-run'), 'Run'],
+                [launch.querySelector('.dc-debug'), 'Debug']]) {
+                control.title = action + ' ' + target;
+                control.setAttribute('aria-label', control.title);
             }
         }
     }

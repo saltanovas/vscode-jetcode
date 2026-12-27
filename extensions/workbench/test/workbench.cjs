@@ -8,8 +8,10 @@ const launch = { label: 'Run sample', run: 'demo.run', debug: 'demo.debug' };
 function setup() {
     const items = {};
     let changed;
+    const debug = { onDidChangeActiveDebugSession(fn) { this.change = fn; } };
     const settings = { colorTheme: theme.label, imports: ['file:///renderer/custom.js'] };
     const api = activate({ subscriptions: [] }, {
+        debug,
         StatusBarAlignment: { Left: 1 },
         window: {
             createStatusBarItem(id) {
@@ -23,7 +25,7 @@ function setup() {
             onDidChangeConfiguration(fn) { changed = fn; },
         },
     });
-    return { settings, api, items, refresh: () => changed({ affectsConfiguration: () => true }) };
+    return { settings, api, items, debug, refresh: () => changed({ affectsConfiguration: () => true }) };
 }
 
 test('project mounts synchronously without a provider, files or language services', () => {
@@ -85,4 +87,23 @@ test('late updates from a disposed registration cannot replace its successor', (
     previous.update({ ...launch, label: 'Stale' });
     previous.dispose();
     assert.deepEqual(current, launch);
+});
+
+test('session commands follow debug focus independently of the editor and provider', () => {
+    const { debug, items } = setup();
+    function focus(name, request = 'launch') {
+        debug.activeDebugSession = name && { name, configuration: { request } };
+        debug.change(debug.activeDebugSession);
+    }
+    focus('Server');
+    assert.equal(items['title.session'].command, 'workbench.action.debug.selectDebugSession');
+    assert.equal(items['title.restart'].command, 'workbench.action.debug.restart');
+    assert.equal(items['title.stop'].command, 'workbench.action.debug.stop');
+    focus('Client');
+    assert.equal(items['title.session'].text, 'Client');
+    focus('Remote', 'attach');
+    assert.equal(items['title.stop'].visible, false);
+    focus(undefined);
+    assert.equal(items['title.session'].visible, false);
+    assert.equal(items['title.restart'].visible, false);
 });

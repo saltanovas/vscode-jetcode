@@ -35,4 +35,4 @@ Enable `editor.codeLens` for **Run**, **Debug**, **Go to super declaration** and
 
 Use **Select Java Run Target** to choose a main class or launch configuration. JetCode remembers it across tabs and restarts for that workspace. **Run Java Target with Parameters** supplies arguments for one run.
 
-With JetCode Workbench, use **⋮** in the title bar to change targets. The same commands are available in the Command Palette.
+With JetCode Workbench, use the **⌄** dropdown in the title bar to change targets. The dropdown keeps up to five targets in this window. Select one, then click Run or choose Debug. Older JUnit runs are available when VS Code can identify a single class or method. Other test selections use the native last-run action. The same commands are available in the Command Palette.

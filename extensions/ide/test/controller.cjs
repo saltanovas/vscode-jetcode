@@ -344,7 +344,7 @@ test('Java targets work without Workbench and persist across tabs and restarts',
         subscriptions: [],
         workspaceState: { get: (k) => saved.get(k), update: (k, value) => saved.set(k, value) },
     };
-    v.debug = { startDebugging: (_folder, c, options) => launches.push([c.args, c.vmArgs, options.noDebug]) };
+    v.debug = { onDidStartDebugSession: () => ({}), startDebugging: (_folder, c, options) => launches.push([c.args, c.vmArgs, options.noDebug]) };
     const activate = load('src/java/launch.ts', v).activateJavaLaunch;
     v.workspace.workspaceFolders = [{ uri: doc.uri, name: 'demo' }];
     v.workspace.findFiles = async () => [];
@@ -396,7 +396,9 @@ test('Java targets work without Workbench and persist across tabs and restarts',
 
 test('Java launch controls follow project markers without starting a language server', async () => {
     const { v, doc } = setup();
-    let published, enabled;
+    let published, enabled, started, choose;
+    const actions = {};
+    v.debug = { onDidStartDebugSession(fn) { started = fn; return event(); } };
     let rootsChanged, resolveScan;
     const event = () => ({ dispose() {} });
     v.workspace = {
@@ -413,7 +415,12 @@ test('Java launch controls follow project markers without starting a language se
             return new Promise(resolve => { resolveScan = resolve; });
         },
     };
-    v.commands = { registerCommand: event, executeCommand(id,key,value) {
+    v.commands = { registerCommand(id,fn) {
+        actions[id] = fn;
+        if (id === 'jetcode.ide.launch.choose') choose = fn;
+        return event();
+    }, executeCommand(id,key,value) {
+        if (id === 'java.execute.workspaceCommand') return [];
         assert.equal(id,'setContext');
         assert.equal(key,'jetcode.ide.canLaunch');
         enabled = value;
@@ -430,6 +437,42 @@ test('Java launch controls follow project markers without starting a language se
     update({ languageId: 'markdown' });
     assert.equal(enabled, true);
     assert.equal(published.run, 'jetcode.ide.launch.run');
+    started({ type: 'java', configuration: { name: 'Launch Java Tests - FixtureLayoutTest' } });
+    update({ languageId: 'markdown' });
+    assert.equal(published.label, 'Run FixtureLayoutTest');
+    assert.equal(published.run, 'jetcode.ide.launch.runTest');
+    assert.equal(published.debug, 'jetcode.ide.launch.debugTest');
+    assert.equal(published.choose, 'jetcode.ide.launch.choose');
+    assert.equal(published.parameters, undefined);
+    started({ type: 'java', configuration: { name: 'Sample', request: 'launch' } });
+    assert.equal(published.run, 'jetcode.ide.launch.run');
+    v.window.showQuickPick = async rows => {
+        assert.match(rows[0].label, /FixtureLayoutTest/);
+        return rows[0];
+    };
+    await choose();
+    assert.equal(published.run, 'jetcode.ide.launch.runTest');
+    const originalFind = v.workspace.findFiles;
+    const originalCommand = v.commands.executeCommand;
+    v.workspace.findFiles = async () => [doc.uri];
+    const runs = [];
+    v.commands.executeCommand = (id, ...args) => {
+        if (id === 'vscode.testing.getTestsInFile')
+            return ['one','two'].map(name => ['java', 'demo', 'demo@pkg.Suite#' + name]);
+        if (id === 'vscode.runTestsById') return runs.push(args);
+        return originalCommand(id, ...args);
+    };
+    for (const name of ['one','two']) {
+        started({type:'java', configuration:{name:'Launch Java Tests - ' + name, args:'-test pkg.Suite:' + name}});
+    }
+    await tick();
+    assert.deepEqual(published.recent.map(r => r.label), ['two','one']);
+    actions[published.recent[1].command]();
+    actions[published.run]();
+    actions[published.debug]();
+    assert.deepEqual(runs, [[2,'java\0demo\0demo@pkg.Suite#one'], [4,'java\0demo\0demo@pkg.Suite#one']]);
+    v.workspace.findFiles = originalFind;
+    v.commands.executeCommand = originalCommand;
     rootsChanged();
     const stale = resolveScan;
     rootsChanged();
@@ -483,4 +526,35 @@ test('changed files keep the exact path and status apart from the searchable lab
         ['Foo.java', 'a/b/c', 'M'], ['Foo.java', 'other', 'D'], ['New file', '', 'A'],
     ]);
     assert.equal(files[0].path, 'a/b/c/Foo.java');
+});
+
+test('JUnit recents resolve specific tests without reusing the latest launch', async () => {
+    const paths = ['one', 'two'].map(name => ['java', 'demo', 'demo@pkg.Suite#' + name]);
+    const {resolveTestId} = load('src/java/testTarget.ts', {
+        workspace: {findFiles: async () => ['Suite.java']},
+        commands: {executeCommand: async () => paths},
+    });
+    assert.equal(await resolveTestId('-port 5000 -test pkg.Suite:one', 'demo'), paths[0].join('\0'));
+    assert.equal(await resolveTestId(['-test','pkg.Suite:two'], 'demo'), paths[1].join('\0'));
+    assert.equal(await resolveTestId('-test pkg.Suite:two', 'other'), undefined);
+    assert.equal(await resolveTestId('-classNames pkg.Suite pkg.Other'), undefined);
+});
+
+test('Java class runs resolve separate IDs from runner files, including quoted paths', async t => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'java tests '));
+    t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+    const names = ['ConfigurationLoaderTest', 'BpmnFormatterTest'];
+    const {resolveTestId} = load('src/java/testTarget.ts', {
+        workspace: {findFiles: async glob => [path.basename(glob, '.java')]},
+        commands: {executeCommand: async (_, name) => [['java', 'demo', 'demo@pkg.' + name]]},
+    });
+    function resolve(name, i) {
+        const file = path.join(dir, 'testNames' + i + '.txt');
+        fs.writeFileSync(file, 'pkg.' + name + '\r\n');
+        return resolveTestId('-testNameFile "' + file + '" -port 5000', 'demo');
+    }
+    assert.deepEqual(await Promise.all(names.map(resolve)), names.map(name => 'java\0demo\0demo@pkg.' + name));
+    assert.equal(await resolve('One\nTwo', 3), undefined);
 });

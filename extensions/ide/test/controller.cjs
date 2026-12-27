@@ -1,0 +1,355 @@
+const test = require('node:test'),
+    assert = require('node:assert/strict');
+function load(path, vscode) {
+    const code = require('esbuild').buildSync({
+        entryPoints: [path],
+        bundle: true,
+        format: 'cjs',
+        platform: 'node',
+        external: ['vscode'],
+        write: false,
+    }).outputFiles[0].text;
+    const mod = { exports: {} };
+    new Function('module', 'exports', 'require', code)(mod, mod.exports, (id) =>
+        id === 'vscode' ? vscode : require(id),
+    );
+    return mod.exports;
+}
+const tick = () => new Promise((r) => setImmediate(r));
+function setup() {
+    const uri = { scheme: 'file', toString: () => 'file:///A.java' };
+    const doc = {
+        version: 1,
+        uri,
+        lineCount: 10,
+        languageId: 'java',
+        getText: () => '',
+        lineAt: () => ({ text: 'x' }),
+        getWordRangeAtPosition: () => ({}),
+    };
+    const ed = {
+        document: doc,
+        visibleRanges: [{ contains: (p) => p.line < 2 }],
+        selection: { active: { line: 0 } },
+    };
+    const v = {
+        window: { visibleTextEditors: [ed], activeTextEditor: ed },
+        workspace: {
+            textDocuments: [doc],
+            getConfiguration: () => ({ get: (k, f) => (k === 'symbolKinds' ? ['Method'] : f) }),
+        },
+        SymbolKind: { Method: 5, 5: 'Method' },
+        EventEmitter: class {
+            fire() {}
+            dispose() {}
+        },
+    };
+    return { doc, ed, v };
+}
+test('visible counts share outline, run serially and reuse scalar results', async (t) => {
+    const { doc, ed, v } = setup();
+    let outlines = 0;
+    const queue = [];
+    v.commands = {
+        executeCommand: (id, uri, pos) => {
+            if (id === 'vscode.executeDocumentSymbolProvider') {
+                outlines++;
+                return [0, 1, 2].map((line) => ({
+                    kind: 5,
+                    name: 'm' + line,
+                    selectionRange: { start: { line, character: 0 } },
+                }));
+            }
+            assert.equal(id, 'vscode.executeReferenceProvider');
+            return new Promise((done) => queue.push({ done, line: pos.line }));
+        },
+    };
+    const c = new (load('src/usages/hints.ts', v).UsageCounts)();
+    t.after(() => c.dispose());
+    const labels = () => c.labels(doc, ed.visibleRanges);
+    await Promise.all([labels(), labels()]);
+    assert.equal(outlines, 1);
+    assert.equal(queue.length, 1);
+    queue[0].done([{ uri: 'elsewhere' }]);
+    await tick();
+    assert.equal(queue[1].line, 1);
+    queue[1].done([]);
+    await tick();
+    assert.deepEqual(
+        (await labels()).map((l) => l.text),
+        ['1 usage', 'no usages'],
+    );
+    assert.equal(queue.length, 2);
+    c.clear();
+    await labels();
+    ed.visibleRanges = [];
+    queue[2].done([]);
+    await tick();
+    assert.equal(queue.length, 3);
+    ed.visibleRanges = [{ contains: () => true }];
+    assert.deepEqual(await labels(), []);
+    doc.version++;
+    c.cancel(doc);
+    queue[3].done([]);
+    await tick();
+    assert.deepEqual(await labels(), []);
+    assert.equal(queue.length, 5);
+    c.dispose();
+    queue[4].done([]);
+});
+test('IDE leaves diagnostics and Quick Fix actions to VS Code', async () => {
+    const { doc, ed, v } = setup();
+    const calls = [],
+        handlers = {},
+        marks = {};
+    const event = () => ({ dispose() {} });
+    let sync;
+    const status = { hide() {}, show() {} };
+    Object.assign(v, {
+        StatusBarAlignment: {},
+        Uri: { joinPath: (_, dir, name) => name },
+        DecorationRangeBehavior: {},
+        DiagnosticSeverity: { Error: 0 },
+        MarkdownString: class {
+            appendMarkdown() {}
+        },
+        Selection: class {
+            constructor(p) {
+                this.active = p;
+            }
+        },
+        debug: {
+            breakpoints: [],
+            onDidChangeBreakpoints: (fn) => {
+                sync = fn;
+                return event();
+            },
+        },
+        languages: {
+            registerCodeLensProvider: event,
+            getDiagnostics: () => [{ severity: 0, range: { start: { line: 0 } } }],
+            onDidChangeDiagnostics: event,
+        },
+        commands: {
+            registerCommand: (k, fn) => {
+                handlers[k] = fn;
+                return event();
+            },
+            executeCommand: (id) => calls.push(id),
+        },
+    });
+    Object.assign(v.window, {
+        createStatusBarItem: () => status,
+        createTextEditorDecorationType: (o) => o.gutterIconPath,
+        onDidChangeTextEditorSelection: event,
+        onDidChangeActiveTextEditor: event,
+        onDidChangeVisibleTextEditors: event,
+    });
+    Object.assign(v.workspace, {
+        onDidChangeTextDocument: event,
+        onDidGrantWorkspaceTrust: event,
+        onDidChangeConfiguration: event,
+    });
+    ed.setDecorations = (k, a) => (marks[k] = a);
+    const ctx = { subscriptions: [] };
+    load('src/java/gutter.ts', v).activateGutter(ctx);
+    assert.equal(marks['error.svg'], undefined);
+    assert.equal(handlers['jetcode.ide.gutter.fix'], undefined);
+    assert.equal(status.command, undefined);
+    v.debug.breakpoints.push({ location: { uri: doc.uri, range: { start: { line: 0 } } } });
+    sync();
+    assert.equal(marks['error.svg'], undefined);
+    ctx.subscriptions.at(-1).dispose();
+});
+
+test('Java background reference scans wait for save; cached hints remain visible', async (t) => {
+    const { doc, ed, v } = setup();
+    let searches = 0;
+    v.commands = {
+        executeCommand: (id) => {
+            if (id === 'vscode.executeDocumentSymbolProvider')
+                return [{ name: 'method', kind: 5, selectionRange: { start: { line: 0, character: 0 } } }];
+            searches++;
+            return [{ uri: 'another file' }];
+        },
+    };
+    const c = new (load('src/usages/hints.ts', v).UsageCounts)();
+    t.after(() => c.dispose());
+    const render = () => c.labels(doc, ed.visibleRanges);
+    await render();
+    await tick();
+    assert.equal(searches, 1);
+    doc.isDirty = true;
+    doc.version++;
+    c.cancel(doc);
+    assert.equal((await render())[0].text, '1 usage');
+    c.clear();
+    await render();
+    await tick();
+    assert.equal(searches, 1);
+    doc.isDirty = false;
+    c.invalidate(doc);
+    assert.ok(c.wait(doc) > 1000);
+    await render();
+    await tick();
+    assert.equal(searches, 2);
+});
+test('late usage and implementation responses cannot reopen a file or move the caret after edits', async () => {
+    const { v, doc, ed } = setup();
+    v.Uri = { parse: () => doc.uri };
+    v.Position = class {};
+    ed.selection.isEqual = (other) => other === ed.selection;
+    const calls = [];
+    let resolve;
+    v.commands = {
+        executeCommand: (id) => {
+            calls.push(id);
+            if (id === 'editor.action.goToLocations') return;
+            return new Promise((r) => (resolve = r));
+        },
+    };
+    const nav = load('src/usages/nav.ts', v);
+    for (const search of [nav.showReferences, nav.showImplementations]) {
+        const request = search(doc.uri.toString(), 0, 0, doc.version);
+        await tick();
+        doc.version++;
+        resolve([]);
+        await request;
+    }
+    assert.equal(calls.includes('editor.action.goToLocations'), false);
+    const valid = nav.showReferences(doc.uri.toString(), 0, 0, doc.version);
+    await tick();
+    resolve([]);
+    await valid;
+    assert.equal(calls.at(-1), 'editor.action.goToLocations');
+});
+
+test('Java targets work without Workbench and persist across tabs and restarts', async () => {
+    const { v, doc } = setup();
+    doc.uri.path = '/A.java';
+    const saved = new Map(),
+        actions = {},
+        launches = [];
+    v.workspace.getConfiguration = () => ({ get: (_, fallback) => fallback });
+    v.workspace.name = 'demo';
+    v.workspace.isTrusted = true;
+    v.workspace.asRelativePath = (uri) => uri.path;
+    v.workspace.getWorkspaceFolder = () => ({ name: 'demo', uri: doc.uri });
+    v.workspace.onDidChangeWorkspaceFolders = v.workspace.onDidDeleteFiles = () => ({});
+    v.workspace.onDidChangeConfiguration = () => ({});
+    v.extensions = { getExtension: id => id === 'jetcode.workbench' ? undefined : {} };
+    v.Uri = { parse: () => doc.uri, file: () => doc.uri };
+    v.commands = {
+        registerCommand: (id, fn) => {
+            actions[id] = fn;
+            return {};
+        },
+        executeCommand: (id, uri) => {
+            if (id === 'setContext') return;
+            if (id === 'java.execute.workspaceCommand') return [{ filePath: '/A.java', mainClass: 'A' }];
+            launches.push([id, uri]);
+        },
+    };
+    const ctx = {
+        subscriptions: [],
+        workspaceState: { get: (k) => saved.get(k), update: (k, value) => saved.set(k, value) },
+    };
+    v.debug = { startDebugging: (_folder, c, options) => launches.push([c.args, c.vmArgs, options.noDebug]) };
+    const activate = load('src/java/launch.ts', v).activateJavaLaunch;
+    v.workspace.workspaceFolders = [{ uri: doc.uri, name: 'demo' }];
+    v.workspace.findFiles = async () => [];
+    const update = activate(ctx);
+    await tick();
+    update(doc, 0);
+    update({ languageId: 'markdown' }, undefined);
+    assert.equal(saved.get('titlebar.javaMain').file, 'file:///A.java');
+    await actions['jetcode.ide.launch.run']();
+    assert.deepEqual(launches[0], ['java.debug.runJavaFile', doc.uri]);
+    activate(ctx);
+    await actions['jetcode.ide.launch.debug']();
+    assert.deepEqual(launches[1], ['java.debug.debugJavaFile', doc.uri]);
+    saved.clear();
+    const first = activate(ctx);
+    first(doc, undefined);
+    v.window.showQuickPick = async (rows) => rows[0];
+    await actions['jetcode.ide.launch.run']();
+    assert.equal(saved.get('titlebar.javaMain').file, 'file:///A.java');
+    assert.equal(launches.length, 3);
+    const config = {
+        type: 'java',
+        request: 'launch',
+        name: 'With args',
+        mainClass: 'A',
+        args: 'original',
+        vmArgs: '-Xmx512m',
+    };
+    v.workspace.workspaceFolders = [{ uri: doc.uri, name: 'demo' }];
+    const get = v.workspace.getConfiguration;
+    v.workspace.getConfiguration = (section) => (section === 'launch' ? { get: () => [config] } : get());
+    await actions['jetcode.ide.launch.choose']();
+    assert.equal(launches.length, 3);
+    first(
+        { languageId: 'java', uri: { scheme: 'file', path: '/B.java', toString: () => 'file:///B.java' } },
+        0,
+    );
+    assert.equal(saved.get('titlebar.javaMain').config, 'With args');
+    v.window.showInputBox = async () => undefined;
+    await actions['jetcode.ide.launch.parameters']();
+    assert.equal(launches.length, 3);
+    v.window.showInputBox = async () => 'temporary';
+    await actions['jetcode.ide.launch.parameters']();
+    assert.deepEqual(launches[3], ['temporary', '-Xmx512m', true]);
+    assert.equal(config.args, 'original');
+    await actions['jetcode.ide.launch.debug']();
+    assert.deepEqual(launches[4], ['original', '-Xmx512m', false]);
+});
+
+test('Java launch controls follow project markers without starting a language server', async () => {
+    const { v, doc } = setup();
+    let published, enabled;
+    let rootsChanged, resolveScan;
+    const event = () => ({ dispose() {} });
+    v.workspace = {
+        workspaceFolders: [{ uri: doc.uri }],
+        isTrusted: true,
+        getConfiguration: () => ({ get: (_, fallback) => fallback }),
+        onDidChangeConfiguration: event,
+        onDidDeleteFiles: event,
+        onDidChangeWorkspaceFolders(fn) { rootsChanged = fn; return event(); },
+        findFiles: (glob, _, limit) => {
+            assert.match(glob, /pom\.xml/);
+            assert.ok(!glob.includes('**'));
+            assert.equal(limit, 1);
+            return new Promise(resolve => { resolveScan = resolve; });
+        },
+    };
+    v.commands = { registerCommand: event, executeCommand(id,key,value) {
+        assert.equal(id,'setContext');
+        assert.equal(key,'jetcode.ide.canLaunch');
+        enabled = value;
+    }};
+    const workbench = {activate: async () => ({registerLaunchProvider: () => ({
+        update(state) { published = state; }, dispose() {},
+    })})};
+    v.extensions = { getExtension: id => id === 'jetcode.workbench' ? workbench : { activate: assert.fail } };
+    const update = load('src/java/launch.ts', v).activateJavaLaunch({
+        subscriptions: [], workspaceState: { get: () => undefined },
+    });
+    resolveScan([doc.uri]);
+    await tick();
+    update({ languageId: 'markdown' });
+    assert.equal(enabled, true);
+    assert.equal(published.run, 'jetcode.ide.launch.run');
+    rootsChanged();
+    const stale = resolveScan;
+    rootsChanged();
+    resolveScan([]);
+    stale([doc.uri]);
+    await tick();
+    assert.equal(enabled, false);
+    assert.equal(published, undefined);
+    v.extensions.getExtension = id => id === 'redhat.java' ? undefined : {};
+    v.workspace.findFiles = assert.fail;
+    rootsChanged();
+    assert.equal(enabled, false);
+});

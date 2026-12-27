@@ -214,6 +214,7 @@
         &, .label-name { color: var(--vscode-descriptionForeground) !important; }
         .quick-input-list-entry::before { content: none; }
     }
+    > .dc-palette-footer[data-mode="prefixes"],
     &:has(.focused :is([data-quick-input-id], .has-actions, .file-icon, .codicon)) > .dc-palette-footer {
         display: flex;
         align-items: center;
@@ -233,6 +234,12 @@
             border-radius: var(--dc-radius-sm);
             background: #ffffff10;
             color: #dce0e6;
+        }
+        &:not([data-mode="actions"]) {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            kbd { margin-left: var(--dc-space-2); }
+            @media (max-width: 720px) { &::before { display: none; } }
         }
         kbd + span { margin-right: var(--dc-space-3); }
         @media (max-width: 520px), (max-height: 540px) { display: none; }

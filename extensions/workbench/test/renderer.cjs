@@ -202,3 +202,19 @@ test('gutter click runs the one matching CodeLens and respects breakpoints', (t)
     press(event);
     assert.equal(runs, 1);
 });
+
+test('empty file search lists prefixes and restores actions while typing', t => {
+    const { $, window } = open(t, {
+        extra: '<div class="quick-input-widget"><div class="quick-input-box"><input placeholder="Search files by name" aria-activedescendant="file"></div><div id="file" aria-posinset="1" aria-setsize="2"></div></div>',
+    });
+    const input = $('input');
+    input.focus();
+    const keys = () => [...$('.dc-palette-footer').querySelectorAll('kbd')].map(k => k.textContent);
+    assert.deepEqual(keys(), ['>', '@', '#', ':']);
+    input.value = 'foo';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.deepEqual(keys(), ['↵', 'esc']);
+    input.value = '';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    assert.equal(keys().length, 4);
+});

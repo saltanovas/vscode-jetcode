@@ -1,11 +1,18 @@
 /* Target UI text directly so icon fonts, editor text and terminal metrics stay native. */
 .part.editor .tab .tab-label .label-name,
-.part:is(.sidebar,.auxiliarybar,.panel) :is(
-    .title-label h2, .pane-header .title, .composite-bar .action-label:not(.codicon),
-    .monaco-list-row .monaco-icon-label, .monaco-list-row .label-name,
-    .monaco-button:not(.codicon), .monaco-inputbox input, .resource-group, .linematch
-),
-.quick-input-widget :is(.monaco-icon-label,.label-name,.quick-input-box input),
+.part:is(.sidebar, .auxiliarybar, .panel)
+    :is(
+        .title-label h2,
+        .pane-header .title,
+        .composite-bar .action-label:not(.codicon),
+        .monaco-list-row .monaco-icon-label,
+        .monaco-list-row .label-name,
+        .monaco-button:not(.codicon),
+        .monaco-inputbox input,
+        .resource-group,
+        .linematch
+    ),
+.quick-input-widget :is(.monaco-icon-label, .label-name, .quick-input-box input),
 .action-widget .monaco-list-row .title,
 .monaco-menu .action-label:not(.codicon),
 .monaco-dialog-box .monaco-button,
@@ -15,7 +22,7 @@
     font-weight: var(--dc-weight) !important;
 }
 /* Blend inline actions with the row and keep the full native click target. */
-.part:is(.sidebar,.auxiliarybar,.panel) .monaco-list-row .monaco-action-bar {
+.part:is(.sidebar, .auxiliarybar, .panel) .monaco-list-row .monaco-action-bar {
     --vscode-toolbar-hoverBackground: #ffffff24;
     --vscode-toolbar-activeBackground: #ffffff36;
 
@@ -24,7 +31,7 @@
         position: relative;
     }
     .action-label.codicon:not(.disabled):hover::after {
-        content: "";
+        content: '';
         position: absolute;
         inset: 1px;
         border-radius: var(--dc-radius-sm);
@@ -35,27 +42,28 @@
         background: var(--vscode-toolbar-activeBackground);
     }
 }
-.part:is(.sidebar,.auxiliarybar,.panel) .monaco-action-bar .action-label {
+.part:is(.sidebar, .auxiliarybar, .panel) .monaco-action-bar .action-label {
     border-radius: var(--dc-radius-sm);
 }
 
 /* Keep input and button corners tighter than the surrounding tool windows. */
-.part:is(.sidebar,.auxiliarybar,.panel) :is(.monaco-inputbox,.monaco-button:not(.monaco-button-dropdown > *)) {
+.part:is(.sidebar, .auxiliarybar, .panel) :is(.monaco-inputbox, .monaco-button:not(.monaco-button-dropdown > *)) {
     border-radius: var(--dc-radius-sm) !important;
 }
 
 /* Preserve VS Code's measured border width and the dividers inside split editors. */
-:scope.floating-panels .part:is(.sidebar,.auxiliarybar) {
+:scope.floating-panels .part:is(.sidebar, .auxiliarybar) {
     border-color: var(--vscode-modernPanel-border) !important;
 }
 
 /* Curve the sidebar surface under the activity strip, behind the connected tab. */
-:scope.floating-panels .part:is(.sidebar,.auxiliarybar) > .header.has-composite-bar {
+:scope.floating-panels .part:is(.sidebar, .auxiliarybar) > .header.has-composite-bar {
     position: relative;
     box-shadow: none !important;
 
-    &::before, &::after {
-        content: "";
+    &::before,
+    &::after {
+        content: '';
         position: absolute;
         inset: calc(100% - 1px) 0 auto;
         height: var(--dc-radius-lg);
@@ -81,8 +89,14 @@
     .split-view-container {
         > .visible > .part.titlebar {
             height: calc(100% + var(--bar-expansion)) !important;
-            .titlebar-container .titlebar-drag-region { height: 100% !important; }
-            .titlebar-left, .titlebar-center, .titlebar-right { padding-top: 0; }
+            .titlebar-container .titlebar-drag-region {
+                height: 100% !important;
+            }
+            .titlebar-left,
+            .titlebar-center,
+            .titlebar-right {
+                padding-top: 0;
+            }
         }
         > .visible:has(> .part.titlebar) ~ .visible:not(:has(> .part.statusbar)) {
             margin-top: var(--bar-expansion);
@@ -91,7 +105,7 @@
 }
 
 /* Keep Monaco's virtual row offsets and hit targets in sync in both sidebars. */
-.part:is(.sidebar,.auxiliarybar) {
+.part:is(.sidebar, .auxiliarybar) {
     /* Git graph connectors use absolute positions relative to the row. */
     .monaco-list-row:not(.scm-history-view *) .monaco-tl-contents {
         padding-inline: var(--dc-space);
@@ -108,7 +122,8 @@
         .file-icon .label-name {
             font-weight: 400 !important;
         }
-        .folder-icon .label-name, &.selected .label-name {
+        .folder-icon .label-name,
+        &.selected .label-name {
             font-weight: var(--dc-medium) !important;
         }
         .monaco-icon-label .label-description {

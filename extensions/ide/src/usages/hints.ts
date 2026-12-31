@@ -1,6 +1,6 @@
-import { symbolsFor, forgetOutline, references } from '../providers';
 import * as vscode from 'vscode';
 import type { LineBlame } from '../git/blame';
+import { forgetOutline, references, symbolsFor } from '../providers';
 
 interface Sym {
     key: string;
@@ -60,8 +60,7 @@ const wantsImpl = () => formatSetting().includes('{implementations}');
 /** Fills the label template, e.g. "{references} | {implementations}" -> "21 references | 0 implementations". */
 function label(c: Pick<Count, 'n' | 'impl'>, kind: vscode.SymbolKind): string {
     let parts = formatSetting().split(' | ');
-    if (!IMPLEMENTABLE.has(kind) || c.impl === undefined)
-        parts = parts.filter((p) => !p.includes('{implementations}'));
+    if (!IMPLEMENTABLE.has(kind) || c.impl === undefined) parts = parts.filter((p) => !p.includes('{implementations}'));
     return parts
         .join(' | ')
         .replace(/\{usages\}/g, plural(c.n))
@@ -100,10 +99,13 @@ export class UsageCounts implements vscode.Disposable {
 
     scroll(doc: vscode.TextDocument): void {
         clearTimeout(this.scrolling.get(doc));
-        this.scrolling.set(doc, setTimeout(() => {
-            this.scrolling.delete(doc);
-            this.changed.fire();
-        }, SCROLL_SETTLE_MS));
+        this.scrolling.set(
+            doc,
+            setTimeout(() => {
+                this.scrolling.delete(doc);
+                this.changed.fire();
+            }, SCROLL_SETTLE_MS),
+        );
     }
 
     invalidate(doc: vscode.TextDocument): void {
@@ -258,9 +260,7 @@ export class UsageCounts implements vscode.Disposable {
     }
 
     private pump(): void {
-        const limit = vscode.workspace
-            .getConfiguration('jetcode.ide.usages')
-            .get<number>('maxConcurrentRequests', 1);
+        const limit = vscode.workspace.getConfiguration('jetcode.ide.usages').get<number>('maxConcurrentRequests', 1);
         while (!this.disposed && this.active < limit && this.jobs.length) {
             const j = this.jobs.shift()!;
             if (this.scrolling.has(j.doc) || !this.live(j)) {
@@ -272,8 +272,7 @@ export class UsageCounts implements vscode.Disposable {
                 .catch(() => {
                     if (this.live(j)) {
                         this.failures.set(j.key, Date.now() + 30000);
-                        if (this.failures.size > 256)
-                            this.failures.delete(this.failures.keys().next().value!);
+                        if (this.failures.size > 256) this.failures.delete(this.failures.keys().next().value!);
                     }
                 })
                 .finally(() => {
@@ -291,8 +290,7 @@ export class UsageCounts implements vscode.Disposable {
         if (!this.live(j)) return;
         if (!Array.isArray(refs)) throw new Error('Reference provider unavailable');
         let n = 0;
-        for (const r of refs)
-            if (r.uri.toString() !== doc.uri.toString() || !r.range.intersection(sym.nameRange)) n++;
+        for (const r of refs) if (r.uri.toString() !== doc.uri.toString() || !r.range.intersection(sym.nameRange)) n++;
         let impl: number | undefined;
         if (wantsImpl() && IMPLEMENTABLE.has(sym.kind)) {
             try {
@@ -366,8 +364,7 @@ function readStyle(): Style {
     const editorSize = editor.get<number>('fontSize', 13);
     const lensSize = editor.get<number>('codeLensFontSize', 0);
     // Same defaults as CodeLens: 90% of the editor font (rounded down) in the interface font.
-    const size =
-        hints.get<number>('fontSize', 0) || (lensSize >= 5 ? lensSize : Math.floor(editorSize * 0.9));
+    const size = hints.get<number>('fontSize', 0) || (lensSize >= 5 ? lensSize : Math.floor(editorSize * 0.9));
     const family =
         hints.get<string>('fontFamily', '') ||
         editor.get<string>('codeLensFontFamily', '') ||
@@ -384,9 +381,10 @@ function readStyle(): Style {
         blameMargin: `0 0 0 ${bGap}px`,
         blameAloneMargin: `0 0 0 ${Math.max(gap, bGap)}px`,
         // Match native Git blame unless the user explicitly overrides typography.
-        blameTextDecoration: bSize || bFamily
-            ? `none; font-size: ${bSize ? bSize + 'px' : 'inherit'}; font-family: ${bFamily || 'inherit'};`
-            : undefined,
+        blameTextDecoration:
+            bSize || bFamily
+                ? `none; font-size: ${bSize ? bSize + 'px' : 'inherit'}; font-family: ${bFamily || 'inherit'};`
+                : undefined,
     };
 }
 

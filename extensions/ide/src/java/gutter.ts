@@ -56,8 +56,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
     const changed = new vscode.EventEmitter<void>();
     const lensesEnabled = (doc: vscode.TextDocument) => workspace.getConfiguration('editor', doc).get('codeLens', true);
     const nativeRun = (doc: vscode.TextDocument) =>
-        lensesEnabled(doc) &&
-        workspace.getConfiguration('java.debug.settings').get('enableRunDebugCodeLens', true);
+        lensesEnabled(doc) && workspace.getConfiguration('java.debug.settings').get('enableRunDebugCodeLens', true);
     subscriptions.push(
         changed,
         languages.registerCodeLensProvider(
@@ -98,8 +97,11 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
         const source = doc.getText();
         const results: Mark[] = [];
         const current = () => !disposed && cache.get(doc) === state && doc.version === state.version;
-        if (/\bmain\s*\(/.test(source) && extensions.getExtension('redhat.java') &&
-            extensions.getExtension('vscjava.vscode-java-debug')) {
+        if (
+            /\bmain\s*\(/.test(source) &&
+            extensions.getExtension('redhat.java') &&
+            extensions.getExtension('vscjava.vscode-java-debug')
+        ) {
             try {
                 const mains = await commands.executeCommand<JavaMain[]>(
                     'java.execute.workspaceCommand',
@@ -119,10 +121,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
         if (/@Override\b|\b(?:interface|abstract)\b/.test(source)) {
             const symbols = await symbolsFor(doc);
             if (!current()) return;
-            function visit(
-                symbol: vscode.DocumentSymbol | vscode.SymbolInformation,
-                parent?: vscode.SymbolKind,
-            ) {
+            function visit(symbol: vscode.DocumentSymbol | vscode.SymbolInformation, parent?: vscode.SymbolKind) {
                 if (!('selectionRange' in symbol)) return;
                 const { kind, selectionRange, range } = symbol;
                 if (!selectionRange || !range) return;
@@ -133,9 +132,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
                 else if (
                     kind === vscode.SymbolKind.Interface ||
                     ((method || kind === vscode.SymbolKind.Class) && /\babstract\b/.test(head)) ||
-                    (method &&
-                        parent === vscode.SymbolKind.Interface &&
-                        !/\b(default|static|private)\b/.test(head))
+                    (method && parent === vscode.SymbolKind.Interface && !/\b(default|static|private)\b/.test(head))
                 ) {
                     results.push(['implement', start]);
                 }
@@ -221,8 +218,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
         const active = (doc && rows.get(doc)) || new Map<number, Row>();
         for (const kind of ['main', 'super', 'implement'] as const) {
             const numbers = [...active].filter(([, row]) => row.kind === kind).map(([line]) => line + 1);
-            if (kind === 'main' && !disposed)
-                updateLaunch?.(doc, numbers.length ? numbers[0] - 1 : undefined);
+            if (kind === 'main' && !disposed) updateLaunch?.(doc, numbers.length ? numbers[0] - 1 : undefined);
             const signature = numbers.join(',');
             if (last.get(kind) === signature) continue;
             last.set(kind, signature);
@@ -257,9 +253,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
                 JSON.stringify([{ lineNumber: line + 1, uri: doc.uri.toString(), version: doc.version }]),
             );
             hover.appendMarkdown(
-                links
-                    .map(([id, [, title]]) => '[' + title + '](command:' + prefix + id + '?' + arg + ')')
-                    .join(' · '),
+                links.map(([id, [, title]]) => '[' + title + '](command:' + prefix + id + '?' + arg + ')').join(' · '),
             );
             marks.push({ range, hoverMessage: hover });
         }
@@ -270,9 +264,11 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
     }
 
     function sync() {
-        const visible = new Set(window.visibleTextEditors
-            .map((e) => e.document)
-            .filter((doc) => doc.languageId === 'java' && doc.uri.scheme === 'file'));
+        const visible = new Set(
+            window.visibleTextEditors
+                .map((e) => e.document)
+                .filter((doc) => doc.languageId === 'java' && doc.uri.scheme === 'file'),
+        );
         for (const doc of rows.keys()) {
             if (!visible.has(doc) || !enabled()) {
                 clearTimeout(cache.get(doc)?.timer);
@@ -281,13 +277,7 @@ export function activateGutter(context: vscode.ExtensionContext, updateLaunch?: 
             }
         }
         for (const doc of visible) {
-            if (
-                enabled() &&
-                workspace.isTrusted &&
-                doc.lineCount < 25000 &&
-                !cache.has(doc)
-            )
-                schedule(doc);
+            if (enabled() && workspace.isTrusted && doc.lineCount < 25000 && !cache.has(doc)) schedule(doc);
             render(doc);
         }
         publish();

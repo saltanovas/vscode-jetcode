@@ -8,13 +8,13 @@ JetCode IDE gives VS Code’s language and Git tools a JetBrains-style look and 
 
 Open a trusted workspace in VS Code 1.150 or later.
 
-| Feature | Requires |
-| --- | --- |
-| Usage counts | A language extension that provides document symbols and references |
-| History, comparisons and blame | Git and VS Code’s built-in Git extension |
-| Java navigation | [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) |
-| Java Run and Debug | [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) and [Debugger for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-debug) |
-| Java tests | [Test Runner for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-test) |
+| Feature                        | Requires                                                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Usage counts                   | A language extension that provides document symbols and references                                                                                                                     |
+| History, comparisons and blame | Git and VS Code’s built-in Git extension                                                                                                                                               |
+| Java navigation                | [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java)                                                                                                        |
+| Java Run and Debug             | [Red Hat Java](https://marketplace.visualstudio.com/items?itemName=redhat.java) and [Debugger for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-debug) |
+| Java tests                     | [Test Runner for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-test)                                                                                   |
 
 For Java references and implementations, use Standard mode or wait for Hybrid mode to finish importing. Project detection does not start a Java language server.
 

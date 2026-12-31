@@ -23,5 +23,10 @@ test('every setting read in the source is declared', () => {
     const declared = Object.keys(contributes.configuration.properties);
     const sections = new Set(source.match(/(?<=getConfiguration\(')jetcode\.ide\.[^']+/g));
     assert.ok(sections.size >= 3);
-    for (const section of sections) assert.ok(declared.some((id) => id.startsWith(section + '.')), section);
+    for (const section of sections) {
+        assert.ok(
+            declared.some((id) => id.startsWith(section + '.')),
+            section,
+        );
+    }
 });

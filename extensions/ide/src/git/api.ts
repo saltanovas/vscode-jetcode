@@ -35,20 +35,23 @@ export function watchCheckouts(api: GitApi, onCheckout: () => void): vscode.Disp
     function watch(repo: Repository) {
         const current = () => repo.state.HEAD?.name ?? repo.state.HEAD?.commit;
         let previous = current();
-        listeners.set(repo, repo.state.onDidChange(() => {
-            const next = current();
-            if (!next || next === previous) return;
-            previous = next;
-            onCheckout();
-        }));
+        listeners.set(
+            repo,
+            repo.state.onDidChange(() => {
+                const next = current();
+                if (!next || next === previous) return;
+                previous = next;
+                onCheckout();
+            }),
+        );
     }
     api.repositories.forEach(watch);
     return vscode.Disposable.from(
         api.onDidOpenRepository(watch),
-        api.onDidCloseRepository(repo => {
+        api.onDidCloseRepository((repo) => {
             listeners.get(repo)?.dispose();
             listeners.delete(repo);
         }),
-        { dispose: () => listeners.forEach(listener => listener.dispose()) },
+        { dispose: () => listeners.forEach((listener) => listener.dispose()) },
     );
 }

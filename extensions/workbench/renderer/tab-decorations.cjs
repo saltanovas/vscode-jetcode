@@ -42,10 +42,6 @@ module.exports = {
         .map((selector) => selector.slice(1)),
     modified: gitStates
         .filter((state) => state.endsWith('/M'))
-        .flatMap((state) => [
-            decorationClass(state),
-            ...variants(state, 'error'),
-            ...variants(state, 'warning'),
-        ]),
+        .flatMap((state) => [decorationClass(state), ...variants(state, 'error'), ...variants(state, 'warning')]),
     errors: gitStates.flatMap((state) => variants(state, 'error')),
 };

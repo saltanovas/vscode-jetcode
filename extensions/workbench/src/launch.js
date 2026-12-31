@@ -14,8 +14,13 @@ function createRegistry(render) {
         return {
             update(state) {
                 if (disposed) return;
-                if (state && (typeof state.label !== 'string' || !state.run || !state.debug ||
-                    slots.some(slot => state[slot] !== undefined && typeof state[slot] !== 'string'))) {
+                if (
+                    state &&
+                    (typeof state.label !== 'string' ||
+                        !state.run ||
+                        !state.debug ||
+                        slots.some((slot) => state[slot] !== undefined && typeof state[slot] !== 'string'))
+                ) {
                     throw new TypeError('Expected a label and Run/Debug command IDs');
                 }
                 providers.set(id, state && { ...state });

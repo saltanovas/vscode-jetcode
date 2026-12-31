@@ -47,9 +47,13 @@
         const element = event.target;
         const previous = element.style.cursor;
         element.style.cursor = 'pointer';
-        element.addEventListener('mouseleave', () => {
-            element.style.cursor = previous;
-        }, { once: true });
+        element.addEventListener(
+            'mouseleave',
+            () => {
+                element.style.cursor = previous;
+            },
+            { once: true },
+        );
     }
 
     // Recheck on press because Monaco recycles glyphs while scrolling.
@@ -61,8 +65,14 @@
         event.stopImmediatePropagation();
         const { link, clientX, clientY } = action;
         const press = new MouseEvent('mousedown', {
-            bubbles: true, cancelable: true, view: window,
-            button: 0, buttons: 1, detail: 1, clientX, clientY,
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            button: 0,
+            buttons: 1,
+            detail: 1,
+            clientX,
+            clientY,
         });
         link.dispatchEvent(press);
     }

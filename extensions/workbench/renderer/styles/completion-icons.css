@@ -5,14 +5,25 @@
 .monaco-editor .suggest-widget .monaco-list .monaco-list-row {
     /* Leave symbols without a custom SVG to the active product icon theme. */
     .suggest-icon:is(
-        .codicon-symbol-method, .codicon-symbol-function, .codicon-symbol-constructor,
-        .codicon-symbol-field, .codicon-symbol-constant, .codicon-symbol-enum-member,
-        .codicon-symbol-variable, .codicon-symbol-property, .codicon-symbol-class,
-        .codicon-symbol-struct, .codicon-symbol-interface, .codicon-symbol-enum,
-        .codicon-symbol-module, .codicon-symbol-namespace, .codicon-symbol-package,
-        .codicon-symbol-folder, .codicon-symbol-snippet
-    )::before {
-        content: "" !important;
+            .codicon-symbol-method,
+            .codicon-symbol-function,
+            .codicon-symbol-constructor,
+            .codicon-symbol-field,
+            .codicon-symbol-constant,
+            .codicon-symbol-enum-member,
+            .codicon-symbol-variable,
+            .codicon-symbol-property,
+            .codicon-symbol-class,
+            .codicon-symbol-struct,
+            .codicon-symbol-interface,
+            .codicon-symbol-enum,
+            .codicon-symbol-module,
+            .codicon-symbol-namespace,
+            .codicon-symbol-package,
+            .codicon-symbol-folder,
+            .codicon-symbol-snippet
+        )::before {
+        content: '' !important;
         display: inline-block !important;
         width: var(--dc-icon) !important;
         height: var(--dc-icon) !important;
@@ -22,58 +33,58 @@
 
     .suggest-icon.codicon-symbol-keyword::before,
     .suggest-icon.codicon-symbol-text::before {
-        content: "" !important;
+        content: '' !important;
         display: inline-block !important;
         width: var(--dc-icon) !important;
     }
 
     .suggest-icon.codicon-symbol-method::before,
     .suggest-icon.codicon-symbol-function::before {
-        --dc-symbol: url("icons/method.svg");
+        --dc-symbol: url('icons/method.svg');
     }
 
     .suggest-icon.codicon-symbol-constructor::before {
-        --dc-symbol: url("icons/constructor.svg");
+        --dc-symbol: url('icons/constructor.svg');
     }
 
     .suggest-icon.codicon-symbol-field::before {
-        --dc-symbol: url("icons/field.svg");
+        --dc-symbol: url('icons/field.svg');
     }
 
     .suggest-icon.codicon-symbol-constant::before,
     .suggest-icon.codicon-symbol-enum-member::before {
-        --dc-symbol: url("icons/constant.svg");
+        --dc-symbol: url('icons/constant.svg');
     }
 
     .suggest-icon.codicon-symbol-variable::before {
-        --dc-symbol: url("icons/variable.svg");
+        --dc-symbol: url('icons/variable.svg');
     }
 
     .suggest-icon.codicon-symbol-property::before {
-        --dc-symbol: url("icons/property.svg");
+        --dc-symbol: url('icons/property.svg');
     }
 
     .suggest-icon.codicon-symbol-class::before,
     .suggest-icon.codicon-symbol-struct::before {
-        --dc-symbol: url("icons/class.svg");
+        --dc-symbol: url('icons/class.svg');
     }
 
     .suggest-icon.codicon-symbol-interface::before {
-        --dc-symbol: url("icons/interface.svg");
+        --dc-symbol: url('icons/interface.svg');
     }
 
     .suggest-icon.codicon-symbol-enum::before {
-        --dc-symbol: url("icons/enum.svg");
+        --dc-symbol: url('icons/enum.svg');
     }
 
     .suggest-icon.codicon-symbol-module::before,
     .suggest-icon.codicon-symbol-namespace::before,
     .suggest-icon.codicon-symbol-package::before,
     .suggest-icon.codicon-symbol-folder::before {
-        --dc-symbol: url("icons/module.svg");
+        --dc-symbol: url('icons/module.svg');
     }
 
     .suggest-icon.codicon-symbol-snippet::before {
-        --dc-symbol: url("icons/snippet.svg");
+        --dc-symbol: url('icons/snippet.svg');
     }
 }

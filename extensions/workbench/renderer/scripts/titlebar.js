@@ -6,7 +6,8 @@
     const actionPrefix = 'jetcode.workbench.title.';
     const branchId = 'status.scm.0';
     // A branch, protected branch, tag, detached commit or running checkout.
-    const branchIcons = '[class*="codicon-git-branch"], .codicon-git-commit, .codicon-lock, .codicon-tag, .codicon-loading';
+    const branchIcons =
+        '[class*="codicon-git-branch"], .codicon-git-commit, .codicon-lock, .codicon-tag, .codicon-loading';
     const sourceSelector = `[id="${branchId}"], [id^="${actionPrefix}"]`;
     const runOptions = [
         ...Array.from({ length: 5 }, (_, i) => ['recent' + i, 'play-circle', 'Recent target']),
@@ -27,8 +28,7 @@
     // Ignore cursor, progress, blame and our own mirrored labels.
     function affectsTitle({ type, target, addedNodes, removedNodes }) {
         if (type === 'attributes') return !workbench && target.classList.contains(THEME_CLASS);
-        if (!title || !footer)
-            return containsMatch(addedNodes, '.part.titlebar, .part.statusbar, .monaco-workbench');
+        if (!title || !footer) return containsMatch(addedNodes, '.part.titlebar, .part.statusbar, .monaco-workbench');
         const element = target.nodeType === 1 ? target : target.parentElement;
         if (!footer.contains(element)) return !element?.closest('.dc-title');
         const item = element.closest('.statusbar-item');
@@ -134,7 +134,7 @@
             if (open) menu.querySelector('button:not([hidden])')?.focus();
         });
         menu.addEventListener('keydown', (e) => {
-            const entries = [...menu.children].filter(entry => !entry.hidden);
+            const entries = [...menu.children].filter((entry) => !entry.hidden);
             const index = entries.indexOf(document.activeElement);
             if (e.key === 'Escape' || e.key === 'Tab') {
                 menu.hidePopover();
@@ -274,8 +274,11 @@
         if (available) {
             const target = run.textContent.trim().replace(/^(?:Run|Rerun)(?:\s+|…$)/, '') || 'Select Target';
             setText(options.querySelector('.dc-label'), target);
-            for (const [control, action] of [[options, 'Select target'], [launch.querySelector('.dc-run'), 'Run'],
-                [launch.querySelector('.dc-debug'), 'Debug']]) {
+            for (const [control, action] of [
+                [options, 'Select target'],
+                [launch.querySelector('.dc-run'), 'Run'],
+                [launch.querySelector('.dc-debug'), 'Debug'],
+            ]) {
                 control.title = action + ' ' + target;
                 control.setAttribute('aria-label', control.title);
             }

@@ -5,6 +5,10 @@
     }
 }
 @keyframes darcula-appear {
-    from { opacity: .65; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.65;
+    }
+    to {
+        opacity: 1;
+    }
 }

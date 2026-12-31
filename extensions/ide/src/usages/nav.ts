@@ -1,7 +1,7 @@
-import { references } from '../providers';
 import * as vscode from 'vscode';
-import { IMPLEMENTABLE, type UsageDecorations } from './hints';
 import type { LineBlame } from '../git/blame';
+import { references } from '../providers';
+import { IMPLEMENTABLE, type UsageDecorations } from './hints';
 
 // Only deliver navigation to the editor and caret that requested it.
 function navigationGuard(doc: vscode.TextDocument) {
@@ -32,8 +32,7 @@ export class CountNavigation implements vscode.DefinitionProvider {
         pos: vscode.Position,
         token: vscode.CancellationToken,
     ): Promise<vscode.Location[] | undefined> {
-        if (!vscode.workspace.getConfiguration('jetcode.ide.usages').get<boolean>('cmdClick', true))
-            return undefined;
+        if (!vscode.workspace.getConfiguration('jetcode.ide.usages').get<boolean>('cmdClick', true)) return undefined;
         if (pos.character < doc.lineAt(pos.line).text.length) return undefined; // only past the code
         const syms = this.decorations.drawn.get(doc.uri.toString())?.get(pos.line);
         if (!syms?.length) return undefined;
@@ -53,12 +52,7 @@ export class CountNavigation implements vscode.DefinitionProvider {
 }
 
 /** Opens locations like the references peek; one result jumps there, none shows a message. */
-function peek(
-    uri: vscode.Uri,
-    pos: vscode.Position,
-    locations: vscode.Location[],
-    none: string,
-): Thenable<unknown> {
+function peek(uri: vscode.Uri, pos: vscode.Position, locations: vscode.Location[], none: string): Thenable<unknown> {
     return vscode.commands.executeCommand('editor.action.goToLocations', uri, pos, locations, 'peek', none);
 }
 
@@ -69,8 +63,7 @@ export async function showReferences(
     version?: number,
 ): Promise<void> {
     const doc = vscode.window.activeTextEditor?.document;
-    if (!doc || doc.uri.toString() !== uriString || (version !== undefined && version !== doc.version))
-        return;
+    if (!doc || doc.uri.toString() !== uriString || (version !== undefined && version !== doc.version)) return;
     const current = navigationGuard(doc);
     const uri = vscode.Uri.parse(uriString),
         pos = new vscode.Position(line, character);
@@ -87,8 +80,7 @@ export async function showImplementations(
     version?: number,
 ): Promise<void> {
     const doc = vscode.window.activeTextEditor?.document;
-    if (!doc || doc.uri.toString() !== uriString || (version !== undefined && version !== doc.version))
-        return;
+    if (!doc || doc.uri.toString() !== uriString || (version !== undefined && version !== doc.version)) return;
     const current = navigationGuard(doc);
     const uri = vscode.Uri.parse(uriString),
         pos = new vscode.Position(line, character);
@@ -128,18 +120,11 @@ export class CountHover implements vscode.HoverProvider {
         ]);
         const parts = [usages, commit].filter((m): m is vscode.MarkdownString => !!m);
         if (!parts.length) return undefined;
-        return new vscode.Hover(
-            parts,
-            new vscode.Range(pos.line, lineText.length, pos.line, lineText.length),
-        );
+        return new vscode.Hover(parts, new vscode.Range(pos.line, lineText.length, pos.line, lineText.length));
     }
 
-    private async usagesContent(
-        doc: vscode.TextDocument,
-        line: number,
-    ): Promise<vscode.MarkdownString | undefined> {
-        if (!vscode.workspace.getConfiguration('jetcode.ide.usages').get<boolean>('hover', true))
-            return undefined;
+    private async usagesContent(doc: vscode.TextDocument, line: number): Promise<vscode.MarkdownString | undefined> {
+        if (!vscode.workspace.getConfiguration('jetcode.ide.usages').get<boolean>('hover', true)) return undefined;
         const syms = this.decorations.drawn.get(doc.uri.toString())?.get(line);
         if (!syms?.length) return undefined;
         const md = new vscode.MarkdownString('', true);

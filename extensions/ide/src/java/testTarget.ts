@@ -5,10 +5,9 @@ import { commands, workspace } from 'vscode';
 // Resolve discovered JUnit classes and methods through VS Code's test tree.
 // Keep the full controller path, never a launcher's transient port or classpath.
 export async function resolveTestId(args: unknown, project?: string): Promise<string | undefined> {
-    if (typeof args === 'string')
-        args = args.match(/"[^"]*"|[^\s"]+/g)?.map(arg => arg.replace(/^"|"$/g, ''));
+    if (typeof args === 'string') args = args.match(/"[^"]*"|[^\s"]+/g)?.map((arg) => arg.replace(/^"|"$/g, ''));
     if (!Array.isArray(args) || args.includes('-uniqueId')) return;
-    const index = args.findIndex(arg => ['-test', '-classNames', '-className', '-testNameFile'].includes(arg));
+    const index = args.findIndex((arg) => ['-test', '-classNames', '-className', '-testNameFile'].includes(arg));
     if (index < 0 || !args[index + 1]) return;
     let selector = args[index + 1];
     if (args[index] === '-testNameFile') {
@@ -33,8 +32,7 @@ export async function resolveTestId(args: unknown, project?: string): Promise<st
             const [owner, test] = leaf.split('@');
             if (project && owner !== project) continue;
             const expected = method ? type + '#' + method.replace(/\(\)$/, '') : type;
-            if (test === expected || (method && test.split('(')[0] === expected))
-                matches.add(path.join('\0'));
+            if (test === expected || (method && test.split('(')[0] === expected)) matches.add(path.join('\0'));
         }
     }
     return matches.size === 1 ? [...matches][0] : undefined;

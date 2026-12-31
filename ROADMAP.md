@@ -3,9 +3,9 @@
 ## JetCode Icons
 
 - [ ] **Recognise extensionless scripts automatically.** A file like `bin/deploy` should show its shell icon in Explorer before you open it, without a manual `files.associations` entry.
-  - Use the shebang to identify the interpreter, including forms like `#!/bin/bash` and `#!/usr/bin/env python3`.
-  - Respect explicit file associations. Executable permission alone does not identify a script or its language.
-  - Avoid scanning the whole workspace. Verify that large folders remain responsive and that binaries and ordinary text files keep their existing icons.
+    - Use the shebang to identify the interpreter, including forms like `#!/bin/bash` and `#!/usr/bin/env python3`.
+    - Respect explicit file associations. Executable permission alone does not identify a script or its language.
+    - Avoid scanning the whole workspace. Verify that large folders remain responsive and that binaries and ordinary text files keep their existing icons.
 - [ ] Distinguish Java source, resource, test and generated-source folders in Explorer.
 - [ ] Audit missing icons for build tools and configuration files using sample projects.
 - [ ] Check that Git and problem badges remain legible on selected and hovered rows.
@@ -26,7 +26,6 @@
 - [ ] Improve documentation hovers with readable JavaDoc, signatures and code examples. Check dismissal when the pointer leaves.
 - [ ] Simplify Explorer package paths and source roots while keeping nested folders easy to navigate.
 - [ ] Prototype Search Everywhere in the existing palette. Search files, symbols, commands and recent items without opening a new tab.
-
 
 ## JetCode IDE
 

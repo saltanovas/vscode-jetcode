@@ -10,18 +10,18 @@ The theme works with VS Code’s built-in grammars. JetCode adds custom highligh
 
 Optional extensions provide additional TextMate scopes and semantic tokens. Coverage for GraphQL, HCL, Kotlin, Rust and Terraform remains unverified.
 
-| Language or format | Optional extension ID |
-| --- | --- |
-| Docker Bake (HCL) | `docker.docker` |
-| Go modules | `golang.go` |
-| GraphQL | `GraphQL.vscode-graphql-syntax` |
-| HCL | `HashiCorp.HCL` |
-| Java, Java properties, Gradle Kotlin DSL | `redhat.java` |
-| JavaScript, TypeScript, TSX | `ms-vscode.vscode-typescript-next` |
-| Kotlin | `JetBrains.kotlin-server` or `fwcd.kotlin` |
-| Python | `ms-python.vscode-pylance` |
-| Rust | `rust-lang.rust-analyzer` |
-| Terraform | `HashiCorp.terraform` |
-| TOML | `tamasfe.even-better-toml` |
-| XML with embedded JavaScript | `local.xmljs` |
-| YAML | `redhat.vscode-yaml` |
+| Language or format                       | Optional extension ID                      |
+| ---------------------------------------- | ------------------------------------------ |
+| Docker Bake (HCL)                        | `docker.docker`                            |
+| Go modules                               | `golang.go`                                |
+| GraphQL                                  | `GraphQL.vscode-graphql-syntax`            |
+| HCL                                      | `HashiCorp.HCL`                            |
+| Java, Java properties, Gradle Kotlin DSL | `redhat.java`                              |
+| JavaScript, TypeScript, TSX              | `ms-vscode.vscode-typescript-next`         |
+| Kotlin                                   | `JetBrains.kotlin-server` or `fwcd.kotlin` |
+| Python                                   | `ms-python.vscode-pylance`                 |
+| Rust                                     | `rust-lang.rust-analyzer`                  |
+| Terraform                                | `HashiCorp.terraform`                      |
+| TOML                                     | `tamasfe.even-better-toml`                 |
+| XML with embedded JavaScript             | `local.xmljs`                              |
+| YAML                                     | `redhat.vscode-yaml`                       |

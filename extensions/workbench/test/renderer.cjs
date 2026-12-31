@@ -41,7 +41,7 @@ test('title bar mirrors status items and forwards clicks to them', async (t) => 
     assert.equal($('.dc-project .dc-label').textContent, 'demo');
     assert.equal($('.dc-branch .dc-label').textContent, 'main');
     assert.equal($('.dc-options .dc-label').textContent, 'Demo');
-    assert.ok($(".dc-options .dc-label + .codicon-chevron-down"));
+    assert.ok($('.dc-options .dc-label + .codicon-chevron-down'));
     assert.equal($('.dc-debug').title, 'Debug Demo');
     assert.equal($('.dc-launch').hidden, false);
     assert.equal($('.dc-menu-choose').hidden, false);
@@ -89,7 +89,7 @@ test('title controls appear when Workbench activates after startup', async (t) =
     assert.equal($('.dc-branch .dc-label').textContent, 'main');
     assert.equal($('.dc-launch').hidden, false);
     assert.equal($('.dc-options .dc-label').textContent, 'Demo');
-    assert.ok($(".dc-options .dc-label + .codicon-chevron-down"));
+    assert.ok($('.dc-options .dc-label + .codicon-chevron-down'));
 });
 
 test('switching themes removes and restores the controls without duplicates', async (t) => {
@@ -195,7 +195,14 @@ test('gutter click runs the one matching CodeLens and respects breakpoints', (t)
     document.addEventListener = add;
     let runs = 0;
     link.addEventListener('mousedown', () => runs++);
-    const event = { isTrusted: true, target: glyph, button: 0, detail: 1, preventDefault() {}, stopImmediatePropagation() {} };
+    const event = {
+        isTrusted: true,
+        target: glyph,
+        button: 0,
+        detail: 1,
+        preventDefault() {},
+        stopImmediatePropagation() {},
+    };
     press(event);
     assert.equal(runs, 1);
     press({ ...event, shiftKey: true });
@@ -205,13 +212,13 @@ test('gutter click runs the one matching CodeLens and respects breakpoints', (t)
     assert.equal(runs, 1);
 });
 
-test('empty file search lists prefixes and restores actions while typing', t => {
+test('empty file search lists prefixes and restores actions while typing', (t) => {
     const { $, window } = open(t, {
         extra: '<div class="quick-input-widget"><div class="quick-input-box"><input placeholder="Search files by name" aria-activedescendant="file"></div><div id="file" aria-posinset="1" aria-setsize="2"></div></div>',
     });
     const input = $('input');
     input.focus();
-    const keys = () => [...$('.dc-palette-footer').querySelectorAll('kbd')].map(k => k.textContent);
+    const keys = () => [...$('.dc-palette-footer').querySelectorAll('kbd')].map((k) => k.textContent);
     assert.deepEqual(keys(), ['>', '@', '#', ':']);
     input.value = 'foo';
     input.dispatchEvent(new window.Event('input', { bubbles: true }));
@@ -221,10 +228,13 @@ test('empty file search lists prefixes and restores actions while typing', t => 
     assert.equal(keys().length, 4);
 });
 
-test('session controls mirror native commands and restore the launcher after exit', async t => {
+test('session controls mirror native commands and restore the launcher after exit', async (t) => {
     const { $, settle } = open(t);
     const footer = $('.part.statusbar');
-    footer.insertAdjacentHTML('beforeend', title('session', 'Server') + title('stop', 'Stop') + title('restart', 'Restart'));
+    footer.insertAdjacentHTML(
+        'beforeend',
+        title('session', 'Server') + title('stop', 'Stop') + title('restart', 'Restart'),
+    );
     await settle();
     assert.equal($('.dc-session .dc-label').textContent, 'Server');
     assert.equal($('.dc-run').hidden, false);
@@ -232,7 +242,7 @@ test('session controls mirror native commands and restore the launcher after exi
     for (const id of ['session', 'restart', 'stop']) {
         const source = $('[id="jetcode.workbench.title.' + id + '"]');
         let clicked = false;
-        source.querySelector('a').onclick = () => clicked = true;
+        source.querySelector('a').onclick = () => (clicked = true);
         $('.dc-' + id).click();
         assert.ok(clicked);
         source.remove();
@@ -242,7 +252,7 @@ test('session controls mirror native commands and restore the launcher after exi
     assert.equal($('.dc-run').hidden, false);
 });
 
-test('completed Java tests expose rerun and debug after the session disappears', async t => {
+test('completed Java tests expose rerun and debug after the session disappears', async (t) => {
     const { $, settle } = open(t, { items: title('project', 'demo') + launch + title('session', 'Test') });
     $('[id="jetcode.workbench.title.run"] a').textContent = 'Run FixtureLayoutTest';
     $('[id="jetcode.workbench.title.session"]').remove();
@@ -254,8 +264,14 @@ test('completed Java tests expose rerun and debug after the session disappears',
     assert.equal($('.dc-menu-choose').hidden, false);
 });
 
-test('target dropdown and separate Run and Debug buttons act independently', t => {
-    const { $ } = open(t, {items: title('project','demo') + launch + title('recent0','<span class="codicon codicon-beaker"></span>Suite') + title('recent1','Main')});
+test('target dropdown and separate Run and Debug buttons act independently', (t) => {
+    const { $ } = open(t, {
+        items:
+            title('project', 'demo') +
+            launch +
+            title('recent0', '<span class="codicon codicon-beaker"></span>Suite') +
+            title('recent1', 'Main'),
+    });
     assert.ok($('.dc-launch > .dc-run + .dc-debug'));
     assert.equal($('.dc-menu-debug'), null);
     assert.equal($('.dc-menu-run'), null);
@@ -273,7 +289,7 @@ test('target dropdown and separate Run and Debug buttons act independently', t =
     assert.ok($('.dc-menu-recent1 .codicon-play-circle'));
     assert.equal($('.dc-menu-recent2').hidden, true);
     let selected = false;
-    $('[id="jetcode.workbench.title.recent0"] a').onclick = () => selected = true;
+    $('[id="jetcode.workbench.title.recent0"] a').onclick = () => (selected = true);
     $('.dc-launch-menu').hidePopover = () => {};
     $('.dc-menu-recent0').click();
     assert.ok(selected);

@@ -24,7 +24,7 @@
     --dc-small: 12px;
     --dc-label: 13px;
     --dc-compact: 12.5px;
-    --dc-family: "JetCode Geist", -apple-system, system-ui, sans-serif;
+    --dc-family: 'JetCode Geist', -apple-system, system-ui, sans-serif;
     --dc-weight: 450;
     --dc-medium: 500;
     --dc-section: 550;
@@ -52,7 +52,9 @@
     --window-controls: 0px;
     --history-width: 56px;
     --toolbar-gap: 14px;
-    :scope.mac & { --window-controls: 84px; }
+    :scope.mac & {
+        --window-controls: 84px;
+    }
 
     .dc-title {
         display: flex;
@@ -151,8 +153,12 @@
     .dc-launch .codicon {
         color: #80c683;
     }
-    .dc-session .codicon-circle-filled { font-size: 11px; }
-    .dc-launch .dc-stop .codicon { color: var(--vscode-debugIcon-stopForeground, #e06c65); }
+    .dc-session .codicon-circle-filled {
+        font-size: 11px;
+    }
+    .dc-launch .dc-stop .codicon {
+        color: var(--vscode-debugIcon-stopForeground, #e06c65);
+    }
     .dc-launch :is(.dc-run, .dc-debug, .dc-stop, .dc-restart) {
         gap: 0;
     }
@@ -211,7 +217,6 @@
             display: none !important;
         }
     }
-
 }
 
 .part.titlebar .dc-launch {
@@ -248,12 +253,18 @@
         color: inherit;
     }
     .dc-launch-menu {
-        .codicon-beaker { color: #bda1e3; }
-        .codicon-play-circle { color: #87b9e8; }
+        .codicon-beaker {
+            color: #bda1e3;
+        }
+        .codicon-play-circle {
+            color: #87b9e8;
+        }
         button:hover .codicon,
-        &:not(:has(button:hover)) button:focus .codicon { color: inherit; }
+        &:not(:has(button:hover)) button:focus .codicon {
+            color: inherit;
+        }
     }
-    .dc-launch-menu [class^="dc-menu-recent"] {
+    .dc-launch-menu [class^='dc-menu-recent'] {
         max-width: min(360px, 60vw);
         white-space: nowrap;
         overflow: hidden;
@@ -275,7 +286,7 @@
 }
 
 /* Use VS Code's live debug actions and keep the search field hidden. */
-.part.titlebar:has(.command-center-center .codicon[class*="codicon-debug-"]) {
+.part.titlebar:has(.command-center-center .codicon[class*='codicon-debug-']) {
     .dc-launch:has(.dc-session[hidden]),
     &:has(.command-center-center .codicon-debug-stop) .dc-launch > .dc-stop,
     &:has(.command-center-center .codicon-debug-restart) .dc-launch > .dc-restart,
@@ -286,7 +297,9 @@
         width: auto !important;
         flex: 0 0 auto !important;
     }
-    .titlebar-center, .window-title, .command-center {
+    .titlebar-center,
+    .window-title,
+    .command-center {
         width: 100% !important;
         max-width: none !important;
     }
@@ -342,7 +355,9 @@
     .statusbar-item-label:has(.codicon-sync) {
         letter-spacing: 1px;
         word-spacing: var(--dc-space);
-        .codicon { letter-spacing: normal; }
+        .codicon {
+            letter-spacing: normal;
+        }
     }
     .statusbar-item-label .codicon {
         display: inline-flex;
@@ -406,14 +421,15 @@
 /* styles/completion.css */
 .monaco-editor .suggest-widget .monaco-list .monaco-list-row {
     isolation: isolate;
-    &:hover:not(.focused), &.focused {
+    &:hover:not(.focused),
+    &.focused {
         background-color: transparent !important;
     }
     &.focused {
         outline: none !important;
     }
     &.focused::before {
-        content: "";
+        content: '';
         position: absolute;
         inset: 1px 5px;
         border-radius: var(--dc-radius-sm);
@@ -448,19 +464,31 @@
     &:has(.suggest-icon:is(.codicon-symbol-module, .codicon-symbol-snippet)) > .contents > .main > .left .label-name {
         font-weight: normal !important;
     }
-    &:has(.suggest-icon:is(.codicon-symbol-class, .codicon-symbol-interface,
-        .codicon-symbol-enum, .codicon-symbol-struct)) > .contents > .main {
+    &:has(
+            .suggest-icon:is(
+                .codicon-symbol-class,
+                .codicon-symbol-interface,
+                .codicon-symbol-enum,
+                .codicon-symbol-struct
+            )
+        )
+        > .contents
+        > .main {
         justify-content: flex-start !important;
         > .left {
             flex: none !important;
-            .label-name { font-weight: normal !important; }
+            .label-name {
+                font-weight: normal !important;
+            }
         }
         > .right {
             flex-grow: 1 !important;
             flex-shrink: 1 !important;
             min-width: 0 !important;
             max-width: none !important;
-            > .details-label { margin-left: 0.5em !important; }
+            > .details-label {
+                margin-left: 0.5em !important;
+            }
         }
     }
 }
@@ -473,14 +501,25 @@
 .monaco-editor .suggest-widget .monaco-list .monaco-list-row {
     /* Leave symbols without a custom SVG to the active product icon theme. */
     .suggest-icon:is(
-        .codicon-symbol-method, .codicon-symbol-function, .codicon-symbol-constructor,
-        .codicon-symbol-field, .codicon-symbol-constant, .codicon-symbol-enum-member,
-        .codicon-symbol-variable, .codicon-symbol-property, .codicon-symbol-class,
-        .codicon-symbol-struct, .codicon-symbol-interface, .codicon-symbol-enum,
-        .codicon-symbol-module, .codicon-symbol-namespace, .codicon-symbol-package,
-        .codicon-symbol-folder, .codicon-symbol-snippet
-    )::before {
-        content: "" !important;
+            .codicon-symbol-method,
+            .codicon-symbol-function,
+            .codicon-symbol-constructor,
+            .codicon-symbol-field,
+            .codicon-symbol-constant,
+            .codicon-symbol-enum-member,
+            .codicon-symbol-variable,
+            .codicon-symbol-property,
+            .codicon-symbol-class,
+            .codicon-symbol-struct,
+            .codicon-symbol-interface,
+            .codicon-symbol-enum,
+            .codicon-symbol-module,
+            .codicon-symbol-namespace,
+            .codicon-symbol-package,
+            .codicon-symbol-folder,
+            .codicon-symbol-snippet
+        )::before {
+        content: '' !important;
         display: inline-block !important;
         width: var(--dc-icon) !important;
         height: var(--dc-icon) !important;
@@ -490,59 +529,59 @@
 
     .suggest-icon.codicon-symbol-keyword::before,
     .suggest-icon.codicon-symbol-text::before {
-        content: "" !important;
+        content: '' !important;
         display: inline-block !important;
         width: var(--dc-icon) !important;
     }
 
     .suggest-icon.codicon-symbol-method::before,
     .suggest-icon.codicon-symbol-function::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%23402929'%20stroke%3D'%23DB5C5C'%2F%3E%0A%3Cpath%20d%3D'M10.0657%205.24573C9.25361%205.24573%208.636%205.6473%208.29593%206.31537C8.00368%205.64257%207.40552%205.24573%206.6071%205.24573C5.84915%205.24573%205.28147%205.60946%204.96189%206.24862V5.37188H4V10.7543H4.99869V7.59001C4.99869%206.68068%205.5138%206.10775%206.32852%206.10775C7.0749%206.10775%207.50591%206.61761%207.50591%207.43758V10.7543H8.49409V7.59001C8.49409%206.68068%209.01971%206.10775%209.82392%206.10775C10.5756%206.10775%2011.0013%206.61761%2011.0013%207.43758V10.7543H12V7.35874C12%206.07096%2011.2168%205.24573%2010.0657%205.24573Z'%20fill%3D'%23DB5C5C'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/method.svg');
     }
 
     .suggest-icon.codicon-symbol-constructor::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Cpath%20d%3D'M12%208L13.1125%2010.8123L16%2011.0557L13.8%2013.0372L14.4721%2016L12%2014.4123L9.52786%2016L10.2%2013.0372L8%2011.0557L10.8875%2010.8123L12%208Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20d%3D'M15%208C15%208.67483%2014.9045%209.32736%2014.7263%209.94482L13.8143%209.86794L12.9299%207.63217C12.7789%207.25063%2012.4103%207%2012%207C11.5897%207%2011.221%207.25063%2011.0701%207.63217L10.1857%209.86794L7.91598%2010.0593C7.51872%2010.0927%207.17931%2010.359%207.05218%2010.7368C6.92506%2011.1147%207.03451%2011.532%207.33073%2011.7988L9.09503%2013.3879L8.73801%2014.9616C8.49548%2014.987%208.24926%2015%208%2015C4.13401%2015%201%2011.866%201%208C1%204.13401%204.13401%201%208%201C11.866%201%2015%204.13401%2015%208Z'%20fill%3D'%23402929'%2F%3E%0A%3Cpath%20d%3D'M8%2014C8.33164%2014%208.65699%2013.9731%208.974%2013.9213L8.73801%2014.9616C8.49548%2014.987%208.24926%2015%208%2015C4.13401%2015%201%2011.866%201%208C1%204.13401%204.13401%201%208%201C11.866%201%2015%204.13401%2015%208C15%208.67483%2014.9045%209.32736%2014.7263%209.94482L13.8143%209.86794L13.7524%209.71147C13.9135%209.16912%2014%208.59466%2014%208C14%204.68629%2011.3137%202%208%202C4.68629%202%202%204.68629%202%208C2%2011.3137%204.68629%2014%208%2014Z'%20fill%3D'%23DB5C5C'%2F%3E%0A%3Cpath%20d%3D'M8.29593%206.31537C8.636%205.6473%209.25361%205.24573%2010.0657%205.24573C11.1061%205.24573%2011.8459%205.91981%2011.9786%207.00023C11.5769%207.00875%2011.2184%207.25726%2011.0701%207.63217L11.0013%207.80602V7.43758C11.0013%206.61761%2010.5756%206.10775%209.82392%206.10775C9.01971%206.10775%208.49409%206.68068%208.49409%207.59001V10.0105L7.91598%2010.0593C7.76872%2010.0717%207.62941%2010.1161%207.50591%2010.1863V7.43758C7.50591%206.61761%207.0749%206.10775%206.32852%206.10775C5.5138%206.10775%204.99869%206.68068%204.99869%207.59001V10.7543H4V5.37188H4.96189V6.24862C5.28147%205.60946%205.84915%205.24573%206.6071%205.24573C7.40552%205.24573%208.00368%205.64257%208.29593%206.31537Z'%20fill%3D'%23DB5C5C'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/constructor.svg');
     }
 
     .suggest-icon.codicon-symbol-field::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%2345322B'%20stroke%3D'%23C77D55'%2F%3E%0A%3Cpath%20d%3D'M7.25726%2012H8.2744V7.32741H9.82869V6.43027H8.2744V5.48C8.2744%205.12%208.52012%204.87429%208.8744%204.87429H9.88012V4H8.77726C7.8744%204%207.25726%204.57143%207.25726%205.40571V6.43027H6.12012V7.32741H7.25726V12Z'%20fill%3D'%23C77D55'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/field.svg');
     }
 
     .suggest-icon.codicon-symbol-constant::before,
     .suggest-icon.codicon-symbol-enum-member::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%2345322B'%20stroke%3D'%23C77D55'%2F%3E%0A%3Cpath%20d%3D'M7.25726%2012H8.2744V7.32741H9.82869V6.43027H8.2744V5.48C8.2744%205.12%208.52012%204.87429%208.8744%204.87429H9.88012V4H8.77726C7.8744%204%207.25726%204.57143%207.25726%205.40571V6.43027H6.12012V7.32741H7.25726V12Z'%20fill%3D'%23C77D55'%2F%3E%0A%3Cpath%20d%3D'M0.293693%2012.709L3.29096%2015.7063C3.68255%2016.0979%204.31745%2016.0979%204.70904%2015.7063L7.70631%2012.709C8.0979%2012.3174%208.0979%2011.6826%207.70631%2011.291L4.70904%208.29369C4.31745%207.9021%203.68255%207.9021%203.29096%208.29369L0.293693%2011.291C-0.0978977%2011.6826%20-0.0978976%2012.3174%200.293693%2012.709Z'%20fill%3D'%2343454A'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M1.00273%2012L4%2014.9973L6.99727%2012L4%209.00273L1.00273%2012ZM3.29096%2015.7063L0.293693%2012.709C-0.0978976%2012.3174%20-0.0978977%2011.6826%200.293693%2011.291L3.29096%208.29369C3.68255%207.9021%204.31745%207.9021%204.70904%208.29369L7.70631%2011.291C8.0979%2011.6826%208.0979%2012.3174%207.70631%2012.709L4.70904%2015.7063C4.31745%2016.0979%203.68255%2016.0979%203.29096%2015.7063Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20d%3D'M1.50191%201.50191C0.363346%202.64047%20-0.636654%204.36335%200.50191%205.50191C1.64047%206.64047%203.36335%205.64047%204.50191%204.50191C5.64047%203.36335%206.64047%201.64047%205.50191%200.50191C4.36335%20-0.636654%202.64047%200.363346%201.50191%201.50191Z'%20fill%3D'%2343454A'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M1.092%203.83182C0.923084%204.31516%200.996934%204.58272%201.20902%204.7948C1.4211%205.00689%201.68866%205.08074%202.172%204.91182C2.69109%204.73041%203.28184%204.30776%203.7948%203.7948C4.30776%203.28184%204.73041%202.69109%204.91182%202.172C5.08074%201.68866%205.00689%201.4211%204.7948%201.20902C4.58272%200.996934%204.31516%200.923084%203.83182%201.092C3.31273%201.27341%202.72198%201.69606%202.20902%202.20902C1.69606%202.72198%201.27341%203.31273%201.092%203.83182ZM0.50191%205.50191C-0.636654%204.36335%200.363346%202.64047%201.50191%201.50191C2.64047%200.363346%204.36335%20-0.636654%205.50191%200.50191C6.64047%201.64047%205.64047%203.36335%204.50191%204.50191C3.36335%205.64047%201.64047%206.64047%200.50191%205.50191Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3Cpath%20d%3D'M4.55078%205.80147L6.22262%206.91602C6.42093%207.04823%206.68499%207.02208%206.85352%206.85355C7.02205%206.68502%207.0482%206.42096%206.91599%206.22265L5.80144%204.55081C5.60928%204.78882%205.40799%205.0097%205.20883%205.20886C5.00967%205.40802%204.78879%205.60931%204.55078%205.80147Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/constant.svg');
     }
 
     .suggest-icon.codicon-symbol-variable::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%2345322B'%20stroke%3D'%23C77D55'%2F%3E%0A%3Cpath%20d%3D'M7.5459%2011.4H8.46582L10.8213%205.40002H9.79004L8.04395%2010.1051L6.23926%205.40002H5.17871L7.5459%2011.4Z'%20fill%3D'%23C77D55'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/variable.svg');
     }
 
     .suggest-icon.codicon-symbol-property::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%232F2936'%20stroke%3D'%23B589EC'%2F%3E%0A%3Cpath%20d%3D'M8.57081%205C7.72702%205%207.06335%205.37098%206.68265%205.99832V5.12281H5.7002V12H6.70312V9.52032C7.08689%2010.1272%207.74186%2010.4854%208.57081%2010.4854C10.0291%2010.4854%2011.0474%209.36988%2011.0474%207.74269C11.0474%206.1155%2010.0291%205%208.57081%205ZM8.36101%209.5848C7.38367%209.5848%206.70312%208.8326%206.70312%207.74269C6.70312%206.65278%207.38367%205.90058%208.36101%205.90058C9.33324%205.90058%2010.0036%206.65278%2010.0036%207.74269C10.0036%208.8326%209.33324%209.5848%208.36101%209.5848Z'%20fill%3D'%23B589EC'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/property.svg');
     }
 
     .suggest-icon.codicon-symbol-class::before,
     .suggest-icon.codicon-symbol-struct::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%2325324D'%20stroke%3D'%23548AF7'%2F%3E%0A%3Cpath%20d%3D'M8.13295%2011.5C9.61223%2011.5%2010.8836%2010.6105%2011.2075%209.33909H10.2213C9.90229%2010.0739%209.11914%2010.6057%208.13295%2010.6057C6.77936%2010.6057%205.80284%209.51796%205.80284%208C5.80284%206.48204%206.77936%205.39434%208.13295%205.39434C9.11914%205.39434%209.90229%205.92611%2010.2213%206.66091H11.2075C10.8836%205.3895%209.61223%204.5%208.13295%204.5C6.21859%204.5%204.79248%205.99378%204.79248%208C4.79248%2010.0062%206.21859%2011.5%208.13295%2011.5Z'%20fill%3D'%23548AF7'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/class.svg');
     }
 
     .suggest-icon.codicon-symbol-interface::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%23253627'%20stroke%3D'%2357965C'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M10%204.5V5.5L8.5%205.5V10.5H10V11.5L8.5%2011.5H7.5L6%2011.5V10.5H7.5V5.5L6%205.5V4.5H7.5H8.5H10Z'%20fill%3D'%2357965C'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/interface.svg');
     }
 
     .suggest-icon.codicon-symbol-enum::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'%232F2936'%20stroke%3D'%23A571E6'%2F%3E%0A%3Cpath%20d%3D'M5.49023%2011.5H10.5102V10.585H6.48023V8.435H10.0702V7.515H6.48023V5.415H10.4102V4.5H5.49023V11.5Z'%20fill%3D'%23A571E6'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/enum.svg');
     }
 
     .suggest-icon.codicon-symbol-module::before,
     .suggest-icon.codicon-symbol-namespace::before,
     .suggest-icon.codicon-symbol-package::before,
     .suggest-icon.codicon-symbol-folder::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M1%203.86667C1%202.83574%201.73127%202%202.63333%202H6.1217C6.39413%202%206.65477%202.11115%206.84336%202.30775L8.46667%204H13C14.1046%204%2015%204.89543%2015%206V12.1333C15%2013.1643%2014.2687%2014%2013.3667%2014H2.63333C1.73127%2014%201%2013.1643%201%2012.1333V3.86667ZM6%2010C6.55228%2010%207%209.55228%207%209C7%208.44772%206.55228%208%206%208C5.44772%208%205%208.44772%205%209C5%209.55228%205.44772%2010%206%2010Z'%20fill%3D'%2343454A'%2F%3E%0A%3Cpath%20fill-rule%3D'evenodd'%20clip-rule%3D'evenodd'%20d%3D'M8.04022%205L6.1217%203H2.63333C2.40481%203%202%203.25841%202%203.86667V12.1333C2%2012.7416%202.40481%2013%202.63333%2013H13.3667C13.5952%2013%2014%2012.7416%2014%2012.1333V6C14%205.44771%2013.5523%205%2013%205H8.04022ZM8.46667%204L6.84336%202.30775C6.65477%202.11115%206.39413%202%206.1217%202H2.63333C1.73127%202%201%202.83574%201%203.86667V12.1333C1%2013.1643%201.73127%2014%202.63333%2014H13.3667C14.2687%2014%2015%2013.1643%2015%2012.1333V6C15%204.89543%2014.1046%204%2013%204H8.46667ZM4%209C4%207.89543%204.89543%207%206%207C7.10457%207%208%207.89543%208%209C8%2010.1046%207.10457%2011%206%2011C4.89543%2011%204%2010.1046%204%209ZM7%209C7%209.55228%206.55228%2010%206%2010C5.44772%2010%205%209.55228%205%209C5%208.44772%205.44772%208%206%208C6.55228%208%207%208.44772%207%209Z'%20fill%3D'%23CED0D6'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/module.svg');
     }
 
     .suggest-icon.codicon-symbol-snippet::before {
-        --dc-symbol: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%0A%3Cpath%20d%3D'M3.5%2013.5H12.5'%20stroke%3D'%23CED0D6'%20stroke-linecap%3D'round'%2F%3E%0A%3Cpath%20d%3D'M14%2011.5H2C1.72386%2011.5%201.5%2011.2761%201.5%2011V10C1.5%209.72386%201.72386%209.5%202%209.5H7L5.54631%204.41208C5.27253%203.45386%205.99203%202.5%206.9886%202.5H9.0114C10.008%202.5%2010.7275%203.45386%2010.4537%204.41208L9%209.5H14C14.2761%209.5%2014.5%209.72386%2014.5%2010V11C14.5%2011.2761%2014.2761%2011.5%2014%2011.5Z'%20stroke%3D'%23CED0D6'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%0A%3C%2Fsvg%3E");
+        --dc-symbol: url('icons/snippet.svg');
     }
 }
 
@@ -636,7 +675,7 @@
 }
 .quick-input-list .monaco-list-row,
 .action-widget .monaco-list-row,
-.part:is(.sidebar,.auxiliarybar) .monaco-list-row {
+.part:is(.sidebar, .auxiliarybar) .monaco-list-row {
     border-radius: var(--dc-radius-sm) !important;
 }
 .quick-input-list .monaco-keybinding-key {
@@ -644,9 +683,9 @@
     font-size: var(--dc-caption);
     padding-inline: var(--dc-space);
 }
-:is(.quick-input-list,.part.sidebar,.part.auxiliarybar) .monaco-list-row:not(.selected,.focused) .label-description {
+:is(.quick-input-list, .part.sidebar, .part.auxiliarybar) .monaco-list-row:not(.selected, .focused) .label-description {
     font-size: 0.92em;
-    opacity: .76;
+    opacity: 0.76;
 }
 
 /* Search sidebar only. Preserve the native red/green Replace preview. */
@@ -657,34 +696,37 @@
 
 /* styles/palette.css */
 /* Only Quick Access. Other pickers, prompts and extension dialogs stay native. */
-.quick-input-widget:has(.quick-input-box input:is(
-    [placeholder^="Type the name of a command"],
-    [placeholder^="Search files by name"],
-    [placeholder^="Type the name of a symbol"]
-)) {
+.quick-input-widget:has(
+    .quick-input-box
+        input:is(
+            [placeholder^='Type the name of a command'],
+            [placeholder^='Search files by name'],
+            [placeholder^='Type the name of a symbol']
+        )
+) {
     --palette-match: #edbe83;
     --vscode-quickInput-background: #3a3d40;
-    --palette-mode: "Files";
-    --palette-action: "Open";
+    --palette-mode: 'Files';
+    --palette-action: 'Open';
     --palette-icon: var(--vscode-icon-search-content);
     --palette-font: var(--vscode-icon-search-font-family);
-    &:has(input[placeholder^="Type the name of a command"]) {
-        --palette-mode: "Commands";
-        --palette-action: "Run command";
-        --palette-icon: "⌘";
+    &:has(input[placeholder^='Type the name of a command']) {
+        --palette-mode: 'Commands';
+        --palette-action: 'Run command';
+        --palette-icon: '⌘';
         --palette-font: var(--dc-family);
     }
-    &:has(input[placeholder^="Type the name of a symbol"]) {
-        --palette-mode: "Symbols";
-        --palette-action: "Go to symbol";
+    &:has(input[placeholder^='Type the name of a symbol']) {
+        --palette-mode: 'Symbols';
+        --palette-action: 'Go to symbol';
         --palette-icon: var(--vscode-icon-symbol-method-content);
         --palette-font: var(--vscode-icon-symbol-method-font-family);
     }
-    &:has(input[placeholder="Type the name of a symbol to open."]) {
-        --palette-mode: "Workspace symbols";
+    &:has(input[placeholder='Type the name of a symbol to open.']) {
+        --palette-mode: 'Workspace symbols';
     }
-    &:has(input[placeholder="Type the name of a symbol to go to."]) {
-        --palette-mode: "File symbols";
+    &:has(input[placeholder='Type the name of a symbol to go to.']) {
+        --palette-mode: 'File symbols';
     }
     /* Keep all modes aligned when switching prefixes in the same picker. */
     width: min(760px, 92vw) !important;
@@ -694,13 +736,17 @@
     background: var(--vscode-quickInput-background) !important;
     border: 1px solid #585d62 !important;
     border-radius: 10px !important;
-    box-shadow: var(--dc-shadow), 0 0 0 150vmax #10121655 !important;
+    box-shadow:
+        var(--dc-shadow),
+        0 0 0 150vmax #10121655 !important;
     overflow: hidden;
     @media (max-height: 540px) {
         top: 8vh !important;
     }
     @media (max-width: 520px) {
-        .quick-input-header::after { display: none !important; }
+        .quick-input-header::after {
+            display: none !important;
+        }
     }
     .quick-input-header {
         display: flex;
@@ -737,7 +783,9 @@
         font: var(--dc-weight) 15px/20px var(--dc-family) !important;
         letter-spacing: normal;
         padding: 0 !important;
-        &:placeholder-shown { text-overflow: ellipsis; }
+        &:placeholder-shown {
+            text-overflow: ellipsis;
+        }
         color: #eceef2 !important;
     }
     .quick-input-box input::placeholder {
@@ -764,8 +812,13 @@
         &.focused {
             background-color: var(--vscode-quickInputList-focusBackground) !important;
             color: #fff !important;
-            .label-name { color: #fff !important; }
-            .label-description { color: #d3def0 !important; opacity: 1; }
+            .label-name {
+                color: #fff !important;
+            }
+            .label-description {
+                color: #d3def0 !important;
+                opacity: 1;
+            }
         }
     }
     .quick-input-list-entry {
@@ -775,7 +828,9 @@
         padding-inline: 6px 9px;
         gap: 6px;
     }
-    .quick-input-list-rows { justify-content: center; }
+    .quick-input-list-rows {
+        justify-content: center;
+    }
     .monaco-icon-label.file-icon::before {
         background-size: 17px;
         width: 17px;
@@ -813,7 +868,7 @@
     }
     .monaco-list-row .label-description {
         margin-left: 9px;
-        opacity: .80;
+        opacity: 0.8;
     }
     .monaco-list-row:not(.focused) .highlight {
         color: var(--palette-match) !important;
@@ -842,37 +897,42 @@
     .focused .monaco-highlighted-label .highlight {
         color: #fff !important;
     }
-    &:has(input[placeholder^="Type the name of a command"]) {
+    &:has(input[placeholder^='Type the name of a command']) {
         .quick-input-list-entry::before {
             content: var(--glyph, var(--vscode-icon-chevron-right-content));
             color: var(--ink, #959ba4);
             font: 14px var(--glyph-font, var(--vscode-icon-chevron-right-font-family));
             margin-right: 3px;
         }
-        [data-quick-input-id^="git."] {
+        [data-quick-input-id^='git.'] {
             --glyph: var(--vscode-icon-git-branch-content);
             --glyph-font: var(--vscode-icon-git-branch-font-family);
             --ink: #86c3a0;
         }
-        [data-quick-input-id*="debug" i] {
+        [data-quick-input-id*='debug' i] {
             --glyph: var(--vscode-icon-debug-alt-content);
             --glyph-font: var(--vscode-icon-debug-alt-font-family);
             --ink: #86c3a0;
         }
-        [data-quick-input-id*="terminal" i] {
+        [data-quick-input-id*='terminal' i] {
             --glyph: var(--vscode-icon-terminal-content);
             --glyph-font: var(--vscode-icon-terminal-font-family);
             --ink: #dfb67c;
         }
     }
     /* Empty messages lack a command, action or symbol icon. */
-    .monaco-list-row[aria-setsize="1"]:not(:has([data-quick-input-id], .has-actions, .file-icon, .codicon)) {
+    .monaco-list-row[aria-setsize='1']:not(:has([data-quick-input-id], .has-actions, .file-icon, .codicon)) {
         background: transparent !important;
         box-shadow: none;
-        &, .label-name { color: var(--vscode-descriptionForeground) !important; }
-        .quick-input-list-entry::before { content: none; }
+        &,
+        .label-name {
+            color: var(--vscode-descriptionForeground) !important;
+        }
+        .quick-input-list-entry::before {
+            content: none;
+        }
     }
-    > .dc-palette-footer[data-mode="prefixes"],
+    > .dc-palette-footer[data-mode='prefixes'],
     &:has(.focused :is([data-quick-input-id], .has-actions, .file-icon, .codicon)) > .dc-palette-footer {
         display: flex;
         align-items: center;
@@ -885,7 +945,9 @@
             margin-right: auto;
             font-variant-numeric: tabular-nums;
         }
-        span::after { content: var(--palette-action); }
+        span::after {
+            content: var(--palette-action);
+        }
         kbd {
             font: var(--dc-weight) var(--dc-caption)/16px var(--dc-family);
             padding: 0 var(--dc-space);
@@ -893,20 +955,30 @@
             background: #ffffff10;
             color: #dce0e6;
         }
-        &:not([data-mode="actions"]) {
+        &:not([data-mode='actions']) {
             flex-wrap: wrap;
             justify-content: flex-end;
-            kbd { margin-left: var(--dc-space-2); }
-            @media (max-width: 720px) { &::before { display: none; } }
+            kbd {
+                margin-left: var(--dc-space-2);
+            }
+            @media (max-width: 720px) {
+                &::before {
+                    display: none;
+                }
+            }
         }
-        kbd + span { margin-right: var(--dc-space-3); }
-        @media (max-width: 520px), (max-height: 540px) { display: none; }
+        kbd + span {
+            margin-right: var(--dc-space-3);
+        }
+        @media (max-width: 520px), (max-height: 540px) {
+            display: none;
+        }
     }
 }
 
 /* styles/popups.css */
 /* Completion, documentation, signature help and Quick Fix */
-:is(.suggest-widget,.suggest-details,.parameter-hints-widget,.monaco-hover,.action-widget) {
+:is(.suggest-widget, .suggest-details, .parameter-hints-widget, .monaco-hover, .action-widget) {
     border-radius: var(--dc-radius-lg) !important;
     box-shadow: var(--dc-shadow) !important;
 }
@@ -1119,18 +1191,22 @@
     border-radius: var(--dc-radius) var(--dc-radius) 0 0 !important;
     padding-inline-start: 10px !important;
 }
-.part.editor .tabs-container > .tab:not(.sticky,.dirty,:hover,:focus-within) > .tab-actions .action-label.codicon-close {
+.part.editor
+    .tabs-container
+    > .tab:not(.sticky, .dirty, :hover, :focus-within)
+    > .tab-actions
+    .action-label.codicon-close {
     opacity: 0 !important;
 }
-.part.editor .tabs-container > .tab.dirty:not(.sticky,:hover,:focus-within) > .tab-actions .action-label::before {
-    content: "" !important;
+.part.editor .tabs-container > .tab.dirty:not(.sticky, :hover, :focus-within) > .tab-actions .action-label::before {
+    content: '' !important;
     display: block;
     width: 7px;
     height: 7px;
     background: #e6ad58;
     border-radius: 50%;
 }
-.part.editor .tabs-container > .tab:is(:hover,:focus-within) > .tab-actions .action-label {
+.part.editor .tabs-container > .tab:is(:hover, :focus-within) > .tab-actions .action-label {
     opacity: 1 !important;
 }
 
@@ -1139,7 +1215,9 @@
 @layer darcula-tab-labels {
     .part.editor .tabs-container > .tab {
         --dc-tab-name: var(--vscode-tab-inactiveForeground);
-        &.active { --dc-tab-name: var(--vscode-tab-activeForeground); }
+        &.active {
+            --dc-tab-name: var(--vscode-tab-activeForeground);
+        }
         .monaco-decoration-itemColor .label-name {
             color: var(--dc-tab-name) !important;
         }
@@ -1303,12 +1381,19 @@
 /* styles/workbench.css */
 /* Target UI text directly so icon fonts, editor text and terminal metrics stay native. */
 .part.editor .tab .tab-label .label-name,
-.part:is(.sidebar,.auxiliarybar,.panel) :is(
-    .title-label h2, .pane-header .title, .composite-bar .action-label:not(.codicon),
-    .monaco-list-row .monaco-icon-label, .monaco-list-row .label-name,
-    .monaco-button:not(.codicon), .monaco-inputbox input, .resource-group, .linematch
-),
-.quick-input-widget :is(.monaco-icon-label,.label-name,.quick-input-box input),
+.part:is(.sidebar, .auxiliarybar, .panel)
+    :is(
+        .title-label h2,
+        .pane-header .title,
+        .composite-bar .action-label:not(.codicon),
+        .monaco-list-row .monaco-icon-label,
+        .monaco-list-row .label-name,
+        .monaco-button:not(.codicon),
+        .monaco-inputbox input,
+        .resource-group,
+        .linematch
+    ),
+.quick-input-widget :is(.monaco-icon-label, .label-name, .quick-input-box input),
 .action-widget .monaco-list-row .title,
 .monaco-menu .action-label:not(.codicon),
 .monaco-dialog-box .monaco-button,
@@ -1318,7 +1403,7 @@
     font-weight: var(--dc-weight) !important;
 }
 /* Blend inline actions with the row and keep the full native click target. */
-.part:is(.sidebar,.auxiliarybar,.panel) .monaco-list-row .monaco-action-bar {
+.part:is(.sidebar, .auxiliarybar, .panel) .monaco-list-row .monaco-action-bar {
     --vscode-toolbar-hoverBackground: #ffffff24;
     --vscode-toolbar-activeBackground: #ffffff36;
 
@@ -1327,7 +1412,7 @@
         position: relative;
     }
     .action-label.codicon:not(.disabled):hover::after {
-        content: "";
+        content: '';
         position: absolute;
         inset: 1px;
         border-radius: var(--dc-radius-sm);
@@ -1338,27 +1423,28 @@
         background: var(--vscode-toolbar-activeBackground);
     }
 }
-.part:is(.sidebar,.auxiliarybar,.panel) .monaco-action-bar .action-label {
+.part:is(.sidebar, .auxiliarybar, .panel) .monaco-action-bar .action-label {
     border-radius: var(--dc-radius-sm);
 }
 
 /* Keep input and button corners tighter than the surrounding tool windows. */
-.part:is(.sidebar,.auxiliarybar,.panel) :is(.monaco-inputbox,.monaco-button:not(.monaco-button-dropdown > *)) {
+.part:is(.sidebar, .auxiliarybar, .panel) :is(.monaco-inputbox, .monaco-button:not(.monaco-button-dropdown > *)) {
     border-radius: var(--dc-radius-sm) !important;
 }
 
 /* Preserve VS Code's measured border width and the dividers inside split editors. */
-:scope.floating-panels .part:is(.sidebar,.auxiliarybar) {
+:scope.floating-panels .part:is(.sidebar, .auxiliarybar) {
     border-color: var(--vscode-modernPanel-border) !important;
 }
 
 /* Curve the sidebar surface under the activity strip, behind the connected tab. */
-:scope.floating-panels .part:is(.sidebar,.auxiliarybar) > .header.has-composite-bar {
+:scope.floating-panels .part:is(.sidebar, .auxiliarybar) > .header.has-composite-bar {
     position: relative;
     box-shadow: none !important;
 
-    &::before, &::after {
-        content: "";
+    &::before,
+    &::after {
+        content: '';
         position: absolute;
         inset: calc(100% - 1px) 0 auto;
         height: var(--dc-radius-lg);
@@ -1384,8 +1470,14 @@
     .split-view-container {
         > .visible > .part.titlebar {
             height: calc(100% + var(--bar-expansion)) !important;
-            .titlebar-container .titlebar-drag-region { height: 100% !important; }
-            .titlebar-left, .titlebar-center, .titlebar-right { padding-top: 0; }
+            .titlebar-container .titlebar-drag-region {
+                height: 100% !important;
+            }
+            .titlebar-left,
+            .titlebar-center,
+            .titlebar-right {
+                padding-top: 0;
+            }
         }
         > .visible:has(> .part.titlebar) ~ .visible:not(:has(> .part.statusbar)) {
             margin-top: var(--bar-expansion);
@@ -1394,7 +1486,7 @@
 }
 
 /* Keep Monaco's virtual row offsets and hit targets in sync in both sidebars. */
-.part:is(.sidebar,.auxiliarybar) {
+.part:is(.sidebar, .auxiliarybar) {
     /* Git graph connectors use absolute positions relative to the row. */
     .monaco-list-row:not(.scm-history-view *) .monaco-tl-contents {
         padding-inline: var(--dc-space);
@@ -1411,7 +1503,8 @@
         .file-icon .label-name {
             font-weight: 400 !important;
         }
-        .folder-icon .label-name, &.selected .label-name {
+        .folder-icon .label-name,
+        &.selected .label-name {
             font-weight: var(--dc-medium) !important;
         }
         .monaco-icon-label .label-description {
@@ -1496,14 +1589,14 @@
 
 /* styles/gutter.css */
 /* Preserve the hit areas and the native deletion triangle. */
-.monaco-editor :is(.dirty-diff-added,.dirty-diff-modified),
-.monaco-editor :is(.dirty-diff-added,.dirty-diff-modified)::before {
+.monaco-editor :is(.dirty-diff-added, .dirty-diff-modified),
+.monaco-editor :is(.dirty-diff-added, .dirty-diff-modified)::before {
     border-radius: var(--dc-radius-xs);
 }
 .monaco-editor .glyph-margin-widgets .codicon-debug-hint {
-    opacity: .32 !important;
+    opacity: 0.32 !important;
 }
-.monaco-editor .glyph-margin-widgets :is(.codicon-testing-passed-icon,.codicon-testing-failed-icon),
+.monaco-editor .glyph-margin-widgets :is(.codicon-testing-passed-icon, .codicon-testing-failed-icon),
 .monaco-editor .lightBulbWidget {
     font-size: var(--dc-icon);
 }
@@ -1516,7 +1609,11 @@
     }
 }
 @keyframes darcula-appear {
-    from { opacity: .65; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.65;
+    }
+    to {
+        opacity: 1;
+    }
 }
 }

@@ -1,13 +1,14 @@
 .monaco-editor .suggest-widget .monaco-list .monaco-list-row {
     isolation: isolate;
-    &:hover:not(.focused), &.focused {
+    &:hover:not(.focused),
+    &.focused {
         background-color: transparent !important;
     }
     &.focused {
         outline: none !important;
     }
     &.focused::before {
-        content: "";
+        content: '';
         position: absolute;
         inset: 1px 5px;
         border-radius: var(--dc-radius-sm);
@@ -42,19 +43,31 @@
     &:has(.suggest-icon:is(.codicon-symbol-module, .codicon-symbol-snippet)) > .contents > .main > .left .label-name {
         font-weight: normal !important;
     }
-    &:has(.suggest-icon:is(.codicon-symbol-class, .codicon-symbol-interface,
-        .codicon-symbol-enum, .codicon-symbol-struct)) > .contents > .main {
+    &:has(
+            .suggest-icon:is(
+                .codicon-symbol-class,
+                .codicon-symbol-interface,
+                .codicon-symbol-enum,
+                .codicon-symbol-struct
+            )
+        )
+        > .contents
+        > .main {
         justify-content: flex-start !important;
         > .left {
             flex: none !important;
-            .label-name { font-weight: normal !important; }
+            .label-name {
+                font-weight: normal !important;
+            }
         }
         > .right {
             flex-grow: 1 !important;
             flex-shrink: 1 !important;
             min-width: 0 !important;
             max-width: none !important;
-            > .details-label { margin-left: 0.5em !important; }
+            > .details-label {
+                margin-left: 0.5em !important;
+            }
         }
     }
 }

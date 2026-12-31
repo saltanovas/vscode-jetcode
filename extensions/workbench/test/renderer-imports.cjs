@@ -8,24 +8,34 @@ const { configureRenderer, updateImports } = require('../src/renderer');
 const other = 'file:///other/renderer/custom.js';
 test('migration preserves unrelated imports and removes duplicate JetCode entries', () => {
     const bundle = updateImports([], tmpdir());
-    const migrated = updateImports([other, 'file:///extensions/jetcode.workbench-0.0.1/renderer/custom.css',
-        'file:///p/vscode-jetcode/extensions/workbench/renderer/custom.js', ...bundle, 'file:///last.css'], tmpdir());
+    const migrated = updateImports(
+        [
+            other,
+            'file:///extensions/jetcode.workbench-0.0.1/renderer/custom.css',
+            'file:///p/vscode-jetcode/extensions/workbench/renderer/custom.js',
+            ...bundle,
+            'file:///last.css',
+        ],
+        tmpdir(),
+    );
     assert.deepEqual(migrated, [other, ...bundle, 'file:///last.css']);
     assert.deepEqual(updateImports(migrated, tmpdir()), migrated);
 });
 
 test('the old ~/.jetcode imports move to ~/.local/share in place', () => {
-    const old = ['css', 'js'].map(type => 'file://${userHome}/.jetcode/renderer/custom.' + type);
+    const old = ['css', 'js'].map((type) => 'file://${userHome}/.jetcode/renderer/custom.' + type);
     const migrated = updateImports([other, ...old, 'file:///last.css'], tmpdir());
     assert.deepEqual(migrated, [other, ...updateImports([], tmpdir()), 'file:///last.css']);
     if (process.platform !== 'win32')
         assert.equal(migrated[1], 'file://${userHome}/.local/share/jetcode/renderer/custom.css');
 });
 
-test('startup installs user imports once, skips unchanged files and repairs stale assets', async t => {
+test('startup installs user imports once, skips unchanged files and repairs stale assets', async (t) => {
     const home = await fs.mkdtemp(join(tmpdir(), 'jetcode-'));
     t.after(() => fs.rm(home, { recursive: true, force: true }));
-    let imports = [other], writes = 0, notices = 0;
+    let imports = [other],
+        writes = 0,
+        notices = 0;
     const config = {
         get: () => true,
         inspect: () => ({ globalValue: imports, workspaceValue: ['file:///untrusted.js'] }),
@@ -36,12 +46,21 @@ test('startup installs user imports once, skips unchanged files and repairs stal
             writes++;
         },
     };
-    const start = () => configureRenderer({ extensionPath: join(__dirname, '..') }, {
-        extensions: { getExtension: () => ({}) },
-        workspace: { getConfiguration: () => config },
-        window: { showInformationMessage() { notices++; } },
-        ConfigurationTarget: { Global: 1 },
-    }, home);
+    const start = () =>
+        configureRenderer(
+            { extensionPath: join(__dirname, '..') },
+            {
+                extensions: { getExtension: () => ({}) },
+                workspace: { getConfiguration: () => config },
+                window: {
+                    showInformationMessage() {
+                        notices++;
+                    },
+                },
+                ConfigurationTarget: { Global: 1 },
+            },
+            home,
+        );
     await start();
     assert.equal(imports.length, 3);
     assert.equal(imports[0], other);
@@ -64,12 +83,16 @@ test('opt-out skips loader checks and file writes', async () => {
 
 test('missing loader offers setup only once', async () => {
     const state = new Map();
-    const context = { globalState: { get: key => state.get(key), update: (key,v) => state.set(key,v) } };
+    const context = { globalState: { get: (key) => state.get(key), update: (key, v) => state.set(key, v) } };
     let offers = 0;
     const vscode = {
         workspace: { getConfiguration: () => ({ get: () => true }) },
         extensions: { getExtension() {} },
-        window: { showInformationMessage() { offers++; } },
+        window: {
+            showInformationMessage() {
+                offers++;
+            },
+        },
     };
     await configureRenderer(context, vscode);
     await configureRenderer(context, vscode);

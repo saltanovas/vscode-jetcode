@@ -1,14 +1,16 @@
 {
-  "name": "vscode-jetcode",
-  "private": true,
-  "workspaces": ["extensions/*"],
-  "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "test": "node --test test/*.cjs && npm test --workspaces --if-present",
-    "package": "npm run package --workspaces",
-    "install:local": "npm run package && node scripts/install.mjs"
-  },
-  "devDependencies": {
-    "@vscode/vsce": "^4.1.1"
-  }
+    "name": "vscode-jetcode",
+    "private": true,
+    "workspaces": [
+        "extensions/*"
+    ],
+    "scripts": {
+        "build": "npm run build --workspaces --if-present",
+        "test": "node --test test/*.cjs && npm test --workspaces --if-present",
+        "package": "npm run package --workspaces",
+        "install:local": "npm run package && node scripts/install.mjs"
+    },
+    "devDependencies": {
+        "@vscode/vsce": "^4.1.1"
+    }
 }

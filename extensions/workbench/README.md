@@ -35,7 +35,7 @@ if (api?.registerLaunchProvider) {
         label: 'Run Example',
         run: 'example.run',
         debug: 'example.debug',
-        choose: 'example.chooseTarget'
+        choose: 'example.chooseTarget',
     });
 }
 ```

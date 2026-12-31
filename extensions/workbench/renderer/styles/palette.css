@@ -1,32 +1,35 @@
 /* Only Quick Access. Other pickers, prompts and extension dialogs stay native. */
-.quick-input-widget:has(.quick-input-box input:is(
-    [placeholder^="Type the name of a command"],
-    [placeholder^="Search files by name"],
-    [placeholder^="Type the name of a symbol"]
-)) {
+.quick-input-widget:has(
+    .quick-input-box
+        input:is(
+            [placeholder^='Type the name of a command'],
+            [placeholder^='Search files by name'],
+            [placeholder^='Type the name of a symbol']
+        )
+) {
     --palette-match: #edbe83;
     --vscode-quickInput-background: #3a3d40;
-    --palette-mode: "Files";
-    --palette-action: "Open";
+    --palette-mode: 'Files';
+    --palette-action: 'Open';
     --palette-icon: var(--vscode-icon-search-content);
     --palette-font: var(--vscode-icon-search-font-family);
-    &:has(input[placeholder^="Type the name of a command"]) {
-        --palette-mode: "Commands";
-        --palette-action: "Run command";
-        --palette-icon: "⌘";
+    &:has(input[placeholder^='Type the name of a command']) {
+        --palette-mode: 'Commands';
+        --palette-action: 'Run command';
+        --palette-icon: '⌘';
         --palette-font: var(--dc-family);
     }
-    &:has(input[placeholder^="Type the name of a symbol"]) {
-        --palette-mode: "Symbols";
-        --palette-action: "Go to symbol";
+    &:has(input[placeholder^='Type the name of a symbol']) {
+        --palette-mode: 'Symbols';
+        --palette-action: 'Go to symbol';
         --palette-icon: var(--vscode-icon-symbol-method-content);
         --palette-font: var(--vscode-icon-symbol-method-font-family);
     }
-    &:has(input[placeholder="Type the name of a symbol to open."]) {
-        --palette-mode: "Workspace symbols";
+    &:has(input[placeholder='Type the name of a symbol to open.']) {
+        --palette-mode: 'Workspace symbols';
     }
-    &:has(input[placeholder="Type the name of a symbol to go to."]) {
-        --palette-mode: "File symbols";
+    &:has(input[placeholder='Type the name of a symbol to go to.']) {
+        --palette-mode: 'File symbols';
     }
     /* Keep all modes aligned when switching prefixes in the same picker. */
     width: min(760px, 92vw) !important;
@@ -36,13 +39,17 @@
     background: var(--vscode-quickInput-background) !important;
     border: 1px solid #585d62 !important;
     border-radius: 10px !important;
-    box-shadow: var(--dc-shadow), 0 0 0 150vmax #10121655 !important;
+    box-shadow:
+        var(--dc-shadow),
+        0 0 0 150vmax #10121655 !important;
     overflow: hidden;
     @media (max-height: 540px) {
         top: 8vh !important;
     }
     @media (max-width: 520px) {
-        .quick-input-header::after { display: none !important; }
+        .quick-input-header::after {
+            display: none !important;
+        }
     }
     .quick-input-header {
         display: flex;
@@ -79,7 +86,9 @@
         font: var(--dc-weight) 15px/20px var(--dc-family) !important;
         letter-spacing: normal;
         padding: 0 !important;
-        &:placeholder-shown { text-overflow: ellipsis; }
+        &:placeholder-shown {
+            text-overflow: ellipsis;
+        }
         color: #eceef2 !important;
     }
     .quick-input-box input::placeholder {
@@ -106,8 +115,13 @@
         &.focused {
             background-color: var(--vscode-quickInputList-focusBackground) !important;
             color: #fff !important;
-            .label-name { color: #fff !important; }
-            .label-description { color: #d3def0 !important; opacity: 1; }
+            .label-name {
+                color: #fff !important;
+            }
+            .label-description {
+                color: #d3def0 !important;
+                opacity: 1;
+            }
         }
     }
     .quick-input-list-entry {
@@ -117,7 +131,9 @@
         padding-inline: 6px 9px;
         gap: 6px;
     }
-    .quick-input-list-rows { justify-content: center; }
+    .quick-input-list-rows {
+        justify-content: center;
+    }
     .monaco-icon-label.file-icon::before {
         background-size: 17px;
         width: 17px;
@@ -155,7 +171,7 @@
     }
     .monaco-list-row .label-description {
         margin-left: 9px;
-        opacity: .80;
+        opacity: 0.8;
     }
     .monaco-list-row:not(.focused) .highlight {
         color: var(--palette-match) !important;
@@ -184,37 +200,42 @@
     .focused .monaco-highlighted-label .highlight {
         color: #fff !important;
     }
-    &:has(input[placeholder^="Type the name of a command"]) {
+    &:has(input[placeholder^='Type the name of a command']) {
         .quick-input-list-entry::before {
             content: var(--glyph, var(--vscode-icon-chevron-right-content));
             color: var(--ink, #959ba4);
             font: 14px var(--glyph-font, var(--vscode-icon-chevron-right-font-family));
             margin-right: 3px;
         }
-        [data-quick-input-id^="git."] {
+        [data-quick-input-id^='git.'] {
             --glyph: var(--vscode-icon-git-branch-content);
             --glyph-font: var(--vscode-icon-git-branch-font-family);
             --ink: #86c3a0;
         }
-        [data-quick-input-id*="debug" i] {
+        [data-quick-input-id*='debug' i] {
             --glyph: var(--vscode-icon-debug-alt-content);
             --glyph-font: var(--vscode-icon-debug-alt-font-family);
             --ink: #86c3a0;
         }
-        [data-quick-input-id*="terminal" i] {
+        [data-quick-input-id*='terminal' i] {
             --glyph: var(--vscode-icon-terminal-content);
             --glyph-font: var(--vscode-icon-terminal-font-family);
             --ink: #dfb67c;
         }
     }
     /* Empty messages lack a command, action or symbol icon. */
-    .monaco-list-row[aria-setsize="1"]:not(:has([data-quick-input-id], .has-actions, .file-icon, .codicon)) {
+    .monaco-list-row[aria-setsize='1']:not(:has([data-quick-input-id], .has-actions, .file-icon, .codicon)) {
         background: transparent !important;
         box-shadow: none;
-        &, .label-name { color: var(--vscode-descriptionForeground) !important; }
-        .quick-input-list-entry::before { content: none; }
+        &,
+        .label-name {
+            color: var(--vscode-descriptionForeground) !important;
+        }
+        .quick-input-list-entry::before {
+            content: none;
+        }
     }
-    > .dc-palette-footer[data-mode="prefixes"],
+    > .dc-palette-footer[data-mode='prefixes'],
     &:has(.focused :is([data-quick-input-id], .has-actions, .file-icon, .codicon)) > .dc-palette-footer {
         display: flex;
         align-items: center;
@@ -227,7 +248,9 @@
             margin-right: auto;
             font-variant-numeric: tabular-nums;
         }
-        span::after { content: var(--palette-action); }
+        span::after {
+            content: var(--palette-action);
+        }
         kbd {
             font: var(--dc-weight) var(--dc-caption)/16px var(--dc-family);
             padding: 0 var(--dc-space);
@@ -235,13 +258,23 @@
             background: #ffffff10;
             color: #dce0e6;
         }
-        &:not([data-mode="actions"]) {
+        &:not([data-mode='actions']) {
             flex-wrap: wrap;
             justify-content: flex-end;
-            kbd { margin-left: var(--dc-space-2); }
-            @media (max-width: 720px) { &::before { display: none; } }
+            kbd {
+                margin-left: var(--dc-space-2);
+            }
+            @media (max-width: 720px) {
+                &::before {
+                    display: none;
+                }
+            }
         }
-        kbd + span { margin-right: var(--dc-space-3); }
-        @media (max-width: 520px), (max-height: 540px) { display: none; }
+        kbd + span {
+            margin-right: var(--dc-space-3);
+        }
+        @media (max-width: 520px), (max-height: 540px) {
+            display: none;
+        }
     }
 }

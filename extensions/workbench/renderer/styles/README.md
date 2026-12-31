@@ -10,19 +10,19 @@ The build embeds the Latin variable font from `@fontsource-variable/geist` 6.0.1
 
 ## Source files
 
-| Source | Responsibility |
-| --- | --- |
-| Theme JSON | Native workbench colours and syntax highlighting |
-| `tokens.css` | Shared type, spacing, radii, dividers and shadows |
-| `workbench.css`, `navigation.css`, `popups.css`, `motion.css` | Shared surfaces, controls and motion preferences |
-| `titlebar`, `statusbar`, `palette`, `gutter` | Each has a stylesheet and an optional renderer script |
-| `preferences.css` | Settings and extension details outside README webviews |
-| `notifications.css` | Toast styling and the notification centre |
-| `editor.css`, `git.css`, `tabs.css` | Editor details, source control and tab indicators |
-| `completion.css`, `completion-icons.css`, `dotcmd.css` | Suggestion layout, icons and optional dotcmd rows |
-| `../../theme.json` | The theme label and workbench class, used by the extension, the builder and every script |
-| `../scripts/compat.js` | Reports VS Code markup that went missing |
-| `../build.cjs`, `../tab-decorations.cjs` | Module order, theme scope, embedded assets and VS Code decoration compatibility |
+| Source                                                        | Responsibility                                                                           |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Theme JSON                                                    | Native workbench colours and syntax highlighting                                         |
+| `tokens.css`                                                  | Shared type, spacing, radii, dividers and shadows                                        |
+| `workbench.css`, `navigation.css`, `popups.css`, `motion.css` | Shared surfaces, controls and motion preferences                                         |
+| `titlebar`, `statusbar`, `palette`, `gutter`                  | Each has a stylesheet and an optional renderer script                                    |
+| `preferences.css`                                             | Settings and extension details outside README webviews                                   |
+| `notifications.css`                                           | Toast styling and the notification centre                                                |
+| `editor.css`, `git.css`, `tabs.css`                           | Editor details, source control and tab indicators                                        |
+| `completion.css`, `completion-icons.css`, `dotcmd.css`        | Suggestion layout, icons and optional dotcmd rows                                        |
+| `../../theme.json`                                            | The theme label and workbench class, used by the extension, the builder and every script |
+| `../scripts/compat.js`                                        | Reports VS Code markup that went missing                                                 |
+| `../build.cjs`, `../tab-decorations.cjs`                      | Module order, theme scope, embedded assets and VS Code decoration compatibility          |
 
 Prefer native settings and theme colours. Keep CSS selectors local to each component. Avoid layout reads during typing and observers that watch the entire editor.
 

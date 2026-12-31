@@ -1,38 +1,38 @@
 {
-  "name": "icons",
-  "publisher": "jetcode",
-  "displayName": "JetCode Icons",
-  "description": "JetBrains-inspired file and folder icons plus original workbench controls.",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.150.0"
-  },
-  "categories": [
-    "Themes"
-  ],
-  "contributes": {
-    "productIconThemes": [
-      {
-        "id": "jetcode.icons",
-        "label": "JetCode Icons",
-        "path": "./icons.json"
-      }
+    "name": "icons",
+    "publisher": "jetcode",
+    "displayName": "JetCode Icons",
+    "description": "JetBrains-inspired file and folder icons plus original workbench controls.",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.150.0"
+    },
+    "categories": [
+        "Themes"
     ],
-    "iconThemes": [
-      {
-        "id": "jetcode.files",
-        "label": "JetCode Files",
-        "path": "./files/theme.json"
-      }
-    ]
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/saltanovas/vscode-jetcode.git",
-    "directory": "extensions/icons"
-  },
-  "scripts": {
-    "package": "node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
-  }
+    "contributes": {
+        "productIconThemes": [
+            {
+                "id": "jetcode.icons",
+                "label": "JetCode Icons",
+                "path": "./icons.json"
+            }
+        ],
+        "iconThemes": [
+            {
+                "id": "jetcode.files",
+                "label": "JetCode Files",
+                "path": "./files/theme.json"
+            }
+        ]
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/saltanovas/vscode-jetcode.git",
+        "directory": "extensions/icons"
+    },
+    "scripts": {
+        "package": "node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
+    }
 }

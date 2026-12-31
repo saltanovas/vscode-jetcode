@@ -7,13 +7,23 @@
     footer.className = 'dc-palette-footer';
     footer.hidden = true; // Visible only under the theme's Quick Access selectors.
     footer.setAttribute('aria-hidden', 'true');
-    const prefixes = [['>', 'Commands'], ['@', 'File symbols'], ['#', 'Workspace symbols'], [':', 'Line']];
+    const prefixes = [
+        ['>', 'Commands'],
+        ['@', 'File symbols'],
+        ['#', 'Workspace symbols'],
+        [':', 'Line'],
+    ];
     function setHints(mode) {
         if (footer.dataset.mode === mode) return;
         footer.dataset.mode = mode;
         footer.replaceChildren();
-        const hints = mode === 'actions' ? [['↵', document.createElement('span')], ['esc', 'Close']]
-            : prefixes;
+        const hints =
+            mode === 'actions'
+                ? [
+                      ['↵', document.createElement('span')],
+                      ['esc', 'Close'],
+                  ]
+                : prefixes;
         for (const [key, label] of hints) {
             const cap = document.createElement('kbd');
             cap.textContent = key;
@@ -56,8 +66,7 @@
         observer.observe(input, { attributeFilter: ['aria-activedescendant', 'placeholder'] });
         const list = widget.querySelector('.quick-input-list');
         // Observe row metadata only. Icons and highlighted text change on every keystroke.
-        if (list)
-            observer.observe(list, { subtree: true, attributeFilter: ['aria-setsize', 'aria-posinset'] });
+        if (list) observer.observe(list, { subtree: true, attributeFilter: ['aria-setsize', 'aria-posinset'] });
         update();
     }
 

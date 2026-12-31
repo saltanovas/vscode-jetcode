@@ -1,5 +1,5 @@
 /* Completion, documentation, signature help and Quick Fix */
-:is(.suggest-widget,.suggest-details,.parameter-hints-widget,.monaco-hover,.action-widget) {
+:is(.suggest-widget, .suggest-details, .parameter-hints-widget, .monaco-hover, .action-widget) {
     border-radius: var(--dc-radius-lg) !important;
     box-shadow: var(--dc-shadow) !important;
 }

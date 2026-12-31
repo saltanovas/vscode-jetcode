@@ -33,7 +33,9 @@
     .statusbar-item-label:has(.codicon-sync) {
         letter-spacing: 1px;
         word-spacing: var(--dc-space);
-        .codicon { letter-spacing: normal; }
+        .codicon {
+            letter-spacing: normal;
+        }
     }
     .statusbar-item-label .codicon {
         display: inline-flex;

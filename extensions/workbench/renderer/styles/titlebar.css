@@ -7,7 +7,9 @@
     --window-controls: 0px;
     --history-width: 56px;
     --toolbar-gap: 14px;
-    :scope.mac & { --window-controls: 84px; }
+    :scope.mac & {
+        --window-controls: 84px;
+    }
 
     .dc-title {
         display: flex;
@@ -106,8 +108,12 @@
     .dc-launch .codicon {
         color: #80c683;
     }
-    .dc-session .codicon-circle-filled { font-size: 11px; }
-    .dc-launch .dc-stop .codicon { color: var(--vscode-debugIcon-stopForeground, #e06c65); }
+    .dc-session .codicon-circle-filled {
+        font-size: 11px;
+    }
+    .dc-launch .dc-stop .codicon {
+        color: var(--vscode-debugIcon-stopForeground, #e06c65);
+    }
     .dc-launch :is(.dc-run, .dc-debug, .dc-stop, .dc-restart) {
         gap: 0;
     }
@@ -166,7 +172,6 @@
             display: none !important;
         }
     }
-
 }
 
 .part.titlebar .dc-launch {
@@ -203,12 +208,18 @@
         color: inherit;
     }
     .dc-launch-menu {
-        .codicon-beaker { color: #bda1e3; }
-        .codicon-play-circle { color: #87b9e8; }
+        .codicon-beaker {
+            color: #bda1e3;
+        }
+        .codicon-play-circle {
+            color: #87b9e8;
+        }
         button:hover .codicon,
-        &:not(:has(button:hover)) button:focus .codicon { color: inherit; }
+        &:not(:has(button:hover)) button:focus .codicon {
+            color: inherit;
+        }
     }
-    .dc-launch-menu [class^="dc-menu-recent"] {
+    .dc-launch-menu [class^='dc-menu-recent'] {
         max-width: min(360px, 60vw);
         white-space: nowrap;
         overflow: hidden;
@@ -230,7 +241,7 @@
 }
 
 /* Use VS Code's live debug actions and keep the search field hidden. */
-.part.titlebar:has(.command-center-center .codicon[class*="codicon-debug-"]) {
+.part.titlebar:has(.command-center-center .codicon[class*='codicon-debug-']) {
     .dc-launch:has(.dc-session[hidden]),
     &:has(.command-center-center .codicon-debug-stop) .dc-launch > .dc-stop,
     &:has(.command-center-center .codicon-debug-restart) .dc-launch > .dc-restart,
@@ -241,7 +252,9 @@
         width: auto !important;
         flex: 0 0 auto !important;
     }
-    .titlebar-center, .window-title, .command-center {
+    .titlebar-center,
+    .window-title,
+    .command-center {
         width: 100% !important;
         max-width: none !important;
     }

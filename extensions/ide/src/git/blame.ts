@@ -1,6 +1,6 @@
-import * as vscode from 'vscode';
 import * as cp from 'child_process';
 import * as path from 'path';
+import * as vscode from 'vscode';
 import { gitApi } from './api';
 
 const DEFAULT_TEMPLATE = '${subject}, ${authorName} (${authorDateAgo})';
@@ -172,8 +172,7 @@ export class LineBlame implements vscode.Disposable {
     }
 
     private enabled(): boolean {
-        if (!vscode.workspace.getConfiguration('jetcode.ide.blame').get<boolean>('enabled', true))
-            return false;
+        if (!vscode.workspace.getConfiguration('jetcode.ide.blame').get<boolean>('enabled', true)) return false;
         // Never show two blames: while VS Code's own end-of-line blame is on, leave it to VS Code.
         if (vscode.workspace.getConfiguration('git.blame').get<boolean>('editorDecoration.enabled', false)) {
             return false;
@@ -225,8 +224,7 @@ export class LineBlame implements vscode.Disposable {
         const entry = await this.run(await this.git(), path.dirname(file), file, line, ed.document.getText());
         if (this.cache.size > 500) this.cache.clear();
         this.cache.set(key, entry);
-        if (key === (vscode.window.activeTextEditor && this.key(vscode.window.activeTextEditor)))
-            this.changed.fire();
+        if (key === (vscode.window.activeTextEditor && this.key(vscode.window.activeTextEditor))) this.changed.fire();
     }
 
     private run(
@@ -250,9 +248,7 @@ export class LineBlame implements vscode.Disposable {
                     }
                     const info = parsePorcelain(stdout);
                     if (!info)
-                        this.log.warn(
-                            `git blame ${file}:${line}: could not read the output: ${stdout.slice(0, 120)}`,
-                        );
+                        this.log.warn(`git blame ${file}:${line}: could not read the output: ${stdout.slice(0, 120)}`);
                     const template =
                         vscode.workspace.getConfiguration('jetcode.ide.blame').get<string>('template', '') ||
                         vscode.workspace
@@ -273,9 +269,7 @@ export class LineBlame implements vscode.Disposable {
         return this.git().then(
             (git) =>
                 new Promise((resolve) => {
-                    cp.execFile(git, args, { cwd, timeout: 5000 }, (err, out) =>
-                        resolve(err ? undefined : out.trim()),
-                    );
+                    cp.execFile(git, args, { cwd, timeout: 5000 }, (err, out) => resolve(err ? undefined : out.trim()));
                 }),
         );
     }
@@ -285,10 +279,7 @@ export class LineBlame implements vscode.Disposable {
         let p = this.remotes.get(cwd);
         if (!p) {
             p = (async () => {
-                const upstream = await this.gitOut(
-                    ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'],
-                    cwd,
-                );
+                const upstream = await this.gitOut(['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'], cwd);
                 const names = (await this.gitOut(['remote'], cwd))?.split('\n').filter(Boolean) ?? [];
                 const name =
                     (upstream && names.find((n) => upstream.startsWith(n + '/'))) ||
@@ -339,14 +330,10 @@ export class LineBlame implements vscode.Disposable {
     }
 
     /** Commit details for the hover over the end of the cursor line (shown by CountHover, after the usages links). */
-    async hoverContent(
-        doc: vscode.TextDocument,
-        pos: vscode.Position,
-    ): Promise<vscode.MarkdownString | undefined> {
+    async hoverContent(doc: vscode.TextDocument, pos: vscode.Position): Promise<vscode.MarkdownString | undefined> {
         const ed = vscode.window.activeTextEditor;
         if (!ed || ed.document !== doc || !this.enabled()) return undefined;
-        if (!vscode.workspace.getConfiguration('jetcode.ide.blame').get<boolean>('hover', true))
-            return undefined;
+        if (!vscode.workspace.getConfiguration('jetcode.ide.blame').get<boolean>('hover', true)) return undefined;
         const lineText = doc.lineAt(pos.line).text;
         if (pos.line !== ed.selection.active.line || pos.character < lineText.length) return undefined;
         const e = this.cache.get(this.key(ed));
@@ -413,8 +400,11 @@ export class LineBlame implements vscode.Disposable {
             md.appendMarkdown(
                 `&nbsp;&nbsp;|&nbsp;&nbsp;[$(diff) Open Changes](command:jetcode.ide.blame.openCommitChanges?${arg(doc.uri.toString(), b.sha)} "Show what this commit changed in this file")`,
             );
-            md.appendMarkdown('\n\n[$(files) Changed files](command:jetcode.ide.blame.showFiles?' +
-                arg(doc.uri.toString(), b.sha) + ')');
+            md.appendMarkdown(
+                '\n\n[$(files) Changed files](command:jetcode.ide.blame.showFiles?' +
+                    arg(doc.uri.toString(), b.sha) +
+                    ')',
+            );
             if (stats?.trim()) md.appendText(' · ' + stats.trim());
             const cwd = path.dirname(e.file);
             const [web, pushed] = await Promise.all([this.remote(cwd), this.isPushed(b.sha, cwd)]);
@@ -446,9 +436,7 @@ export class LineBlame implements vscode.Disposable {
             );
         } catch (e) {
             this.log.warn(`Could not open the changes of ${sha}: ${e instanceof Error ? e.message : e}`);
-            void vscode.window.showWarningMessage(
-                'JetCode IDE: could not open the changes of this commit.',
-            );
+            void vscode.window.showWarningMessage('JetCode IDE: could not open the changes of this commit.');
         }
     }
 

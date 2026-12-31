@@ -19,8 +19,9 @@ const actions = {
 
 function activate(context, vscode = require('vscode')) {
     const { workspace, window, StatusBarAlignment } = vscode;
-    configureRenderer(context, vscode).catch(error =>
-        window.showWarningMessage('JetCode could not update the renderer. ' + error.message));
+    configureRenderer(context, vscode).catch((error) =>
+        window.showWarningMessage('JetCode could not update the renderer. ' + error.message),
+    );
     const items = new Map();
     function show(id, command, label = '', prefix = '') {
         let item = items.get(id);
@@ -45,8 +46,10 @@ function activate(context, vscode = require('vscode')) {
     // Synchronous startup: no file scans, extension activation or Git queries.
     function render(launch) {
         const imports = workspace.getConfiguration('vscode_custom_css').get('imports', []);
-        const enabled = workspace.getConfiguration('workbench').get('colorTheme') === theme &&
-            Array.isArray(imports) && imports.some(path => typeof path === 'string' && path.endsWith(rendererScript));
+        const enabled =
+            workspace.getConfiguration('workbench').get('colorTheme') === theme &&
+            Array.isArray(imports) &&
+            imports.some((path) => typeof path === 'string' && path.endsWith(rendererScript));
         if (!enabled) {
             for (const item of items.values()) item.hide();
             return;
@@ -74,9 +77,12 @@ function activate(context, vscode = require('vscode')) {
     context.subscriptions.push(
         vscode.debug.onDidChangeActiveDebugSession(registry.refresh),
         workspace.onDidChangeWorkspaceFolders(registry.refresh),
-        workspace.onDidChangeConfiguration(event => {
-            if (event.affectsConfiguration('workbench.colorTheme') ||
-                event.affectsConfiguration('vscode_custom_css.imports')) registry.refresh();
+        workspace.onDidChangeConfiguration((event) => {
+            if (
+                event.affectsConfiguration('workbench.colorTheme') ||
+                event.affectsConfiguration('vscode_custom_css.imports')
+            )
+                registry.refresh();
         }),
     );
     registry.refresh();

@@ -1,5 +1,5 @@
-import { resolveTestId } from './testTarget';
 import * as vscode from 'vscode';
+import { resolveTestId } from './testTarget';
 
 const { debug: debuggerApi, window, workspace, Uri, commands, extensions } = vscode;
 
@@ -34,7 +34,6 @@ interface Workbench {
 }
 /** Tells the launcher which Java document is active and the line of its first main method, if any. */
 export type LaunchUpdate = (doc: vscode.TextDocument | undefined, mainLine?: number) => void;
-
 
 const commandIds = {
     run: 'jetcode.ide.launch.run',
@@ -76,8 +75,8 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                 }));
         });
     }
-    const validConfig = () => configurations().some(({ id }) =>
-        id.config === target?.config && id.root === target?.root);
+    const validConfig = () =>
+        configurations().some(({ id }) => id.config === target?.config && id.root === target?.root);
     if (target?.config && !validConfig()) target = undefined;
     let hasBuild = false;
     const sourceRoots = new Set<string>();
@@ -97,9 +96,11 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
     const recentLimit = 5;
     const recentCommand = (index: number) => 'jetcode.ide.launch.recent' + index;
     function addRecent(item: Recent) {
-        const index = recent.findIndex(entry => item.app
-            ? entry.app && JSON.stringify(entry.app) === JSON.stringify(item.app)
-            : item.testId && entry.testId === item.testId);
+        const index = recent.findIndex((entry) =>
+            item.app
+                ? entry.app && JSON.stringify(entry.app) === JSON.stringify(item.app)
+                : item.testId && entry.testId === item.testId,
+        );
         if (index >= 0) recent.splice(index, 1);
         recent.unshift(item);
         recent.length = Math.min(recent.length, recentLimit);
@@ -119,21 +120,29 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
     let canLaunch: boolean | undefined;
     const refresh = () => {
         if (disposed) return;
-        const enabled = available() && !!(selectedTest || hasBuild || target || hasJavaSource() || configurations().length);
+        const enabled =
+            available() && !!(selectedTest || hasBuild || target || hasJavaSource() || configurations().length);
         if (enabled !== canLaunch) {
             canLaunch = enabled;
             void commands.executeCommand('setContext', launchContext, enabled);
         }
         const name = enabled && label(target);
-        const next: LaunchState | undefined = !enabled ? undefined : selectedTest ? {
-            label: 'Run ' + selectedTest.label,
-            run: 'jetcode.ide.launch.runTest',
-            debug: 'jetcode.ide.launch.debugTest',
-            choose: commandIds.choose,
-        } : { ...commandIds, label: name ? 'Run ' + name : 'Run…' };
-        if (next) next.recent = recent.map((entry, index) => ({
-            label: entry.label, command: recentCommand(index), kind: entry.app ? 'application' : 'test',
-        }));
+        const next: LaunchState | undefined = !enabled
+            ? undefined
+            : selectedTest
+              ? {
+                    label: 'Run ' + selectedTest.label,
+                    run: 'jetcode.ide.launch.runTest',
+                    debug: 'jetcode.ide.launch.debugTest',
+                    choose: commandIds.choose,
+                }
+              : { ...commandIds, label: name ? 'Run ' + name : 'Run…' };
+        if (next)
+            next.recent = recent.map((entry, index) => ({
+                label: entry.label,
+                command: recentCommand(index),
+                kind: entry.app ? 'application' : 'test',
+            }));
         if (!published && !next) return;
         published = next;
         provider?.update(next);
@@ -192,15 +201,17 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         for (const row of choices) {
             const active = row.id.config
                 ? row.id.config === target?.config && row.id.root === target?.root
-                : row.id.file === target?.file &&
-                  (!target?.mainClass || row.id.mainClass === target.mainClass);
+                : row.id.file === target?.file && (!target?.mainClass || row.id.mainClass === target.mainClass);
             if (active && !selectedTest) row.label = '$(check) ' + row.label;
         }
-        const tests = recent.filter(entry => !entry.app).map(entry => ({
-            label: (entry === selectedTest ? '$(check) ' : '$(beaker) ') + entry.label,
-            description: 'Recent test', entry,
-        }));
-        const picked = await window.showQuickPick<Choice | typeof tests[number]>([...tests, ...choices], {
+        const tests = recent
+            .filter((entry) => !entry.app)
+            .map((entry) => ({
+                label: (entry === selectedTest ? '$(check) ' : '$(beaker) ') + entry.label,
+                description: 'Recent test',
+                entry,
+            }));
+        const picked = await window.showQuickPick<Choice | (typeof tests)[number]>([...tests, ...choices], {
             placeHolder: 'Select a Java run target',
             matchOnDescription: true,
         });
@@ -220,9 +231,7 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         let folder: vscode.WorkspaceFolder | undefined;
         let config: vscode.DebugConfiguration;
         if (chosen.config) {
-            const entry = configurations().find(
-                (c) => c.id.root === chosen.root && c.id.config === chosen.config,
-            );
+            const entry = configurations().find((c) => c.id.root === chosen.root && c.id.config === chosen.config);
             if (!entry)
                 return window.showWarningMessage(
                     'Launch configuration missing. Use Select Java Run Target to choose another.',
@@ -246,7 +255,8 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
             }
             if (disposed || chosen !== target) return;
             const main = chosen.mainClass ? mains?.find((m) => m.mainClass === chosen.mainClass) : mains?.[0];
-            if (!mains || !main) return window.showWarningMessage('Main method missing. Use Select Java Run Target to choose another.');
+            if (!mains || !main)
+                return window.showWarningMessage('Main method missing. Use Select Java Run Target to choose another.');
             if (action !== 'parameters' && mains.length === 1)
                 return commands.executeCommand('java.debug.' + action + 'JavaFile', uri);
             let selected = main;
@@ -287,9 +297,11 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         parameters: () => launch('parameters'),
     };
     for (const [action, handler] of Object.entries(handlers)) {
-        context.subscriptions.push(commands.registerCommand(commandIds[action as keyof typeof commandIds], () => {
-            if (!disposed && available()) return handler();
-        }));
+        context.subscriptions.push(
+            commands.registerCommand(commandIds[action as keyof typeof commandIds], () => {
+                if (!disposed && available()) return handler();
+            }),
+        );
     }
 
     context.subscriptions.push(
@@ -298,7 +310,8 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         ...Array.from({ length: recentLimit }, (_, index) =>
             commands.registerCommand(recentCommand(index), () => {
                 if (recent[index] && available()) selectRecent(recent[index]);
-            })),
+            }),
+        ),
     );
 
     let scan = 0;
@@ -309,8 +322,14 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         if (!available() || !workspace.workspaceFolders?.length) return;
         try {
             // Match Red Hat's root and first-level build markers without scanning source trees.
-            const markers = ['pom.xml', 'build.gradle', 'build.gradle.kts',
-                'settings.gradle', 'settings.gradle.kts', '.classpath'];
+            const markers = [
+                'pom.xml',
+                'build.gradle',
+                'build.gradle.kts',
+                'settings.gradle',
+                'settings.gradle.kts',
+                '.classpath',
+            ];
             const patterns = markers.flatMap((name) => [name, '*/' + name]);
             const hits = await workspace.findFiles('{' + patterns.join(',') + '}', null, 1);
             if (disposed || generation !== scan || !hits.length) return;
@@ -330,7 +349,7 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
         },
         // Java Test Runner owns the selection and fresh launch arguments. Never replay
         // a test JVM configuration, which can contain temporary ports and files.
-        debuggerApi.onDidStartDebugSession(session => {
+        debuggerApi.onDidStartDebugSession((session) => {
             if (session.type !== 'java') return;
             const prefix = 'Launch Java Tests - ';
             const name = session.configuration.name;
@@ -344,27 +363,38 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
                 selectedTest = latestTest = entry;
                 addRecent(entry);
                 const { args, projectName } = session.configuration;
-                void resolveTestId(args, projectName).catch(() => undefined).then(id => {
-                    if (disposed || !recent.includes(entry)) return;
-                    entry.pending = false;
-                    entry.testId = id;
-                    // Keep pending runs until their own lookup finishes, even if another run starts.
-                    if (id) {
-                        const duplicate = recent.findIndex(other => other !== entry && other.testId === id);
-                        if (duplicate >= 0) recent.splice(Math.max(duplicate, recent.indexOf(entry)), 1);
-                    } else if (entry !== latestTest) {
-                        recent.splice(recent.indexOf(entry), 1);
-                    }
-                    refresh();
-                });
+                void resolveTestId(args, projectName)
+                    .catch(() => undefined)
+                    .then((id) => {
+                        if (disposed || !recent.includes(entry)) return;
+                        entry.pending = false;
+                        entry.testId = id;
+                        // Keep pending runs until their own lookup finishes, even if another run starts.
+                        if (id) {
+                            const duplicate = recent.findIndex((other) => other !== entry && other.testId === id);
+                            if (duplicate >= 0) recent.splice(Math.max(duplicate, recent.indexOf(entry)), 1);
+                        } else if (entry !== latestTest) {
+                            recent.splice(recent.indexOf(entry), 1);
+                        }
+                        refresh();
+                    });
             } else if (session.configuration.request === 'launch') {
                 selectedTest = undefined;
-                const config = configurations().find(c => c.config.name === name &&
-                    (!session.workspaceFolder || c.folder.uri.toString() === session.workspaceFolder.uri.toString()));
+                const config = configurations().find(
+                    (c) =>
+                        c.config.name === name &&
+                        (!session.workspaceFolder ||
+                            c.folder.uri.toString() === session.workspaceFolder.uri.toString()),
+                );
                 const main = session.configuration.mainClass;
                 const current = target?.mainClass || label(target);
-                const app = config?.id ?? (target?.file && current &&
-                    (current === main || current === main?.split('.').pop() || current === name) ? target : undefined);
+                const app =
+                    config?.id ??
+                    (target?.file &&
+                    current &&
+                    (current === main || current === main?.split('.').pop() || current === name)
+                        ? target
+                        : undefined);
                 if (app) addRecent({ app, label: label(app) || name });
             }
             refresh();
@@ -380,12 +410,11 @@ export function activateJavaLaunch(context: vscode.ExtensionContext): LaunchUpda
             if (files.some((f) => f.toString() === target?.file)) remember(undefined);
         }),
         workspace.onDidChangeConfiguration((e) => {
-            if (e.affectsConfiguration('launch') && target?.config && !validConfig())
-                return remember(undefined);
+            if (e.affectsConfiguration('launch') && target?.config && !validConfig()) return remember(undefined);
             if (e.affectsConfiguration('launch')) refresh();
         }),
     );
-    void connect().catch(error => console.warn('Workbench launch controls unavailable', error));
+    void connect().catch((error) => console.warn('Workbench launch controls unavailable', error));
     void checkBuild();
     return (doc?: vscode.TextDocument, line?: number) => {
         if (doc?.languageId !== 'java' || !belongs(doc.uri)) return;

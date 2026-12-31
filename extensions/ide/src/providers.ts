@@ -1,10 +1,7 @@
 import * as vscode from 'vscode';
 
 type Outline = (vscode.DocumentSymbol | vscode.SymbolInformation)[];
-const outlines = new WeakMap<
-    vscode.TextDocument,
-    { version: number; request: Promise<Outline>; retryAfter: number }
->();
+const outlines = new WeakMap<vscode.TextDocument, { version: number; request: Promise<Outline>; retryAfter: number }>();
 
 // Share both the pending request and its result between usages and the gutter.
 export function symbolsFor(doc: vscode.TextDocument): Promise<Outline> {

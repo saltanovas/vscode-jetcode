@@ -1,328 +1,328 @@
 {
-  "name": "ide",
-  "displayName": "JetCode IDE",
-  "description": "Git history and usage hints with optional Java navigation and launch controls.",
-  "version": "0.0.1",
-  "publisher": "jetcode",
-  "license": "MIT",
-  "engines": {
-    "vscode": "^1.150.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "main": "./dist/extension.js",
-  "activationEvents": [
-    "onStartupFinished"
-  ],
-  "contributes": {
-    "commands": [
-      {
-        "command": "jetcode.ide.usages.refreshCounts",
-        "title": "Refresh Usage Counts",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.usages.toggleHints",
-        "title": "Toggle End-of-Line Usage Counts",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.gutter.run",
-        "title": "Run Java File",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.gutter.debug",
-        "title": "Debug Java File",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.gutter.super",
-        "title": "Go to Super Implementation",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.gutter.implement",
-        "title": "Peek Implementations",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.fileChanges",
-        "category": "JetCode IDE",
-        "title": "File Changes and History",
-        "icon": "$(git-compare)"
-      },
-      {
-        "command": "jetcode.ide.launch.run",
-        "title": "Run Java Target",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.launch.debug",
-        "title": "Debug Java Target",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.launch.choose",
-        "title": "Select Java Run Target",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.launch.parameters",
-        "title": "Run Java Target with Parameters",
-        "category": "JetCode IDE"
-      },
-      {
-        "command": "jetcode.ide.launch.configure",
-        "title": "Edit Java Launch Configurations",
-        "category": "JetCode IDE"
-      }
-    ],
-    "configuration": {
-      "title": "JetCode IDE",
-      "properties": {
-        "jetcode.ide.usages.enabled": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show usage counts at the end of declaration lines."
-        },
-        "jetcode.ide.usages.format": {
-          "type": "string",
-          "default": "{usages}",
-          "markdownDescription": "Text of the count. Placeholders: `{usages}` (\"4 usages\"), `{references}` (\"4 references\"), `{implementations}` (\"0 implementations\", only on classes, interfaces and methods), `{count}`. Use `{references} | {implementations}` to match the Java CodeLens. Implementations cost one extra lookup per symbol.",
-          "examples": [
-            "{usages}",
-            "{references} | {implementations}",
-            "{count}"
-          ]
-        },
-        "jetcode.ide.usages.fontSize": {
-          "type": "number",
-          "default": 0,
-          "minimum": 0,
-          "description": "Font size of the usage counts in px. 0 matches CodeLens: editor.codeLensFontSize, or 90% of the editor font size."
-        },
-        "jetcode.ide.usages.fontFamily": {
-          "type": "string",
-          "default": "",
-          "description": "Font family of the counts. Empty matches CodeLens: editor.codeLensFontFamily, or the interface font."
-        },
-        "jetcode.ide.usages.gap": {
-          "type": "number",
-          "default": 6,
-          "minimum": 0,
-          "maximum": 200,
-          "description": "Space between the end of the code and the count, in pixels."
-        },
-        "jetcode.ide.usages.symbolKinds": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [
-            "Class",
-            "Interface",
-            "Enum",
-            "Struct",
-            "Method",
-            "Function",
-            "Constructor",
-            "Field",
-            "Property"
-          ],
-          "description": "Symbol kinds that get a usage count (names from vscode.SymbolKind, e.g. Class, Method, Field, Constant, EnumMember, Variable)."
-        },
-        "jetcode.ide.usages.excludeLanguages": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [
-            "markdown",
-            "plaintext",
-            "json",
-            "jsonc",
-            "yaml",
-            "log"
-          ],
-          "description": "Language ids that never get usage counts."
-        },
-        "jetcode.ide.usages.maxConcurrentRequests": {
-          "type": "number",
-          "default": 1,
-          "minimum": 1,
-          "maximum": 8,
-          "description": "How many reference lookups run at the same time while counting. Lower is gentler on the language server."
-        },
-        "jetcode.ide.blame.enabled": {
-          "type": "boolean",
-          "default": true,
-          "markdownDescription": "Show the git blame of the cursor line after the usage count. Only shown while `git.blame.editorDecoration.enabled` is off, so there is never a second blame."
-        },
-        "jetcode.ide.blame.fontSize": {
-          "type": "number",
-          "default": 0,
-          "minimum": 0,
-          "description": "Font size of the blame in px. 0 inherits the editor font size."
-        },
-        "jetcode.ide.blame.fontFamily": {
-          "type": "string",
-          "default": "",
-          "description": "Font family of the blame. Empty inherits the editor font."
-        },
-        "jetcode.ide.blame.gap": {
-          "type": "number",
-          "default": 40,
-          "minimum": 0,
-          "maximum": 200,
-          "description": "Space between the usage count and the blame, in pixels (also from the code on lines without a count)."
-        },
-        "jetcode.ide.blame.template": {
-          "type": "string",
-          "default": "",
-          "markdownDescription": "Blame text. Empty uses VS Code's `git.blame.editorDecoration.template`. Placeholders: `${subject}`, `${authorName}`, `${authorEmail}`, `${authorDate}`, `${authorDateAgo}`, `${hash}`, `${hashShort}`. IntelliJ-like: `${authorName}`."
-        },
-        "jetcode.ide.blame.hover": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show commit details (author, date, full message, hash, changes) when hovering the blame."
-        },
-        "jetcode.ide.usages.cmdClick": {
-          "type": "boolean",
-          "default": true,
-          "description": "Cmd/Ctrl+click on a usage count opens the references in the peek."
-        },
-        "jetcode.ide.usages.pointer": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show a pointer (hand) cursor over the usage counts, as they can be cmd/ctrl+clicked."
-        },
-        "jetcode.ide.blame.remoteHosts": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string",
-            "enum": [
-              "github",
-              "gitlab",
-              "bitbucket",
-              "gitea"
-            ]
-          },
-          "default": {},
-          "markdownDescription": "Self-hosted git servers for the **Open on …** link in the commit hover, e.g. `{ \"git.company.com\": \"gitlab\" }`. github.com, gitlab.com, bitbucket.org and hosts containing those names are recognized automatically."
-        },
-        "jetcode.ide.usages.hover": {
-          "type": "boolean",
-          "default": true,
-          "description": "Hovering a usage count shows links to its references and implementations."
-        },
-        "jetcode.ide.gutter.enabled": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show Java Run markers and navigation actions."
-        },
-        "jetcode.ide.gutter.statusAction": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show a clickable status bar action on marked lines."
-        }
-      }
+    "name": "ide",
+    "displayName": "JetCode IDE",
+    "description": "Git history and usage hints with optional Java navigation and launch controls.",
+    "version": "0.0.1",
+    "publisher": "jetcode",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.150.0"
     },
-    "menus": {
-      "editor/lineNumber/context": [
-        {
-          "command": "jetcode.ide.gutter.run",
-          "when": "editorLineNumber in jetcode.ide.gutter.mainLines",
-          "group": "1_jetcode@0"
+    "categories": [
+        "Other"
+    ],
+    "main": "./dist/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "jetcode.ide.usages.refreshCounts",
+                "title": "Refresh Usage Counts",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.usages.toggleHints",
+                "title": "Toggle End-of-Line Usage Counts",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.gutter.run",
+                "title": "Run Java File",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.gutter.debug",
+                "title": "Debug Java File",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.gutter.super",
+                "title": "Go to Super Implementation",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.gutter.implement",
+                "title": "Peek Implementations",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.fileChanges",
+                "category": "JetCode IDE",
+                "title": "File Changes and History",
+                "icon": "$(git-compare)"
+            },
+            {
+                "command": "jetcode.ide.launch.run",
+                "title": "Run Java Target",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.launch.debug",
+                "title": "Debug Java Target",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.launch.choose",
+                "title": "Select Java Run Target",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.launch.parameters",
+                "title": "Run Java Target with Parameters",
+                "category": "JetCode IDE"
+            },
+            {
+                "command": "jetcode.ide.launch.configure",
+                "title": "Edit Java Launch Configurations",
+                "category": "JetCode IDE"
+            }
+        ],
+        "configuration": {
+            "title": "JetCode IDE",
+            "properties": {
+                "jetcode.ide.usages.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show usage counts at the end of declaration lines."
+                },
+                "jetcode.ide.usages.format": {
+                    "type": "string",
+                    "default": "{usages}",
+                    "markdownDescription": "Text of the count. Placeholders: `{usages}` (\"4 usages\"), `{references}` (\"4 references\"), `{implementations}` (\"0 implementations\", only on classes, interfaces and methods), `{count}`. Use `{references} | {implementations}` to match the Java CodeLens. Implementations cost one extra lookup per symbol.",
+                    "examples": [
+                        "{usages}",
+                        "{references} | {implementations}",
+                        "{count}"
+                    ]
+                },
+                "jetcode.ide.usages.fontSize": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "description": "Font size of the usage counts in px. 0 matches CodeLens: editor.codeLensFontSize, or 90% of the editor font size."
+                },
+                "jetcode.ide.usages.fontFamily": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Font family of the counts. Empty matches CodeLens: editor.codeLensFontFamily, or the interface font."
+                },
+                "jetcode.ide.usages.gap": {
+                    "type": "number",
+                    "default": 6,
+                    "minimum": 0,
+                    "maximum": 200,
+                    "description": "Space between the end of the code and the count, in pixels."
+                },
+                "jetcode.ide.usages.symbolKinds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "Class",
+                        "Interface",
+                        "Enum",
+                        "Struct",
+                        "Method",
+                        "Function",
+                        "Constructor",
+                        "Field",
+                        "Property"
+                    ],
+                    "description": "Symbol kinds that get a usage count (names from vscode.SymbolKind, e.g. Class, Method, Field, Constant, EnumMember, Variable)."
+                },
+                "jetcode.ide.usages.excludeLanguages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "markdown",
+                        "plaintext",
+                        "json",
+                        "jsonc",
+                        "yaml",
+                        "log"
+                    ],
+                    "description": "Language ids that never get usage counts."
+                },
+                "jetcode.ide.usages.maxConcurrentRequests": {
+                    "type": "number",
+                    "default": 1,
+                    "minimum": 1,
+                    "maximum": 8,
+                    "description": "How many reference lookups run at the same time while counting. Lower is gentler on the language server."
+                },
+                "jetcode.ide.blame.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "markdownDescription": "Show the git blame of the cursor line after the usage count. Only shown while `git.blame.editorDecoration.enabled` is off, so there is never a second blame."
+                },
+                "jetcode.ide.blame.fontSize": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0,
+                    "description": "Font size of the blame in px. 0 inherits the editor font size."
+                },
+                "jetcode.ide.blame.fontFamily": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Font family of the blame. Empty inherits the editor font."
+                },
+                "jetcode.ide.blame.gap": {
+                    "type": "number",
+                    "default": 40,
+                    "minimum": 0,
+                    "maximum": 200,
+                    "description": "Space between the usage count and the blame, in pixels (also from the code on lines without a count)."
+                },
+                "jetcode.ide.blame.template": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "Blame text. Empty uses VS Code's `git.blame.editorDecoration.template`. Placeholders: `${subject}`, `${authorName}`, `${authorEmail}`, `${authorDate}`, `${authorDateAgo}`, `${hash}`, `${hashShort}`. IntelliJ-like: `${authorName}`."
+                },
+                "jetcode.ide.blame.hover": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show commit details (author, date, full message, hash, changes) when hovering the blame."
+                },
+                "jetcode.ide.usages.cmdClick": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Cmd/Ctrl+click on a usage count opens the references in the peek."
+                },
+                "jetcode.ide.usages.pointer": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show a pointer (hand) cursor over the usage counts, as they can be cmd/ctrl+clicked."
+                },
+                "jetcode.ide.blame.remoteHosts": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string",
+                        "enum": [
+                            "github",
+                            "gitlab",
+                            "bitbucket",
+                            "gitea"
+                        ]
+                    },
+                    "default": {},
+                    "markdownDescription": "Self-hosted git servers for the **Open on …** link in the commit hover, e.g. `{ \"git.company.com\": \"gitlab\" }`. github.com, gitlab.com, bitbucket.org and hosts containing those names are recognized automatically."
+                },
+                "jetcode.ide.usages.hover": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Hovering a usage count shows links to its references and implementations."
+                },
+                "jetcode.ide.gutter.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show Java Run markers and navigation actions."
+                },
+                "jetcode.ide.gutter.statusAction": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show a clickable status bar action on marked lines."
+                }
+            }
         },
-        {
-          "command": "jetcode.ide.gutter.debug",
-          "when": "editorLineNumber in jetcode.ide.gutter.mainLines",
-          "group": "1_jetcode@1"
-        },
-        {
-          "command": "jetcode.ide.gutter.super",
-          "when": "editorLineNumber in jetcode.ide.gutter.superLines",
-          "group": "1_jetcode@2"
-        },
-        {
-          "command": "jetcode.ide.gutter.implement",
-          "when": "editorLineNumber in jetcode.ide.gutter.implementLines",
-          "group": "1_jetcode@3"
+        "menus": {
+            "editor/lineNumber/context": [
+                {
+                    "command": "jetcode.ide.gutter.run",
+                    "when": "editorLineNumber in jetcode.ide.gutter.mainLines",
+                    "group": "1_jetcode@0"
+                },
+                {
+                    "command": "jetcode.ide.gutter.debug",
+                    "when": "editorLineNumber in jetcode.ide.gutter.mainLines",
+                    "group": "1_jetcode@1"
+                },
+                {
+                    "command": "jetcode.ide.gutter.super",
+                    "when": "editorLineNumber in jetcode.ide.gutter.superLines",
+                    "group": "1_jetcode@2"
+                },
+                {
+                    "command": "jetcode.ide.gutter.implement",
+                    "when": "editorLineNumber in jetcode.ide.gutter.implementLines",
+                    "group": "1_jetcode@3"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "jetcode.ide.gutter.run",
+                    "when": "false"
+                },
+                {
+                    "command": "jetcode.ide.gutter.debug",
+                    "when": "false"
+                },
+                {
+                    "command": "jetcode.ide.gutter.super",
+                    "when": "false"
+                },
+                {
+                    "command": "jetcode.ide.gutter.implement",
+                    "when": "false"
+                },
+                {
+                    "command": "jetcode.ide.fileChanges",
+                    "when": "resourceScheme == file && git.openRepositoryCount > 0 && !isInDiffEditor"
+                },
+                {
+                    "command": "jetcode.ide.launch.run",
+                    "when": "jetcode.ide.canLaunch"
+                },
+                {
+                    "command": "jetcode.ide.launch.debug",
+                    "when": "jetcode.ide.canLaunch"
+                },
+                {
+                    "command": "jetcode.ide.launch.choose",
+                    "when": "jetcode.ide.canLaunch"
+                },
+                {
+                    "command": "jetcode.ide.launch.parameters",
+                    "when": "jetcode.ide.canLaunch"
+                },
+                {
+                    "command": "jetcode.ide.launch.configure",
+                    "when": "jetcode.ide.canLaunch"
+                }
+            ],
+            "editor/title": [
+                {
+                    "command": "jetcode.ide.fileChanges",
+                    "when": "resourceScheme == file && git.openRepositoryCount > 0 && !isInDiffEditor",
+                    "group": "navigation@90"
+                }
+            ]
         }
-      ],
-      "commandPalette": [
-        {
-          "command": "jetcode.ide.gutter.run",
-          "when": "false"
-        },
-        {
-          "command": "jetcode.ide.gutter.debug",
-          "when": "false"
-        },
-        {
-          "command": "jetcode.ide.gutter.super",
-          "when": "false"
-        },
-        {
-          "command": "jetcode.ide.gutter.implement",
-          "when": "false"
-        },
-        {
-          "command": "jetcode.ide.fileChanges",
-          "when": "resourceScheme == file && git.openRepositoryCount > 0 && !isInDiffEditor"
-        },
-        {
-          "command": "jetcode.ide.launch.run",
-          "when": "jetcode.ide.canLaunch"
-        },
-        {
-          "command": "jetcode.ide.launch.debug",
-          "when": "jetcode.ide.canLaunch"
-        },
-        {
-          "command": "jetcode.ide.launch.choose",
-          "when": "jetcode.ide.canLaunch"
-        },
-        {
-          "command": "jetcode.ide.launch.parameters",
-          "when": "jetcode.ide.canLaunch"
-        },
-        {
-          "command": "jetcode.ide.launch.configure",
-          "when": "jetcode.ide.canLaunch"
+    },
+    "scripts": {
+        "build": "node esbuild.mjs",
+        "typecheck": "tsc --noEmit",
+        "package": "npm run typecheck && npm run build && node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/",
+        "test": "npm run typecheck && npm run build && node --test test/*.cjs"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.43",
+        "@types/vscode": "^1.90.0",
+        "esbuild": "^0.28.2",
+        "typescript": "^7.1.2"
+    },
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": false
         }
-      ],
-      "editor/title": [
-        {
-          "command": "jetcode.ide.fileChanges",
-          "when": "resourceScheme == file && git.openRepositoryCount > 0 && !isInDiffEditor",
-          "group": "navigation@90"
-        }
-      ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/saltanovas/vscode-jetcode.git",
+        "directory": "extensions/ide"
     }
-  },
-  "scripts": {
-    "build": "node esbuild.mjs",
-    "typecheck": "tsc --noEmit",
-    "package": "npm run typecheck && npm run build && node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/",
-    "test": "npm run typecheck && npm run build && node --test test/*.cjs"
-  },
-  "devDependencies": {
-    "@types/node": "^20.19.43",
-    "@types/vscode": "^1.90.0",
-    "esbuild": "^0.28.2",
-    "typescript": "^7.1.2"
-  },
-  "capabilities": {
-    "untrustedWorkspaces": {
-      "supported": false
-    }
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/saltanovas/vscode-jetcode.git",
-    "directory": "extensions/ide"
-  }
 }

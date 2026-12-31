@@ -1,51 +1,53 @@
 {
-  "name": "workbench",
-  "displayName": "JetCode Workbench",
-  "description": "Workspace identity and optional launch controls for the Darcula desktop workbench.",
-  "publisher": "jetcode",
-  "version": "0.0.1",
-  "license": "MIT",
-  "engines": {
-    "vscode": "^1.150.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [
-    "onStartupFinished"
-  ],
-  "extensionKind": ["ui"],
-  "contributes": {
-    "configuration": {
-      "title": "JetCode Workbench",
-      "properties": {
-        "jetcode.workbench.manageRenderer": {
-          "type": "boolean",
-          "scope": "application",
-          "default": true,
-          "description": "Keep the local JetCode renderer and Custom CSS and JS Loader imports up to date at startup."
+    "name": "workbench",
+    "displayName": "JetCode Workbench",
+    "description": "Workspace identity and optional launch controls for the Darcula desktop workbench.",
+    "publisher": "jetcode",
+    "version": "0.0.1",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.150.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "extensionKind": [
+        "ui"
+    ],
+    "contributes": {
+        "configuration": {
+            "title": "JetCode Workbench",
+            "properties": {
+                "jetcode.workbench.manageRenderer": {
+                    "type": "boolean",
+                    "scope": "application",
+                    "default": true,
+                    "description": "Keep the local JetCode renderer and Custom CSS and JS Loader imports up to date at startup."
+                }
+            }
         }
-      }
+    },
+    "main": "./src/extension.js",
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        }
+    },
+    "devDependencies": {
+        "jsdom": "^31.3.0"
+    },
+    "scripts": {
+        "build": "node renderer/build.cjs",
+        "sync:dotcmd": "node renderer/build.cjs --sync",
+        "test": "node renderer/build.cjs --check && node --test test/*.cjs",
+        "package": "npm run build && npm test && node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/saltanovas/vscode-jetcode.git",
+        "directory": "extensions/workbench"
     }
-  },
-  "main": "./src/extension.js",
-  "capabilities": {
-    "untrustedWorkspaces": {
-      "supported": true
-    }
-  },
-  "devDependencies": {
-    "jsdom": "^31.3.0"
-  },
-  "scripts": {
-    "build": "node renderer/build.cjs",
-    "sync:dotcmd": "node renderer/build.cjs --sync",
-    "test": "node renderer/build.cjs --check && node --test test/*.cjs",
-    "package": "npm run build && npm test && node ../../scripts/prepare-artifacts.mjs && vsce package --no-dependencies --out ../../artifacts/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/saltanovas/vscode-jetcode.git",
-    "directory": "extensions/workbench"
-  }
 }

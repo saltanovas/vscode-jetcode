@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
-import { UsageCounts, UsageDecorations } from './usages/hints';
 import { gitApi, watchCheckouts } from './git/api';
-import { showCommitFiles } from './git/commitFiles';
 import { LineBlame } from './git/blame';
 import { registerFileChanges } from './git/changes';
+import { showCommitFiles } from './git/commitFiles';
 import { activateGutter } from './java/gutter';
 import { activateJavaLaunch } from './java/launch';
+import { UsageCounts, UsageDecorations } from './usages/hints';
 import { CountHover, CountNavigation, showImplementations, showReferences } from './usages/nav';
 
 export function activate(ctx: vscode.ExtensionContext): void {
@@ -14,16 +14,16 @@ export function activate(ctx: vscode.ExtensionContext): void {
     const blame = new LineBlame(log);
     const decorations = new UsageDecorations(counts, blame);
     registerFileChanges(ctx);
-    void gitApi().then(api => {
-        if (api) ctx.subscriptions.push(watchCheckouts(api, () => counts.clear(true)));
-    }).catch(error => log.debug('Git checkout tracking unavailable', error));
+    void gitApi()
+        .then((api) => {
+            if (api) ctx.subscriptions.push(watchCheckouts(api, () => counts.clear(true)));
+        })
+        .catch((error) => log.debug('Git checkout tracking unavailable', error));
     const updateLaunch = activateJavaLaunch(ctx);
     // Git and hints are independent. Wait for a visible Java document before
     // registering gutter listeners, decorations or CodeLens providers.
     const startJava = (editors: readonly vscode.TextEditor[]) => {
-        if (!editors.some(({ document }) =>
-            document.languageId === 'java' && document.uri.scheme === 'file'
-        )) return;
+        if (!editors.some(({ document }) => document.languageId === 'java' && document.uri.scheme === 'file')) return;
         waiting.dispose();
         activateGutter(ctx, updateLaunch);
     };
@@ -58,11 +58,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
         vscode.commands.registerCommand('jetcode.ide.usages.refreshCounts', () => counts.clear()),
         vscode.commands.registerCommand('jetcode.ide.usages.toggleHints', async () => {
             const cfg = vscode.workspace.getConfiguration('jetcode.ide.usages');
-            await cfg.update(
-                'enabled',
-                !cfg.get<boolean>('enabled', true),
-                vscode.ConfigurationTarget.Global,
-            );
+            await cfg.update('enabled', !cfg.get<boolean>('enabled', true), vscode.ConfigurationTarget.Global);
         }),
 
         vscode.workspace.onDidSaveTextDocument((doc) => counts.invalidate(doc)),

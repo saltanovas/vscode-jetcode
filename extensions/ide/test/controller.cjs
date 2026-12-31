@@ -202,7 +202,9 @@ test('scrolling reuses existing counts and searches only the settled viewport', 
         executeCommand(id, uri, pos) {
             if (id === 'vscode.executeDocumentSymbolProvider')
                 return [0, 1, 2].map((line) => ({
-                    name: 'm' + line, kind: 5, selectionRange: { start: { line, character: 0 } },
+                    name: 'm' + line,
+                    kind: 5,
+                    selectionRange: { start: { line, character: 0 } },
                 }));
             searches.push(pos.line);
             return [];
@@ -238,7 +240,9 @@ test('a pending lookup cannot start the next queued search during a scroll', asy
         executeCommand(id) {
             if (id === 'vscode.executeDocumentSymbolProvider')
                 return [0, 1].map((line) => ({
-                    name: 'm' + line, kind: 5, selectionRange: { start: { line, character: 0 } },
+                    name: 'm' + line,
+                    kind: 5,
+                    selectionRange: { start: { line, character: 0 } },
                 }));
             return new Promise((resolve) => pending.push(resolve));
         },
@@ -265,7 +269,7 @@ test('saving a caller refreshes cached zero counts in other documents', async (t
             if (id === 'vscode.executeDocumentSymbolProvider')
                 return [{ name: 'method', kind: 5, selectionRange: { start: { line: 0, character: 5 } } }];
             searches++;
-            return searches === 1 ? [] : [{ uri: "caller" }];
+            return searches === 1 ? [] : [{ uri: 'caller' }];
         },
     };
     const counts = new (load('src/usages/hints.ts', v).UsageCounts)();
@@ -327,7 +331,7 @@ test('Java targets work without Workbench and persist across tabs and restarts',
     v.workspace.getWorkspaceFolder = () => ({ name: 'demo', uri: doc.uri });
     v.workspace.onDidChangeWorkspaceFolders = v.workspace.onDidDeleteFiles = () => ({});
     v.workspace.onDidChangeConfiguration = () => ({});
-    v.extensions = { getExtension: id => id === 'jetcode.workbench' ? undefined : {} };
+    v.extensions = { getExtension: (id) => (id === 'jetcode.workbench' ? undefined : {}) };
     v.Uri = { parse: () => doc.uri, file: () => doc.uri };
     v.commands = {
         registerCommand: (id, fn) => {
@@ -344,7 +348,10 @@ test('Java targets work without Workbench and persist across tabs and restarts',
         subscriptions: [],
         workspaceState: { get: (k) => saved.get(k), update: (k, value) => saved.set(k, value) },
     };
-    v.debug = { onDidStartDebugSession: () => ({}), startDebugging: (_folder, c, options) => launches.push([c.args, c.vmArgs, options.noDebug]) };
+    v.debug = {
+        onDidStartDebugSession: () => ({}),
+        startDebugging: (_folder, c, options) => launches.push([c.args, c.vmArgs, options.noDebug]),
+    };
     const activate = load('src/java/launch.ts', v).activateJavaLaunch;
     v.workspace.workspaceFolders = [{ uri: doc.uri, name: 'demo' }];
     v.workspace.findFiles = async () => [];
@@ -378,10 +385,7 @@ test('Java targets work without Workbench and persist across tabs and restarts',
     v.workspace.getConfiguration = (section) => (section === 'launch' ? { get: () => [config] } : get());
     await actions['jetcode.ide.launch.choose']();
     assert.equal(launches.length, 3);
-    first(
-        { languageId: 'java', uri: { scheme: 'file', path: '/B.java', toString: () => 'file:///B.java' } },
-        0,
-    );
+    first({ languageId: 'java', uri: { scheme: 'file', path: '/B.java', toString: () => 'file:///B.java' } }, 0);
     assert.equal(saved.get('titlebar.javaMain').config, 'With args');
     v.window.showInputBox = async () => undefined;
     await actions['jetcode.ide.launch.parameters']();
@@ -398,7 +402,12 @@ test('Java launch controls follow project markers without starting a language se
     const { v, doc } = setup();
     let published, enabled, started, choose;
     const actions = {};
-    v.debug = { onDidStartDebugSession(fn) { started = fn; return event(); } };
+    v.debug = {
+        onDidStartDebugSession(fn) {
+            started = fn;
+            return event();
+        },
+    };
     let rootsChanged, resolveScan;
     const event = () => ({ dispose() {} });
     v.workspace = {
@@ -407,30 +416,46 @@ test('Java launch controls follow project markers without starting a language se
         getConfiguration: () => ({ get: (_, fallback) => fallback }),
         onDidChangeConfiguration: event,
         onDidDeleteFiles: event,
-        onDidChangeWorkspaceFolders(fn) { rootsChanged = fn; return event(); },
+        onDidChangeWorkspaceFolders(fn) {
+            rootsChanged = fn;
+            return event();
+        },
         findFiles: (glob, _, limit) => {
             assert.match(glob, /pom\.xml/);
             assert.ok(!glob.includes('**'));
             assert.equal(limit, 1);
-            return new Promise(resolve => { resolveScan = resolve; });
+            return new Promise((resolve) => {
+                resolveScan = resolve;
+            });
         },
     };
-    v.commands = { registerCommand(id,fn) {
-        actions[id] = fn;
-        if (id === 'jetcode.ide.launch.choose') choose = fn;
-        return event();
-    }, executeCommand(id,key,value) {
-        if (id === 'java.execute.workspaceCommand') return [];
-        assert.equal(id,'setContext');
-        assert.equal(key,'jetcode.ide.canLaunch');
-        enabled = value;
-    }};
-    const workbench = {activate: async () => ({registerLaunchProvider: () => ({
-        update(state) { published = state; }, dispose() {},
-    })})};
-    v.extensions = { getExtension: id => id === 'jetcode.workbench' ? workbench : { activate: assert.fail } };
+    v.commands = {
+        registerCommand(id, fn) {
+            actions[id] = fn;
+            if (id === 'jetcode.ide.launch.choose') choose = fn;
+            return event();
+        },
+        executeCommand(id, key, value) {
+            if (id === 'java.execute.workspaceCommand') return [];
+            assert.equal(id, 'setContext');
+            assert.equal(key, 'jetcode.ide.canLaunch');
+            enabled = value;
+        },
+    };
+    const workbench = {
+        activate: async () => ({
+            registerLaunchProvider: () => ({
+                update(state) {
+                    published = state;
+                },
+                dispose() {},
+            }),
+        }),
+    };
+    v.extensions = { getExtension: (id) => (id === 'jetcode.workbench' ? workbench : { activate: assert.fail }) };
     const update = load('src/java/launch.ts', v).activateJavaLaunch({
-        subscriptions: [], workspaceState: { get: () => undefined },
+        subscriptions: [],
+        workspaceState: { get: () => undefined },
     });
     resolveScan([doc.uri]);
     await tick();
@@ -446,7 +471,7 @@ test('Java launch controls follow project markers without starting a language se
     assert.equal(published.parameters, undefined);
     started({ type: 'java', configuration: { name: 'Sample', request: 'launch' } });
     assert.equal(published.run, 'jetcode.ide.launch.run');
-    v.window.showQuickPick = async rows => {
+    v.window.showQuickPick = async (rows) => {
         assert.match(rows[0].label, /FixtureLayoutTest/);
         return rows[0];
     };
@@ -458,19 +483,28 @@ test('Java launch controls follow project markers without starting a language se
     const runs = [];
     v.commands.executeCommand = (id, ...args) => {
         if (id === 'vscode.testing.getTestsInFile')
-            return ['one','two'].map(name => ['java', 'demo', 'demo@pkg.Suite#' + name]);
+            return ['one', 'two'].map((name) => ['java', 'demo', 'demo@pkg.Suite#' + name]);
         if (id === 'vscode.runTestsById') return runs.push(args);
         return originalCommand(id, ...args);
     };
-    for (const name of ['one','two']) {
-        started({type:'java', configuration:{name:'Launch Java Tests - ' + name, args:'-test pkg.Suite:' + name}});
+    for (const name of ['one', 'two']) {
+        started({
+            type: 'java',
+            configuration: { name: 'Launch Java Tests - ' + name, args: '-test pkg.Suite:' + name },
+        });
     }
     await tick();
-    assert.deepEqual(published.recent.map(r => r.label), ['two','one']);
+    assert.deepEqual(
+        published.recent.map((r) => r.label),
+        ['two', 'one'],
+    );
     actions[published.recent[1].command]();
     actions[published.run]();
     actions[published.debug]();
-    assert.deepEqual(runs, [[2,'java\0demo\0demo@pkg.Suite#one'], [4,'java\0demo\0demo@pkg.Suite#one']]);
+    assert.deepEqual(runs, [
+        [2, 'java\0demo\0demo@pkg.Suite#one'],
+        [4, 'java\0demo\0demo@pkg.Suite#one'],
+    ]);
     v.workspace.findFiles = originalFind;
     v.commands.executeCommand = originalCommand;
     rootsChanged();
@@ -481,7 +515,7 @@ test('Java launch controls follow project markers without starting a language se
     await tick();
     assert.equal(enabled, false);
     assert.equal(published, undefined);
-    v.extensions.getExtension = id => id === 'redhat.java' ? undefined : {};
+    v.extensions.getExtension = (id) => (id === 'redhat.java' ? undefined : {});
     v.workspace.findFiles = assert.fail;
     rootsChanged();
     assert.equal(enabled, false);
@@ -490,19 +524,22 @@ test('Java launch controls follow project markers without starting a language se
 test('checkout tracking ignores status updates and releases closed repositories', () => {
     const { EventEmitter } = require('node:events');
     const events = new EventEmitter();
-    const event = name => fn => {
+    const event = (name) => (fn) => {
         events.on(name, fn);
         return { dispose: () => events.off(name, fn) };
     };
-    const Disposable = { from: (...items) => ({ dispose: () => items.forEach(item => item.dispose()) }) };
+    const Disposable = { from: (...items) => ({ dispose: () => items.forEach((item) => item.dispose()) }) };
     const { watchCheckouts } = load('src/git/api.ts', { Disposable });
     const repo = { state: { HEAD: { name: 'main' }, onDidChange: event('change') } };
     let changes = 0;
-    const sub = watchCheckouts({
-        repositories: [repo],
-        onDidOpenRepository: event('open'),
-        onDidCloseRepository: event('close'),
-    }, () => changes++);
+    const sub = watchCheckouts(
+        {
+            repositories: [repo],
+            onDidOpenRepository: event('open'),
+            onDidCloseRepository: event('close'),
+        },
+        () => changes++,
+    );
     events.emit('change');
     assert.equal(changes, 0);
     repo.state.HEAD.name = 'feature';
@@ -522,39 +559,47 @@ test('checkout tracking ignores status updates and releases closed repositories'
 test('changed files keep the exact path and status apart from the searchable label', () => {
     const { changedFileItems } = load('src/git/commitFiles.ts', { ThemeIcon: class {} });
     const files = changedFileItems('M\0a/b/c/Foo.java\0D\0other/Foo.java\0A\0New file\0');
-    assert.deepEqual(files.map(f => [f.label, f.description, f.status]), [
-        ['Foo.java', 'a/b/c', 'M'], ['Foo.java', 'other', 'D'], ['New file', '', 'A'],
-    ]);
+    assert.deepEqual(
+        files.map((f) => [f.label, f.description, f.status]),
+        [
+            ['Foo.java', 'a/b/c', 'M'],
+            ['Foo.java', 'other', 'D'],
+            ['New file', '', 'A'],
+        ],
+    );
     assert.equal(files[0].path, 'a/b/c/Foo.java');
 });
 
 test('JUnit recents resolve specific tests without reusing the latest launch', async () => {
-    const paths = ['one', 'two'].map(name => ['java', 'demo', 'demo@pkg.Suite#' + name]);
-    const {resolveTestId} = load('src/java/testTarget.ts', {
-        workspace: {findFiles: async () => ['Suite.java']},
-        commands: {executeCommand: async () => paths},
+    const paths = ['one', 'two'].map((name) => ['java', 'demo', 'demo@pkg.Suite#' + name]);
+    const { resolveTestId } = load('src/java/testTarget.ts', {
+        workspace: { findFiles: async () => ['Suite.java'] },
+        commands: { executeCommand: async () => paths },
     });
     assert.equal(await resolveTestId('-port 5000 -test pkg.Suite:one', 'demo'), paths[0].join('\0'));
-    assert.equal(await resolveTestId(['-test','pkg.Suite:two'], 'demo'), paths[1].join('\0'));
+    assert.equal(await resolveTestId(['-test', 'pkg.Suite:two'], 'demo'), paths[1].join('\0'));
     assert.equal(await resolveTestId('-test pkg.Suite:two', 'other'), undefined);
     assert.equal(await resolveTestId('-classNames pkg.Suite pkg.Other'), undefined);
 });
 
-test('Java class runs resolve separate IDs from runner files, including quoted paths', async t => {
+test('Java class runs resolve separate IDs from runner files, including quoted paths', async (t) => {
     const fs = require('node:fs');
     const path = require('node:path');
     const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'java tests '));
-    t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
     const names = ['ConfigurationLoaderTest', 'BpmnFormatterTest'];
-    const {resolveTestId} = load('src/java/testTarget.ts', {
-        workspace: {findFiles: async glob => [path.basename(glob, '.java')]},
-        commands: {executeCommand: async (_, name) => [['java', 'demo', 'demo@pkg.' + name]]},
+    const { resolveTestId } = load('src/java/testTarget.ts', {
+        workspace: { findFiles: async (glob) => [path.basename(glob, '.java')] },
+        commands: { executeCommand: async (_, name) => [['java', 'demo', 'demo@pkg.' + name]] },
     });
     function resolve(name, i) {
         const file = path.join(dir, 'testNames' + i + '.txt');
         fs.writeFileSync(file, 'pkg.' + name + '\r\n');
         return resolveTestId('-testNameFile "' + file + '" -port 5000', 'demo');
     }
-    assert.deepEqual(await Promise.all(names.map(resolve)), names.map(name => 'java\0demo\0demo@pkg.' + name));
+    assert.deepEqual(
+        await Promise.all(names.map(resolve)),
+        names.map((name) => 'java\0demo\0demo@pkg.' + name),
+    );
     assert.equal(await resolve('One\nTwo', 3), undefined);
 });

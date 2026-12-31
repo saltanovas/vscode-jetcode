@@ -4,12 +4,12 @@ JetCode brings a JetBrains-inspired interface, Java navigation and Git tools to 
 
 ![JetCode in VS Code with the Orchard project, Git branch, Java run target and Darcula IntelliJ editor](extensions/jetcode/images/workbench.png)
 
-| Extension | What it adds |
-| --- | --- |
-| [Themes](extensions/themes) | A collection of JetBrains-inspired colour themes. Currently includes Darcula IntelliJ only. |
-| [Icons](extensions/icons) | File, folder and workbench icons |
-| [Workbench](extensions/workbench) | Custom CSS and JavaScript for a JetBrains-style title bar, status bar and Command Palette |
-| [IDE](extensions/ide) | Inline usage counts, Git blame and Java run targets that persist across tabs |
+| Extension                         | What it adds                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| [Themes](extensions/themes)       | A collection of JetBrains-inspired colour themes. Currently includes Darcula IntelliJ only. |
+| [Icons](extensions/icons)         | File, folder and workbench icons                                                            |
+| [Workbench](extensions/workbench) | Custom CSS and JavaScript for a JetBrains-style title bar, status bar and Command Palette   |
+| [IDE](extensions/ide)             | Inline usage counts, Git blame and Java run targets that persist across tabs                |
 
 ## Install locally
 
@@ -28,11 +28,11 @@ If upgrading from older IDs, disable the previous extensions and change IDE sett
 
 ## Set up VS Code
 
-| Preference | Selection |
-| --- | --- |
-| Color Theme | Darcula IntelliJ |
-| File Icon Theme | JetCode Files |
-| Product Icon Theme | JetCode Icons |
+| Preference         | Selection        |
+| ------------------ | ---------------- |
+| Color Theme        | Darcula IntelliJ |
+| File Icon Theme    | JetCode Files    |
+| Product Icon Theme | JetCode Icons    |
 
 For layout changes beyond VS Code’s theme settings, install [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css) and follow the [Workbench setup](extensions/workbench/README.md). For Java support, see the [IDE requirements](extensions/ide/README.md).
 

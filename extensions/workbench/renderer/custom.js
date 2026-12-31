@@ -14,13 +14,23 @@ try {
     footer.className = 'dc-palette-footer';
     footer.hidden = true; // Visible only under the theme's Quick Access selectors.
     footer.setAttribute('aria-hidden', 'true');
-    const prefixes = [['>', 'Commands'], ['@', 'File symbols'], ['#', 'Workspace symbols'], [':', 'Line']];
+    const prefixes = [
+        ['>', 'Commands'],
+        ['@', 'File symbols'],
+        ['#', 'Workspace symbols'],
+        [':', 'Line'],
+    ];
     function setHints(mode) {
         if (footer.dataset.mode === mode) return;
         footer.dataset.mode = mode;
         footer.replaceChildren();
-        const hints = mode === 'actions' ? [['↵', document.createElement('span')], ['esc', 'Close']]
-            : prefixes;
+        const hints =
+            mode === 'actions'
+                ? [
+                      ['↵', document.createElement('span')],
+                      ['esc', 'Close'],
+                  ]
+                : prefixes;
         for (const [key, label] of hints) {
             const cap = document.createElement('kbd');
             cap.textContent = key;
@@ -63,8 +73,7 @@ try {
         observer.observe(input, { attributeFilter: ['aria-activedescendant', 'placeholder'] });
         const list = widget.querySelector('.quick-input-list');
         // Observe row metadata only. Icons and highlighted text change on every keystroke.
-        if (list)
-            observer.observe(list, { subtree: true, attributeFilter: ['aria-setsize', 'aria-posinset'] });
+        if (list) observer.observe(list, { subtree: true, attributeFilter: ['aria-setsize', 'aria-posinset'] });
         update();
     }
 
@@ -136,9 +145,13 @@ try {
         const element = event.target;
         const previous = element.style.cursor;
         element.style.cursor = 'pointer';
-        element.addEventListener('mouseleave', () => {
-            element.style.cursor = previous;
-        }, { once: true });
+        element.addEventListener(
+            'mouseleave',
+            () => {
+                element.style.cursor = previous;
+            },
+            { once: true },
+        );
     }
 
     // Recheck on press because Monaco recycles glyphs while scrolling.
@@ -150,8 +163,14 @@ try {
         event.stopImmediatePropagation();
         const { link, clientX, clientY } = action;
         const press = new MouseEvent('mousedown', {
-            bubbles: true, cancelable: true, view: window,
-            button: 0, buttons: 1, detail: 1, clientX, clientY,
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            button: 0,
+            buttons: 1,
+            detail: 1,
+            clientX,
+            clientY,
         });
         link.dispatchEvent(press);
     }
@@ -173,7 +192,8 @@ try {
     const actionPrefix = 'jetcode.workbench.title.';
     const branchId = 'status.scm.0';
     // A branch, protected branch, tag, detached commit or running checkout.
-    const branchIcons = '[class*="codicon-git-branch"], .codicon-git-commit, .codicon-lock, .codicon-tag, .codicon-loading';
+    const branchIcons =
+        '[class*="codicon-git-branch"], .codicon-git-commit, .codicon-lock, .codicon-tag, .codicon-loading';
     const sourceSelector = `[id="${branchId}"], [id^="${actionPrefix}"]`;
     const runOptions = [
         ...Array.from({ length: 5 }, (_, i) => ['recent' + i, 'play-circle', 'Recent target']),
@@ -194,8 +214,7 @@ try {
     // Ignore cursor, progress, blame and our own mirrored labels.
     function affectsTitle({ type, target, addedNodes, removedNodes }) {
         if (type === 'attributes') return !workbench && target.classList.contains(THEME_CLASS);
-        if (!title || !footer)
-            return containsMatch(addedNodes, '.part.titlebar, .part.statusbar, .monaco-workbench');
+        if (!title || !footer) return containsMatch(addedNodes, '.part.titlebar, .part.statusbar, .monaco-workbench');
         const element = target.nodeType === 1 ? target : target.parentElement;
         if (!footer.contains(element)) return !element?.closest('.dc-title');
         const item = element.closest('.statusbar-item');
@@ -301,7 +320,7 @@ try {
             if (open) menu.querySelector('button:not([hidden])')?.focus();
         });
         menu.addEventListener('keydown', (e) => {
-            const entries = [...menu.children].filter(entry => !entry.hidden);
+            const entries = [...menu.children].filter((entry) => !entry.hidden);
             const index = entries.indexOf(document.activeElement);
             if (e.key === 'Escape' || e.key === 'Tab') {
                 menu.hidePopover();
@@ -441,8 +460,11 @@ try {
         if (available) {
             const target = run.textContent.trim().replace(/^(?:Run|Rerun)(?:\s+|…$)/, '') || 'Select Target';
             setText(options.querySelector('.dc-label'), target);
-            for (const [control, action] of [[options, 'Select target'], [launch.querySelector('.dc-run'), 'Run'],
-                [launch.querySelector('.dc-debug'), 'Debug']]) {
+            for (const [control, action] of [
+                [options, 'Select target'],
+                [launch.querySelector('.dc-run'), 'Run'],
+                [launch.querySelector('.dc-debug'), 'Debug'],
+            ]) {
                 control.title = action + ' ' + target;
                 control.setAttribute('aria-label', control.title);
             }

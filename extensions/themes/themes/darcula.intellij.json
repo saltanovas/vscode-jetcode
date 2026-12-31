@@ -292,9 +292,9 @@
         "settings.numberInputBorder": "#646464",
         "settings.textInputBackground": "#45494a",
         "settings.textInputBorder": "#646464",
-        "welcomePage.background": "#3c3f41",
-        "welcomePage.tileBackground": "#4c5052",
-        "welcomePage.tileHoverBackground": "#5c6164"
+        "welcomePage.background": "#2b2b2b",
+        "welcomePage.tileBackground": "#353739",
+        "welcomePage.tileHoverBackground": "#404346"
     },
 
     // TextMate rules are order-sensitive.

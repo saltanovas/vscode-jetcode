@@ -1058,6 +1058,12 @@
     }
 }
 
+/* Soften the Welcome frame without changing keyboard focus on links and buttons. */
+.gettingStartedContainer:focus-visible,
+.gettingStartedContainer.focus-outline-rounded:focus-visible::after {
+    outline-color: var(--dc-divider) !important;
+}
+
 /* styles/tabs.css */
 /* Tabs keep their action slot so hovering never shifts the file name. */
 .part.editor .tabs-container > .tab:not(.sticky) {

@@ -71,3 +71,9 @@
         border-radius: var(--dc-radius-sm);
     }
 }
+
+/* Soften the Welcome frame without changing keyboard focus on links and buttons. */
+.gettingStartedContainer:focus-visible,
+.gettingStartedContainer.focus-outline-rounded:focus-visible::after {
+    outline-color: var(--dc-divider) !important;
+}

@@ -75,8 +75,7 @@
     }
 }
 
-/* Reserve the two extra pixels on each bar from the first themed layout.
-   Neither rule waits for an extension or a mirrored status item. */
+/* Reserve extra title bar space from the first themed layout. */
 :scope.mac.floating-panels {
     --bar-expansion: var(--dc-space-half);
     .split-view-container {
@@ -87,11 +86,6 @@
         }
         > .visible:has(> .part.titlebar) ~ .visible:not(:has(> .part.statusbar)) {
             margin-top: var(--bar-expansion);
-        }
-        > .visible > .part.statusbar {
-            margin-top: calc(-1 * var(--bar-expansion));
-            padding-block: 3px;
-            height: calc(100% + var(--bar-expansion)) !important;
         }
     }
 }

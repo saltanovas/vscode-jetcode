@@ -5,6 +5,14 @@
     }
 }
 .part.statusbar {
+    /* Floating panels add unequal vertical insets. Centre within the full bar. */
+    padding-block: 0 !important;
+    align-items: stretch;
+    > .items-container > .statusbar-item {
+        display: flex;
+        align-items: center;
+        line-height: 1;
+    }
     font-variant-numeric: tabular-nums;
     .statusbar-item[data-dc-quiet] {
         display: none !important;
@@ -15,6 +23,8 @@
         margin-inline: 0 !important;
     }
     .statusbar-item-label {
+        min-width: 0;
+        align-items: center;
         font-family: var(--dc-family);
         font-weight: var(--dc-weight);
         font-size: var(--dc-compact) !important;
@@ -28,6 +38,9 @@
         .codicon { letter-spacing: normal; }
     }
     .statusbar-item-label .codicon {
+        display: inline-flex;
+        align-items: center;
+        line-height: 1;
         font-size: var(--dc-status-icon) !important;
     }
     .statusbar-item-label:is([data-dc-compact], [data-dc-problems], [data-dc-icon]) {
@@ -38,7 +51,7 @@
     }
     .statusbar-item-label[data-dc-compact]::after,
     [data-dc-problems] [data-dc-count]::after {
-        font: var(--dc-weight) var(--dc-compact) var(--dc-family);
+        font: var(--dc-weight) var(--dc-compact)/1 var(--dc-family);
         font-variant-numeric: tabular-nums;
     }
     [id='status.editor.selection'] .statusbar-item-label {
@@ -65,8 +78,6 @@
         display: none !important;
     }
     [data-dc-problems] .codicon[data-dc-count] {
-        display: inline-flex;
-        align-items: center;
         gap: var(--dc-space);
         margin-inline: var(--dc-space);
     }

@@ -22,7 +22,6 @@
 - [ ] Align terminal tabs, session indicators and panel actions.
 - [ ] Make notifications more compact while keeping actions easy to reach.
 - [ ] Investigate consistent spacing for menu icons, labels, separators and shortcuts where VS Code permits styling.
-- [ ] Prototype an empty editor view with recent projects and common shortcuts.
 - [ ] Consolidate typography, spacing, radii and colours into shared design tokens for future themes.
 
 ### Debugging and editor tools

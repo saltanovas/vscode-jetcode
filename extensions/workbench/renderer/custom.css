@@ -112,12 +112,10 @@
         font-weight: 700;
         color: #eceef0;
     }
-    .dc-title .dc-project {
-        flex-shrink: 0;
-        max-width: 53%;
-    }
-    .dc-title .dc-project:has(+ [hidden]) {
-        max-width: 100%;
+    /* Let both names ellipsize while keeping their icons and menus reachable. */
+    .dc-workspace > button {
+        flex: 0 1 auto;
+        min-width: 4em;
     }
     .dc-monogram {
         display: grid;
@@ -172,15 +170,12 @@
     .titlebar-left {
         /* Keep history beside the workspace controls, even on short branches. */
         flex: 0 1 max-content !important;
-        max-width: 42vw;
+        max-width: none;
         /* Reserve the window buttons' space while the project label loads. */
         min-width: var(--window-controls);
-        @media (max-width: 610px) {
-            flex-basis: var(--window-controls) !important;
-        }
     }
     .titlebar-right {
-        flex: 1 1 0 !important;
+        flex: 1 0 auto !important;
     }
     /* Keep native back and forward actions and the window drag region. */
     .titlebar-center .action-item:is(.agent-status-container, .command-center-center),
@@ -199,12 +194,6 @@
         max-width: min(185px, 17vw);
     }
     @media (max-width: 1100px) {
-        .dc-workspace .dc-branch {
-            display: none;
-        }
-        .dc-title .dc-project {
-            max-width: 100%;
-        }
         .titlebar-right .action-item:has(.codicon-configure-layout-icon) {
             display: none !important;
         }
@@ -222,11 +211,7 @@
             display: none !important;
         }
     }
-    @media (max-width: 610px) {
-        .dc-title.dc-workspace {
-            display: none;
-        }
-    }
+
 }
 
 .part.titlebar .dc-launch {
@@ -322,11 +307,9 @@
 }
 
 /* styles/statusbar.css */
-/* Keep the branch action available to the title bar and on narrow windows. */
-@media (min-width: 1101px) {
-    .part.statusbar .statusbar-item[data-dc-mirrored] {
-        display: none !important;
-    }
+/* The title bar now keeps its branch action at every width. */
+.part.statusbar .statusbar-item[data-dc-mirrored] {
+    display: none !important;
 }
 .part.statusbar {
     /* Floating panels add unequal vertical insets. Centre within the full bar. */

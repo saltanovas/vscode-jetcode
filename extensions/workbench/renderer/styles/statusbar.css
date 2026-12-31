@@ -1,8 +1,6 @@
-/* Keep the branch action available to the title bar and on narrow windows. */
-@media (min-width: 1101px) {
-    .part.statusbar .statusbar-item[data-dc-mirrored] {
-        display: none !important;
-    }
+/* The title bar now keeps its branch action at every width. */
+.part.statusbar .statusbar-item[data-dc-mirrored] {
+    display: none !important;
 }
 .part.statusbar {
     /* Floating panels add unequal vertical insets. Centre within the full bar. */

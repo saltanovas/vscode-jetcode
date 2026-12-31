@@ -9,9 +9,6 @@
 - [ ] Distinguish Java source, resource, test and generated-source folders in Explorer.
 - [ ] Audit missing icons for build tools and configuration files using sample projects.
 - [ ] Check that Git and problem badges remain legible on selected and hovered rows.
-- [ ] Check icon alignment at default and fractional zoom across displays.
-- [ ] Add light variants for file and product icons.
-- [ ] Generate both README galleries from the shipped icon assets.
 
 ## JetCode Workbench
 
@@ -20,9 +17,7 @@
 - [ ] Revisit the dark window frame. Preserve the wider title-bar-coloured divider, rounded panels and distinct active tabs while reducing the boxed-in feeling.
 - [ ] Apply shared typography and spacing to Settings and extension details.
 - [ ] Align terminal tabs, session indicators and panel actions.
-- [ ] Make notifications more compact while keeping actions easy to reach.
 - [ ] Investigate consistent spacing for menu icons, labels, separators and shortcuts where VS Code permits styling.
-- [ ] Consolidate typography, spacing, radii and colours into shared design tokens for future themes.
 
 ### Debugging and editor tools
 
@@ -43,10 +38,3 @@
 - [ ] Prototype Recent Locations with code previews and navigation back to the edit.
 - [ ] Add a Related Files action to switch between interfaces, implementations and tests.
 - [ ] Investigate showing grouped Find Usages results in the current window without opening a tab.
-
-### Run and debug
-
-- [ ] Run individual Java tests and test classes from the gutter.
-- [ ] List recent run configurations and make targets and arguments editable from the picker.
-- [ ] Add a rerun action that repeats the previous execution after switching files.
-- [ ] Let users choose between multiple launch providers when several are available.

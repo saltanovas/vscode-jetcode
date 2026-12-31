@@ -1,10 +1,21 @@
-/* VS Code measures virtual rows for both toasts and the notification centre. */
-:scope > .notifications-toasts :is(.notifications-list-container, .notification-toast, .monaco-scrollable-element, .monaco-list, .monaco-list-row) {
+/* The toast owns the native border. Clip the list to that same edge. */
+:scope > .notifications-toasts .notification-toast {
     border-radius: var(--dc-radius-lg) !important;
+    overflow: clip;
+
+    .notifications-list-container {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
 }
-:scope > .notifications-toasts .notifications-list-container,
+:scope > .notifications-toasts .notification-toast,
 :scope > .notifications-center {
     box-shadow: var(--dc-shadow) !important;
+}
+
+/* Keep the card hover subtler than its actions. */
+:scope .notifications-list-container .monaco-list-row:hover:not(.focused, .selected) {
+    background-color: color-mix(in srgb, var(--dc-hover) 40%, transparent) !important;
 }
 
 /* Share the title bar's focus colour. VS Code still draws and places the outline. */
@@ -40,18 +51,20 @@
     .notification-list-item-details-row {
         padding-left: var(--severity-width);
     }
-    /* A 24px target, with room for the focus outline inside the clipped container. */
-    .notification-list-item-buttons-container {
-        > :is(.monaco-button, .monaco-button-dropdown) {
-            margin: 3px;
-            border-radius: var(--dc-radius-sm);
-        }
-        .monaco-text-button {
-            padding: 3px var(--dc-space-2);
-            font: var(--dc-medium) var(--dc-small)/16px var(--dc-family);
-        }
-        .monaco-dropdown-button {
-            padding: 3px 5px;
-        }
+}
+
+/* Keep dialog and notification actions the same size. */
+:scope .monaco-dialog-box > .dialog-buttons-row > .dialog-buttons,
+:scope .notifications-list-container .notification-list-item .notification-list-item-buttons-container {
+    > :is(.monaco-button, .monaco-button-dropdown) {
+        margin: 3px;
+        border-radius: var(--dc-radius-sm);
+    }
+    .monaco-text-button {
+        padding: 3px var(--dc-space-2);
+        font: var(--dc-medium) var(--dc-small)/16px var(--dc-family);
+    }
+    .monaco-dropdown-button {
+        padding: 3px 5px;
     }
 }

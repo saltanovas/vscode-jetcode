@@ -11,6 +11,7 @@
         "install:local": "npm run package && node scripts/install.mjs"
     },
     "devDependencies": {
-        "@vscode/vsce": "^4.1.1"
+        "@vscode/vsce": "^4.1.1",
+        "prettier": "3.10.3"
     }
 }

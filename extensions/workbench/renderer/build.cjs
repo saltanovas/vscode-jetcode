@@ -1,6 +1,6 @@
 // The loader embeds one stylesheet and one script. Build both from their sources.
 //   node renderer/build.cjs            write custom.css and custom.js
-//   node renderer/build.cjs --check    fail if they, or the dotcmd stylesheet, are out of date
+//   node renderer/build.cjs --check    fail if they are out of date, warn if the dotcmd stylesheet is
 //   node renderer/build.cjs --sync     copy the dotcmd stylesheet from its checkout, then build
 const fs = require('node:fs');
 const path = require('node:path');
@@ -100,10 +100,11 @@ for (const [file, content] of Object.entries(bundles())) {
     else if (!fs.existsSync(local(file)) || fs.readFileSync(local(file), 'utf8') !== content)
         throw Error(`${file} is out of date. Run npm run build`);
 }
+// Only a warning, because the result depends on another repository.
 // Without a dotcmd checkout next to this one there is nothing to compare with.
 if (
     mode === '--check' &&
     fs.existsSync(dotcmdSource) &&
     fs.readFileSync(dotcmdSource, 'utf8') !== fs.readFileSync(dotcmdCopy, 'utf8')
 )
-    throw Error('styles/dotcmd.css differs from dotcmd. Run npm run sync:dotcmd');
+    console.warn('Warning: styles/dotcmd.css differs from dotcmd. Run npm run sync:dotcmd');

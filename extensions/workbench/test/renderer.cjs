@@ -154,16 +154,29 @@ const tab = (decoration) => `<div class="part editor"><div class="tabs-container
 test('selected tree icons keep their colour only in the theme', (t) => {
     const { $, root, window } = open(t, {
         extra: `<style>.customview-tree .monaco-list .monaco-list-row.selected .custom-view-tree-node-item>.custom-view-tree-node-item-resourceLabel>.custom-view-tree-node-item-icon.codicon{color:currentColor!important}</style>
-            <div class="customview-tree"><div class="monaco-list"><div class="monaco-list-row selected">
+            <div class="customview-tree"><div class="monaco-list" tabindex="0">
+            <style>.monaco-list:focus .monaco-list-row.selected .codicon { color: var(--vscode-list-activeSelectionIconForeground); }</style>
+            <div class="monaco-list-row selected">
             <div class="custom-view-tree-node-item"><div class="custom-view-tree-node-item-resourceLabel">
             <div class="custom-view-tree-node-item-icon codicon"></div></div></div></div></div></div>`,
     });
     window.eval(bundle);
-    const { selectorText } = $('style').sheet.cssRules[0];
+    const list = $('.monaco-list');
     const icon = $('.custom-view-tree-node-item-icon');
-    assert.equal(icon.matches(selectorText), false);
+    const isRecoloured = () =>
+        [...window.document.styleSheets].map((sheet) => icon.matches(sheet.cssRules[0].selectorText));
+    list.focus();
+    assert.deepEqual(isRecoloured(), [false, false]);
     root.classList.remove(theme.class);
-    assert.equal(icon.matches(selectorText), true);
+    assert.deepEqual(isRecoloured(), [true, true]);
+
+    // VS Code rewrites the list's stylesheet on theme changes.
+    root.classList.add(theme.class);
+    const style = list.querySelector('style');
+    style.textContent = String(style.textContent);
+    list.blur();
+    list.focus();
+    assert.deepEqual(isRecoloured(), [false, false]);
 });
 
 test('compatibility check is silent on known markup', (t) => {

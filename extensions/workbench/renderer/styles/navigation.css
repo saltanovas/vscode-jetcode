@@ -28,6 +28,11 @@
     opacity: 0.76;
 }
 
+/* Icons without a colour of their own follow the text in a selected row. tree-icons.js keeps the others. */
+.customview-tree .monaco-list-row.selected {
+    --vscode-icon-foreground: currentColor;
+}
+
 /* Search sidebar only. Preserve the native red/green Replace preview. */
 .search-view .linematch .findInFileMatch:not(.replace) {
     background-color: color-mix(in srgb, var(--dc-error) 60%, transparent);

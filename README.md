@@ -15,14 +15,13 @@ JetCode brings a JetBrains-inspired interface, Java navigation and Git tools to 
 
 JetCode requires VS Code 1.150 or later. The custom layout was tested on VS Code 1.151.1 on macOS. VS Code updates can change the interface that the CSS and JavaScript rely on.
 
-Use Node.js 24 and npm. With `code` on your PATH, run these commands from the repository root.
+Use Node.js 24 and npm. With `code` on your PATH, run this command from the repository root.
 
 ```sh
-npm ci
-npm run install:local
+make install
 ```
 
-This installs or updates all four extensions. It skips the pack, which resolves its extensions through the Marketplace. To install just one, run `npm run package` and choose its VSIX from `artifacts/` using **Extensions: Install from VSIX**.
+This installs or updates all four extensions, then prints what to reload in VS Code. Without Make, run `npm ci` and `npm run install:local`. It skips the pack, which resolves its extensions through the Marketplace. To install just one, run `npm run package` and choose its VSIX from `artifacts/` using **Extensions: Install from VSIX**.
 
 If upgrading from older IDs, disable the previous extensions and change IDE settings and keybindings to use the `jetcode.ide.` prefix.
 

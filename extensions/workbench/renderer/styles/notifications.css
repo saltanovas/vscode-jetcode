@@ -37,19 +37,22 @@
 
 /* Match the native selectors' specificity so these win through @scope. */
 :scope .notifications-list-container .notification-list-item {
-    --severity-width: calc(var(--dc-icon) + 2 * var(--dc-space));
+    /* The icon margins match VS Code's Modern UI, whose selectors outrank these. */
+    --severity-start: 6px;
+    --severity-end: var(--dc-space-2);
     .notification-list-item-icon {
         flex-basis: var(--dc-icon);
-        margin-inline: var(--dc-space);
+        margin-inline: var(--severity-start) var(--severity-end);
         font-size: var(--dc-icon) !important;
     }
     .notification-list-item-source {
         font: var(--dc-weight) var(--dc-small) var(--dc-family);
         color: var(--dc-muted);
+        margin-left: 0 !important; /* Modern UI indents the source itself. The row does it here. */
     }
     /* Line the source up with the message, past the severity icon. */
     .notification-list-item-details-row {
-        padding-left: var(--severity-width);
+        padding-left: calc(var(--severity-start) + var(--dc-icon) + var(--severity-end));
     }
 }
 

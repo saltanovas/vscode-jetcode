@@ -1101,6 +1101,7 @@
     .monaco-text-button {
         padding: 3px var(--dc-space-2);
         font: var(--dc-medium) var(--dc-small)/16px var(--dc-family);
+        align-content: center; /* A primary button has no border, so it stretches to match its neighbour. */
     }
     .monaco-dropdown-button {
         padding: 3px 5px;

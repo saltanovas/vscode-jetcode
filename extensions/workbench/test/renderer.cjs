@@ -151,6 +151,21 @@ const tab = (decoration) => `<div class="part editor"><div class="tabs-container
     <div class="tab-label ${decoration}"><a class="label-name">A.java</a></div><div class="tab-actions"></div>
     </div></div></div>`;
 
+test('selected tree icons keep their colour only in the theme', (t) => {
+    const { $, root, window } = open(t, {
+        extra: `<style>.customview-tree .monaco-list .monaco-list-row.selected .custom-view-tree-node-item>.custom-view-tree-node-item-resourceLabel>.custom-view-tree-node-item-icon.codicon{color:currentColor!important}</style>
+            <div class="customview-tree"><div class="monaco-list"><div class="monaco-list-row selected">
+            <div class="custom-view-tree-node-item"><div class="custom-view-tree-node-item-resourceLabel">
+            <div class="custom-view-tree-node-item-icon codicon"></div></div></div></div></div></div>`,
+    });
+    window.eval(bundle);
+    const { selectorText } = $('style').sheet.cssRules[0];
+    const icon = $('.custom-view-tree-node-item-icon');
+    assert.equal(icon.matches(selectorText), false);
+    root.classList.remove(theme.class);
+    assert.equal(icon.matches(selectorText), true);
+});
+
 test('compatibility check is silent on known markup', (t) => {
     const { window, warnings } = open(t, { extra: tab(known[0]) });
     window.dispatchEvent(new window.Event('blur'));

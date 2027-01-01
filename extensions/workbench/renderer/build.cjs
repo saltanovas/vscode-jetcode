@@ -27,7 +27,7 @@ const styles = [
     'gutter',
     'motion',
 ];
-const scripts = ['palette', 'ide-gutter', 'titlebar', 'statusbar', 'compat'];
+const scripts = ['palette', 'ide-gutter', 'titlebar', 'statusbar', 'tree-icons', 'compat'];
 
 const local = (file) => path.join(__dirname, file);
 const read = (file) => fs.readFileSync(local(file), 'utf8').trim();

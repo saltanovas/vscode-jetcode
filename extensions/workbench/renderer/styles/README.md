@@ -21,6 +21,7 @@ The build embeds the Latin variable font from `@fontsource-variable/geist` 6.0.1
 | `editor.css`, `git.css`, `tabs.css`                           | Editor details, source control and tab indicators                                        |
 | `completion.css`, `completion-icons.css`, `dotcmd.css`        | Suggestion layout, icons and optional dotcmd rows                                        |
 | `../../theme.json`                                            | The theme label and workbench class, used by the extension, the builder and every script |
+| `../scripts/tree-icons.js`                                    | Keeps icon colours in selected extension tree rows                                       |
 | `../scripts/compat.js`                                        | Reports VS Code markup that went missing                                                 |
 | `../build.cjs`, `../tab-decorations.cjs`                      | Module order, theme scope, embedded assets and VS Code decoration compatibility          |
 
@@ -37,6 +38,7 @@ The builder inlines `url("icons/name.svg")` references. The SVGs are from JetBra
 - **Gutter** — Only forward a plain left-click to one visible Java Run link above the glyph. Leave breakpoints, diff editors and ambiguous targets to VS Code.
 - **Completions** — Dotcmd marks headings, commands and fixes with U+2062, U+2063 and U+2064. Edit `extras/suggest-widget.css` in the sibling `vscode-dotcmd` checkout, then run `npm run sync:dotcmd` from `extensions/workbench`.
 - **Notifications** — Keep native list sizing and positioning for both toasts and the notification centre. Auto heights can collapse the viewport before VS Code mounts its rows.
+- **Tree icons** — VS Code forces icons in a selected extension tree row to the text colour. The renderer excludes the theme from that one rule at startup. Other themes keep the native behaviour.
 - **Tabs** — The build recreates VS Code’s generated decoration classes. Check Git and problem indicators after updates.
 
 ## Checks after VS Code updates
@@ -50,3 +52,4 @@ Reapply the loader and check **Help → Toggle Developer Tools → Console** for
 5. Check a Java main method, an override and a breakpoint. Disable Dotcmd and verify normal completions.
 6. Check toasts with one line, several lines, buttons and progress. Open the notification centre and scroll it.
 7. Check tabs with unsaved edits, Git changes, errors and warnings. Review commit history and diff colours.
+8. Select a row with a coloured icon in an extension tree view. The icon keeps its colour.

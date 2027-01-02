@@ -1155,6 +1155,50 @@
         {
             "scope": ["meta.shebang.shell"],
             "settings": { "fontStyle": "bold" }
+        },
+
+        // Log files | built-in VS Code grammar
+        {
+            "scope": ["text.log log.date", "text.log log.verbose"],
+            "settings": {
+                "foreground": "#808080"
+            }
+        },
+        {
+            "scope": ["text.log log.debug", "text.log constant.language"],
+            "settings": {
+                "foreground": "#6897bb"
+            }
+        },
+        {
+            "scope": ["text.log log.info", "text.log log.string"],
+            "settings": {
+                "foreground": "#6a8759"
+            }
+        },
+        {
+            "scope": ["text.log log.warning"],
+            "settings": {
+                "foreground": "#d9a343"
+            }
+        },
+        {
+            "scope": ["text.log log.error", "text.log log.exceptiontype"],
+            "settings": {
+                "foreground": "#db5c5c"
+            }
+        },
+        {
+            "scope": ["text.log log.error"],
+            "settings": {
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": ["text.log log.exception"],
+            "settings": {
+                "foreground": "#999da3"
+            }
         }
     ],
 

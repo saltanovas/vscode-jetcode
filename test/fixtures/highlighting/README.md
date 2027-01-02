@@ -8,5 +8,6 @@ Open each sample in VS Code with Darcula IntelliJ and the relevant language prov
 | TypeScript and JavaScript | Italic static `LIMIT` at declaration and use. Teal `T` in TypeScript | Ordinary object keys and instance fields retain their existing styles. |
 | Python with Pylance | Purple `LIMIT` and `self.value` member names | The parameter on the right of `self.value = value` stays neutral. |
 | Go with gopls semantic tokens enabled | Teal `T` and purple `Value` | `Box`, `Read` and `b` keep their syntax colours. |
+| Log | Grey dates and `TRACE`, blue `DEBUG` and numbers, green `INFO` and strings, amber `WARN`, bold red `ERROR`, red exception names, light grey stack frames | The message text stays neutral. |
 
 Repeat the Java check with semantic highlighting disabled. Annotation keys, escapes and Javadoc tags should still use the same styles.

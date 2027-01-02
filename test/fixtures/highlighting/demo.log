@@ -1,0 +1,12 @@
+2027-01-02 07:28:10.117 TRACE 4312 --- [main] com.example.orders.OrderCache : Cache warmed in 38 ms
+2027-01-02 07:28:10.482 DEBUG 4312 --- [main] com.example.orders.OrderClient : GET https://api.example.com/orders/1042
+2027-01-02 07:28:11.006  INFO 4312 --- [exec-1] com.example.orders.OrderService : Order "A-1042" accepted, express=true
+2027-01-02 07:28:11.250  WARN 4312 --- [exec-1] com.example.orders.OrderService : Retry 2 of 3 for 7d1f0c52-3b7e-4c1a-9f55-0a6c1be2d9f4
+2027-01-02 07:28:12.731 ERROR 4312 --- [exec-1] com.example.orders.OrderService : Payment failed for 'A-1042'
+java.lang.IllegalStateException: Gateway returned 503
+    at com.example.orders.PaymentGateway.charge(PaymentGateway.java:87)
+    at com.example.orders.OrderService.submit(OrderService.java:42)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.Socket.read(Socket.java:966)
+    ... 12 more
+[info] Short level names work too
